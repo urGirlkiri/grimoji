@@ -1,4 +1,4 @@
-name:  Production Release 
+name:  Release 
 
 on:
   push:
@@ -314,7 +314,7 @@ jobs:
           echo WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }} > .env
           echo WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }} >> .env
 
-      - name: Build MSIX
+      - name: Set up Windows Platform
         run: |
           flutter config --enable-windows-desktop
           flutter create --platforms=windows .
@@ -348,7 +348,7 @@ jobs:
 
       - name: Build MSIX
         run: |
-          dart run msix:create --store
+          dart run msix:create --store --build-windows false
           ren build\windows\x64\runner\Release\*.msix windows.msix
 
       - uses: softprops/action-gh-release@v2
