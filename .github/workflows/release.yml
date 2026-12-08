@@ -329,15 +329,35 @@ jobs:
           endif()'
           [System.IO.File]::WriteAllText('windows\CMakeLists.txt', $content, [System.Text.UTF8Encoding]::new($false))
 
+      - name: Build Windows Release
+        run: flutter build windows --release
+
+      - name: Zip Portable Build
+        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath windows-portable.zip
+
+      - name: Download VC++ Redistributable
+        run: Invoke-WebRequest -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "windows\installer\vc_redist.x64.exe"
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Inno Installer
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=${{ needs.detect-version-change.outputs.release_version }}" "/DOutputDir=." windows\installer\grimoji.iss
+
       - name: Build MSIX
         run: |
-          flutter build windows --release
           dart run msix:create --store
           ren build\windows\x64\runner\Release\*.msix windows.msix
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ needs.detect-version-change.outputs.release_version }}
-          files: build\windows\x64\runner\Release\windows.msix
+          files: |
+            build\windows\x64\runner\Release\windows.msix
+            windows-setup.exe
+            windows-portable.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
