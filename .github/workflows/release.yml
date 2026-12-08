@@ -52,8 +52,8 @@ jobs:
             echo "release_version=$release_version" >> $GITHUB_OUTPUT
           fi
 
-  build-and-release:
-    name: Android, Releases, Web
+  build-android:
+    name: build-android
     environment: release
     needs: detect-version-change
     if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
@@ -61,8 +61,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -74,12 +72,6 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
-
-      - name: Install Linux Build Requirements
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
-            liblzma-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 
       - name: Install Dependencies
         run: flutter pub get
@@ -112,6 +104,51 @@ jobs:
           echo "org.gradle.daemon=false" >> android/gradle.properties
           echo "org.gradle.jvmargs=-Xmx3072m" >> android/gradle.properties
 
+      - name: Build Android
+        run: |
+          flutter build appbundle --release
+          flutter build apk --release
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          packageName: io.grimoji.game
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          tracks: beta
+          status: completed
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  build-web:
+    name: build-web
+    environment: release
+    needs: detect-version-change
+    if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Create .env file
+        run: |
+          cat << EOF > .env
+          WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
+          WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
+          EOF
+
       - name: Build Web
         run: flutter build web --base-href "/" --no-web-resources-cdn
 
@@ -123,10 +160,43 @@ jobs:
           FORCE_GHOST_HAUNT=false
           EOF
 
-      - name: Build Android (AAB & APK)
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          cname: play.grimoji.io
+
+  build-linux:
+    name: build-linux
+    environment: release
+    needs: detect-version-change
+    if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+
+      - name: Install Linux Build Requirements
         run: |
-          flutter build appbundle --release
-          flutter build apk --release
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev \
+            liblzma-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Create .env file
+        run: |
+          cat << EOF > .env
+          WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
+          WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
+          EOF
 
       - name: Build Linux Desktop (Bundle)
         run: |
@@ -168,20 +238,43 @@ jobs:
           chmod +x AppDir/usr/bin/grimoji
           ./appimagetool --appimage-extract-and-run AppDir linux-x86_64.AppImage
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload Linux Packages Artifact
+        uses: actions/upload-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
-          cname: play.grimoji.io
-      - name: Upload to Google Play
-        uses: r0adkll/upload-google-play@v1
+          name: linux-packages
+          path: |
+            linux-amd64.deb
+            linux-x86_64.AppImage
+
+      - name: Upload Linux Bundle for Flatpak
+        uses: actions/upload-artifact@v4
         with:
-          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
-          packageName: io.grimoji.game
-          releaseFiles: build/app/outputs/bundle/release/app-release.aab
-          tracks: beta
-          status: completed
+          name: linux-bundle
+          path: build/linux/x64/release/bundle/
+
+  create-release:
+    name: create-release
+    environment: release
+    needs: [build-android, build-linux, detect-version-change]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: dist
+
+      - name: Download Linux Packages
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: dist
 
       - name: Find previous release tag
         id: prev_tag
@@ -222,22 +315,16 @@ jobs:
           name: "v${{ needs.detect-version-change.outputs.release_version }}"
           body_path: github_release_notes.txt
           files: |
-            build/app/outputs/flutter-apk/app-release.apk
-            linux-amd64.deb
-            linux-x86_64.AppImage
+            dist/app-release.apk
+            dist/linux-amd64.deb
+            dist/linux-x86_64.AppImage
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload Linux Bundle for Flatpak
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-bundle
-          path: build/linux/x64/release/bundle/
-
   build-snap:
     environment: release
-    needs: build-and-release
-    if: github.ref == 'refs/heads/main'
+    needs: detect-version-change
+    if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -302,7 +389,7 @@ jobs:
 
   build-windows:
     environment: release
-    needs: [build-and-release, detect-version-change]
+    needs: [create-release, detect-version-change]
     if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
     steps:
@@ -363,7 +450,7 @@ jobs:
 
   build-flatpak:
     environment: release
-    needs: [build-and-release, detect-version-change]
+    needs: [create-release, detect-version-change]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     container:
@@ -416,7 +503,7 @@ jobs:
   build-macos:
     name: build-macos
     environment: release
-    needs: [build-and-release, detect-version-change]
+    needs: [create-release, detect-version-change]
     if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
     runs-on: macos-latest
     steps:
@@ -458,7 +545,7 @@ jobs:
   trigger-codemagic:
     name: build-apple
     environment: release
-    needs: [build-and-release, detect-version-change]
+    needs: [create-release, detect-version-change]
     if: github.ref == 'refs/heads/main' && needs.detect-version-change.outputs.changed == 'true'
     runs-on: ubuntu-latest
     steps:
