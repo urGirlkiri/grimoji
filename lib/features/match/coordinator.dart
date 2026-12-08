@@ -300,13 +300,10 @@ class GameCoordinator {
 
     audio.playSfx(Sfx.punch);
 
-    Future.delayed(const Duration(milliseconds: 100), () async {
-      if (state.isDisposed || state.isGameOver || state.isPaused) return;
-      final tile = engine.grid[coord.row][coord.col];
-      tile.isExploding = true;
-      state.updateUI();
-      audio.playSfx(Sfx.explode);
-    });
+    final tile = engine.grid[coord.row][coord.col];
+    tile.isExploding = true;
+    state.updateUI();
+    audio.playSfx(Sfx.explode);
   }
 
   Future<void> punchTile(TileCoordinate coord) async {
