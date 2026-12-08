@@ -22,10 +22,12 @@ class PunchHandler implements PowerupHandler {
 
       _log.info('Selected tile: ${selected.row}, ${selected.col}');
 
-      final animationFuture = levelState.startPowerupAnimation();
-      await animationFuture;
+      levelState.onPowerupImpact = () {
+        levelState.coordinator.punchImpact(selected);
+      };
 
-      await Future.delayed(const Duration(milliseconds: 300));
+      final animation = levelState.startPowerupAnimation();
+      await animation;
 
       await levelState.coordinator.punchTile(selected);
     } catch (e) {

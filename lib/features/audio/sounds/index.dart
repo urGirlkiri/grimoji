@@ -55,6 +55,8 @@ List<String> soundTypeToFilename(Sfx type) => switch (type) {
 
   Sfx.explode => const ['poof.m4a'],
 
+  Sfx.punch => const ['punch.m4a'],
+
   Sfx.explosion => const ['bomb.m4a'],
 
   Sfx.targetFlight => const ['twuu.m4a'],

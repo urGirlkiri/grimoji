@@ -295,6 +295,20 @@ class GameCoordinator {
   void clearHint() => _hint.clear();
   void cancelHintTimer() => _hint.cancel();
 
+  void punchImpact(TileCoordinate coord) {
+    if (state.isGameOver || state.isPaused) return;
+
+    audio.playSfx(Sfx.punch);
+
+    Future.delayed(const Duration(milliseconds: 100), () async {
+      if (state.isDisposed || state.isGameOver || state.isPaused) return;
+      final tile = engine.grid[coord.row][coord.col];
+      tile.isExploding = true;
+      state.updateUI();
+      audio.playSfx(Sfx.explode);
+    });
+  }
+
   Future<void> punchTile(TileCoordinate coord) async {
     if (state.isGameOver || state.isPaused || state.isProcessing) return;
 
@@ -303,6 +317,9 @@ class GameCoordinator {
     if (tile.emoji == engine.level.targetEmoji) {
       _resolveCollectedEmojis([CollectedEmoji(emoji: tile.emoji, count: 1)]);
     }
+
+    await _safeDelay(matchFreezeDuration);
+    if (state.isDisposed) return;
 
     await _settlement.settleBoard(BoardRegion({coord}));
     await _finalizeTurnLifecycle();

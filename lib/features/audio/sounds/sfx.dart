@@ -36,6 +36,7 @@ enum Sfx {
   potionDrop,
   poopSquelch,
   bonusChime,
+  punch,
 
   recipeLocked,
   recipeUnlock,

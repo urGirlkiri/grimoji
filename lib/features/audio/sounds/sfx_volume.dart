@@ -14,6 +14,7 @@ double soundTypeToVolume(Sfx type) {
     case Sfx.purchase:
     case Sfx.strongWhoosh:
     case Sfx.wheelRoll:
+    case Sfx.punch:
       return 1.0;
 
     case Sfx.bloodSplatter:
