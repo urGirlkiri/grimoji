@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:grimoji/config/constants.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/action_type.dart';
@@ -297,8 +297,6 @@ class GameCoordinator {
 
   void punchImpact(TileCoordinate coord) {
     if (state.isGameOver || state.isPaused) return;
-
-    audio.playSfx(Sfx.punch);
 
     final tile = engine.grid[coord.row][coord.col];
     tile.isExploding = true;
@@ -723,6 +721,8 @@ class GameCoordinator {
 
   Future<bool> _refreshAndWait(Duration duration) async {
     state.updateUI();
+    await WidgetsBinding.instance.endOfFrame;
+    if (state.isDisposed) return false;
     await Future.delayed(duration);
     return !state.isDisposed;
   }
@@ -908,6 +908,8 @@ class GameCoordinator {
         }
         onLineClear?.call(event.row, event.col, event.isHorizontal);
       }
+      await WidgetsBinding.instance.endOfFrame;
+      if (state.isDisposed) return false;
       await Future.delayed(preShatterDelay);
       if (state.isDisposed ||
           !await _effects.completeLineClear(drained.clearedLines)) {

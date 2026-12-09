@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:grimoji/config/powerups.dart';
+import 'package:grimoji/features/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/models/powerup_handler.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:logging/logging.dart';
@@ -27,6 +28,11 @@ class PunchHandler implements PowerupHandler {
       };
 
       final animation = levelState.startPowerupAnimation();
+
+      Future.delayed(const Duration(milliseconds: 190), () {
+        levelState.coordinator.audio.playSfx(Sfx.punch);
+      });
+
       await animation;
 
       await levelState.coordinator.punchTile(selected);

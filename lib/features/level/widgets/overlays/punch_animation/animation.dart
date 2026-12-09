@@ -1,6 +1,9 @@
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:grimoji/config/emojis/index.dart';
+import 'package:grimoji/features/audio/sounds/sfx.dart';
+import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 
 class FlyingPunchAnimation extends StatefulWidget {
@@ -27,6 +30,7 @@ class _PunchFlyAnimationState extends State<FlyingPunchAnimation>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   bool _impactCalled = false;
+  bool _approachCalled = false;
 
   static const Duration _duration = Duration(milliseconds: 400);
 
@@ -36,6 +40,12 @@ class _PunchFlyAnimationState extends State<FlyingPunchAnimation>
     _controller = AnimationController(vsync: this, duration: _duration);
 
     _controller.addListener(() {
+      if (!_approachCalled && _controller.value >= 0.5) {
+        _approachCalled = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) context.readAudio.playSfx(Sfx.punch);
+        });
+      }
       if (!_impactCalled && _controller.value >= 0.8) {
         _impactCalled = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
