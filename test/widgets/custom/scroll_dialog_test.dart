@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/widgets/custom/scroll_dialog.dart';

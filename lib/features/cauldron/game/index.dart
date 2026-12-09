@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flame/events.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:flutter/material.dart' hide PointerMoveEvent;
+import 'package:material_ui/material_ui.dart' hide PointerMoveEvent;
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
 import 'package:grimoji/features/cauldron/game/sensors/out_of_bounds.dart';

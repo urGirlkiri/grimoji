@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/match/board/effects/ufo/models/beam.dart';
 import 'package:grimoji/features/match/board/effects/ufo/models/beam_type.dart';
 import 'package:grimoji/features/match/constants.dart';

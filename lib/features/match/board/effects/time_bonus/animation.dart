@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/match/board/effects/time_bonus/effect.dart';

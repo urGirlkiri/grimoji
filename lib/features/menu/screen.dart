@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/menu/widgets/menu_btns.dart';
 import 'package:grimoji/widgets/animated/breathing_widget.dart';

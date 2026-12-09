@@ -1,5 +1,9 @@
 {
   "chat.disableAIFeatures": true,
   "github.copilot.editor.enableAutoCompletions": false,
-  "cmake.ignoreCMakeListsMissing": true
+  "cmake.ignoreCMakeListsMissing": true,
+  "python.analysis.ignore": ["**/ios/Flutter/ephemeral/**"],
+  "json.schemaDownload.trustedDomains": {
+    "https://raw.githubusercontent.com/": true
+  }
 }

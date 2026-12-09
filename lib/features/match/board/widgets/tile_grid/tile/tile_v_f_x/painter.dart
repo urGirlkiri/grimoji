@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/match/models/particle.dart';
 
 class ParticleCanvPainter extends CustomPainter {

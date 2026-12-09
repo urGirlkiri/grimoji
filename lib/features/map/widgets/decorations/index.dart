@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide Decoration;
+import 'package:material_ui/material_ui.dart' hide Decoration;
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/config/levels/index.dart';
 import 'package:grimoji/features/map/models/decoration.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/level/widgets/header/header_bar/mascot.dart';
 import 'package:grimoji/features/level/widgets/header/header_bar/target_box/index.dart';

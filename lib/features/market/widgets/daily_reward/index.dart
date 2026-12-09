@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/profile/controller.dart';
 import 'package:provider/provider.dart';
 import 'package:grimoji/features/market/widgets/daily_reward/state.dart';

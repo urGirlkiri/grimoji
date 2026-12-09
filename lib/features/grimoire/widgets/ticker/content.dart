@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/features/grimoire/layout.dart';
 import 'package:grimoji/features/grimoire/widgets/recipe_card/index.dart';
