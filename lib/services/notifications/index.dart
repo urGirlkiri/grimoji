@@ -44,7 +44,7 @@ class FlutterNotificationService implements NotificationService {
     tz_data.initializeTimeZones();
 
     const androidSettings = AndroidInitializationSettings(
-      '@mipmap/ic_launcher',
+      '@drawable/ic_launcher_monochrome',
     );
     const darwinSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
@@ -326,8 +326,8 @@ class FlutterNotificationService implements NotificationService {
       _defaultChannel?.id ?? 'default_channel',
       _defaultChannel?.name ?? 'Default',
       channelDescription: _defaultChannel?.description,
-      importance: Importance.defaultImportance,
-      priority: Priority.defaultPriority,
+      importance: Importance.high,
+      priority: Priority.high,
       largeIcon: largeIcon,
     );
   }

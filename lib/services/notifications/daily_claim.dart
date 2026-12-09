@@ -6,12 +6,12 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:grimoji/config/constants.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/services/notifications/index.dart';
 import 'package:grimoji/services/notifications/models/image.dart';
 import 'package:grimoji/services/notifications/models/service.dart';
-import 'package:grimoji/services/notifications/index.dart';
 
 class DailyClaimReminder {
-  static const String _channelId = 'daily_claim_reminder';
+  static const String _channelId = 'daily_claim_reminder_v2';
   static const String _channelName = 'Daily Claim Reminder';
   static const String _channelDescription =
       'Notifies you when free daily dice claim is available.';
@@ -49,7 +49,7 @@ class DailyClaimReminder {
               _channelId,
               _channelName,
               description: _channelDescription,
-              importance: Importance.defaultImportance,
+              importance: Importance.high,
             ),
           );
 
