@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/lifecycle.dart';
 import 'package:grimoji/config/constants.dart';
 import 'package:grimoji/config/levels/game_level.dart';
@@ -18,6 +17,7 @@ import 'package:grimoji/features/match/engines/game.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:grimoji/features/match/state.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LevelState extends ChangeNotifier {
   static final _log = Logger('LevelState');
@@ -57,6 +57,8 @@ class LevelState extends ChangeNotifier {
   late final GameCoordinator coordinator;
 
   bool _isDisposed = false;
+  bool _hasStarted = false;
+
   Completer<TileCoordinate>? _powerupSelectionCompleter;
   TileCoordinate? _powerupHoverTarget;
   Powerup? _selectedPowerup;
@@ -450,6 +452,9 @@ class LevelState extends ChangeNotifier {
   }
 
   void startLevel() {
+    if (_isDisposed || _hasStarted) return;
+    _hasStarted = true;
+    
     audio.playLevelMusic();
     timeManager.start();
     coordinator.startInitialDrop();

@@ -1,16 +1,17 @@
 import 'dart:math';
-import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/features/match/constants.dart';
+
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/audio/sounds/sfx.dart';
-import 'package:grimoji/features/match/board/widgets/tile_grid/shuffle.dart';
-import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/config/powerups.dart';
+import 'package:grimoji/features/audio/sounds/sfx.dart';
+import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/flight.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/powerup_flight.dart';
+import 'package:grimoji/features/match/board/widgets/tile_grid/shuffle.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/index.dart';
-import 'package:grimoji/features/level/state.dart';
+import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/models/tile.dart';
+import 'package:grimoji/utils/context_data.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class TileGrid extends StatefulWidget {
@@ -34,16 +35,6 @@ class TileGrid extends StatefulWidget {
 class _TileGridState extends State<TileGrid> {
   final Set<String> _scheduledFlyTiles = {};
   final Set<String> _scheduledPowerupTiles = {};
-
-  void _initialFall(LevelState levelState) {
-    if (levelState.boardManager.gridTiles[0][0].coordinate.row >= 0) return;
-
-    Future.microtask(() {
-      if (!mounted) return;
-      levelState.coordinator.startInitialDrop();
-      levelState.startLevel();
-    });
-  }
 
   void _launchTargetEmo(
     Tile tile,
@@ -141,6 +132,16 @@ class _TileGridState extends State<TileGrid> {
   }
 
   @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      context.read<LevelState>().startLevel();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final targetEmoji = context.select<LevelState, GameEmoji>(
       (s) => s.level.targetEmoji,
@@ -149,8 +150,6 @@ class _TileGridState extends State<TileGrid> {
     context.select<LevelState, int>((s) => s.gameState.updateToken);
 
     final levelState = context.read<LevelState>();
-
-    _initialFall(levelState);
 
     final double tWidth = widget.tWidth;
     final double tHeight = widget.tHeight;
