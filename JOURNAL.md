@@ -41,7 +41,7 @@ Then to silence some annoying linters, i excluded the generated platform dirs fr
 
 Still unknown: the new parallel pipeline hasn't been validated end-to-end on a real version bump yet.
 
-Edit: I should probably test this now :)
+Release Workflow Now: ![New release workflow graph](assets/journals/release-workflow-now.png)
 
 ---
 
