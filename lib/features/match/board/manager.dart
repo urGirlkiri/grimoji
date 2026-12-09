@@ -243,9 +243,6 @@ class BoardManager {
         final tile = newColumn[r];
         gridTiles[r][c] = tile;
         tile.coordinate.col = c;
-        if (tile.coordinate.row >= 0) {
-          tile.coordinate.row = r;
-        }
       }
     }
 

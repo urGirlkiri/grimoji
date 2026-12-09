@@ -1,10 +1,11 @@
-import 'package:grimoji/features/match/models/board_region.dart';
+import 'package:flutter/widgets.dart';
+import 'package:grimoji/features/match/board/manager.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/engines/game.dart';
+import 'package:grimoji/features/match/models/board_region.dart';
 import 'package:grimoji/features/match/models/match_group.dart';
 import 'package:grimoji/features/match/state.dart';
 import 'package:grimoji/features/match/types.dart';
-import 'package:grimoji/features/match/board/manager.dart';
 
 class SettlementProcessor {
   final GameEngine engine;
@@ -26,9 +27,17 @@ class SettlementProcessor {
     engine.initializeBehaviors();
 
     if (clearFlyingFlags) boardManager.clearAllFlyingFlags();
-    if (!await _delay(postFallSettleDelay)) return null;
+
+    state.updateUI();
+    await WidgetsBinding.instance.endOfFrame;
+    if (state.isDisposed) return null;
 
     boardManager.triggerInitialFall();
+  
+    state.updateUI();
+    await WidgetsBinding.instance.endOfFrame;
+    if (state.isDisposed) return null;
+
     if (!await _delay(fallDuration)) return null;
 
     return deltas;
