@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effect/manager.dart';
 import 'package:grimoji/features/match/board/effects/blood_drop/effect.dart';
+import 'package:grimoji/features/match/board/effects/commet/effect.dart';
 import 'package:grimoji/features/match/board/effects/ghost_dive/effect.dart';
 import 'package:grimoji/features/match/board/effects/line_clear/effect.dart';
 import 'package:grimoji/features/match/board/effects/sparkle/effect.dart';
@@ -11,6 +11,7 @@ import 'package:grimoji/features/match/board/effects/time_bonus/effect.dart';
 import 'package:grimoji/features/match/board/effects/ufo/effect.dart';
 import 'package:grimoji/features/match/board/effects/wheel_roll/effect.dart';
 import 'package:grimoji/features/match/constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 class VFXController {
   final sparkleManager = EffectManager<SparkleEffect>(
@@ -38,6 +39,7 @@ class VFXController {
     lifetime: testTubeDropLifetime,
   );
   final ufoManager = EffectManager<UFOEffect>(lifetime: ufoLifetime);
+  final cometManager = EffectManager<CometEffect>(lifetime: cometLifetime);
 
   bool _isDisposed = false;
   double? _boardWidth;
@@ -88,6 +90,11 @@ class VFXController {
         testTubeManager.trigger(TestTubeEffect(coord: coord));
       }
     };
+    state.onComet = (coord) {
+      if (!_isDisposed) {
+        cometManager.trigger(CometEffect(coord: coord));
+      }
+    };
     state.onUFO = () async {
       if (_isDisposed) return;
 
@@ -117,6 +124,7 @@ class VFXController {
     state.onBloodDrop = null;
     state.onTestTube = null;
     state.onUFO = null;
+    state.onComet = null;
   }
 
   void triggerSparkle(Offset localPosition) {
