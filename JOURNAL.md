@@ -62,3 +62,25 @@ Way more satisfying.
 A few more playtest rounds after that, got tired, called it a night.
 
 ![The Glove powerup](assets/journals/the-glove-powerup.png)
+
+---
+
+## Journal 3 | Battle-testing the pipeline | December 9th | ~3 hours
+
+While editing my first journal i finally decided to test the workflow for real. Journal 1 already admitted it: hasn't been validated on a real version bump yet. So i fake-bumped the version and pushed.
+
+Turns out my hunch was right.
+
+The new graph lit up for real, then failed almost immediately. Android broke in two spots: the gradle wrapper was too old for what the runners pulled, so i bumped it to 9.5, and then jdk 21 needed its own fix in the workflow.
+
+Classic pipeline stuff.
+
+The graph is pretty but the runners are ruthless.
+
+While i was in there i made the version check auto healing. It used to only compare git tags, so if a tag existed but the actual github release was gone or died halfway through, the workflow would skip that version forever. Now it asks the github api whether the release for that tag actually exists, and an orphaned tag just gets released again with a warning.
+
+It went green eventually.
+
+The "now" graph in Journal 1 is from that run.
+
+---
