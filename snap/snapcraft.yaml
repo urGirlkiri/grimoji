@@ -11,6 +11,7 @@ icon: snap/gui/grimoji.png
 confinement: strict
 base: core22
 grade: stable
+license: Proprietary
 
 apps:
   grimoji:
