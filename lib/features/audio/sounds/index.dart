@@ -62,6 +62,8 @@ List<String> soundTypeToFilename(Sfx type) => switch (type) {
   Sfx.targetFlight => const ['twuu.m4a'],
 
   Sfx.targetCollected => const ['twubi.m4a'],
+  
+  Sfx.glug => const ['glug.m4a'],
 
   Sfx.recipeLocked => const ['recipe_locked.m4a'],
 

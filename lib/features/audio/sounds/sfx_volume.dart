@@ -31,6 +31,7 @@ double soundTypeToVolume(Sfx type) {
     case Sfx.mediumWhoosh:
     case Sfx.ghostHaunt:
     case Sfx.ghostDive:
+    case Sfx.glug:
       return 0.8;
 
     case Sfx.targetCollected:
