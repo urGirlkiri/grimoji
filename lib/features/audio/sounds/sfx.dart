@@ -42,6 +42,9 @@ enum Sfx {
   punch,
   glug,
 
+  cometFlight,
+  cometImpact,
+
   recipeLocked,
   recipeUnlock,
   recipeCollection,
