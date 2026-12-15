@@ -148,3 +148,15 @@ And one visual on the way out: the blood tile now vanishes into the barberpole a
 After a few rounds of moving the splat between trigger and impact, the final combo: trimmed splat and whoosh together on the impact frame, beams a blink later, nothing else. Sounds like it should've sounded all along.
 
 ---
+
+## Journal 7 | Stinky smoke | December 15th | ~1 hour
+
+Came back midday for some visual juice. The poop emoji was just sitting there being a static poop, so now it leaks a stinky green smoke rising off it, custom painter on the tile vfx layer.
+
+First version looped the smoke forever, which made the whole board look like it was simmering in green smoke. Made the poop shoot off a one shot burst when it appears.
+
+Something like the first time you notice the stink.
+
+![The poop emoji leaking stinky green smoke on the board](assets/journals/poop-stinky-smoke.png)
+
+---
