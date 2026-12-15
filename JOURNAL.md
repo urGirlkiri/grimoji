@@ -47,16 +47,18 @@ Release Workflow Now: ![New release workflow graph](assets/journals/release-work
 
 ## Journal 2 | Punch lands on the impact frame | December 8th | ~2 hours
 
-The punch powerup felt off so I spent the evening playtesting it. The glove animation played, then ~300ms later the tile exploded, sound and puff disconnected from the actual hit. Noticed the blood drop landing fires its sfx on the exact impact frame and rewired punch the same way: an `onPowerupImpact` callback now fires the punch and poof sfx the frame the glove connects instead of a blind delay. Way more satisfying. A few more playtest rounds after that, got tired, called it a night.
+Evening session, just playtesting. The punch powerup felt off: the glove animation played, then ~300ms later the tile exploded, but the punch sfx fired after the glove had already landed.
 
-![image](screenshot-url)
+Which was odd.
 
----
+The problem was timing.
 
-## Journal 3 | XXX | December 9th | XX hours
+For it to feel like a real punch, the glove hitting the tile, the punch sfx and the puff all have to land on the same moment. Instead they were stitched together with a blind delay, so the sound was always disconnected from the actual hit.
 
-prose: what you're building, what you picked and why, what's still broken
+I didn't know the solution until i checked how i wired blood drop and then i noticed the blood drop landing fires its sfx on the exact impact frame, so i rewired punch the same way: an `onPowerupImpact` callback now fires the punch and poof the frame the glove connects.
 
-![image](screenshot-url)
+Way more satisfying.
 
----
+A few more playtest rounds after that, got tired, called it a night.
+
+![The Glove powerup](assets/journals/the-glove-powerup.png)
