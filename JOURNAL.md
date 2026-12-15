@@ -122,3 +122,29 @@ The solution was moving the incoming tiles into the same phase in [settlement](l
 ![The cascade trigger](assets/journals/cascade-refill-seam.png)
 
 ---
+
+## Journal 6 | The blood splatter autopsy | December 15th | ~6 hours
+
+Another late night audio session.
+
+Started with small annoyances from a playtest. Line clears were too loud. Not in volume, in spam: one whoosh per cleared line, so a good clear sounded like a windstorm. Now it plays once per batch.
+
+The announcer also went quiet during ufo beam drains, right when it should've been celebrating, so i kept it sounding through them.
+
+Silenced some noisy logs while i was in there.
+
+Then i tried the blood drop and the real bug showed itself: the whoosh on its cross clear landed way too late, sometimes not at all.
+
+Cause one, sequencing: the code waited for the whole drop+burst animation before firing the clear, so the whoosh landed ~750ms after the splat. Moved it to fire on the exact impact frame, like the glove punch.
+
+Cause two, the asset itself: a few silent milliseconds were baked into the end of `blood_splatter.m4a`, so anything queued behind it waited on a silent file to finish. Trimmed the dead air, now the splat lands right on the impact frame.
+
+![Trimming the dead silence off the end of sfx](assets/journals/blood-splatter-silence-trim.png)
+
+Cause three, doubles: blood's cross clear stacked its whoosh on top of the game's shared line-clear whoosh, so every blood drop sounded twice. Blood now skips the shared one and plays its own. A stray swipe sound hiding in the same path got evicted too: a drop landing is not a swipe.
+
+And one visual on the way out: the blood tile now vanishes into the barberpole as the cross clear starts, so the split illusion reads clean.
+
+After a few rounds of moving the splat between trigger and impact, the final combo: trimmed splat and whoosh together on the impact frame, beams a blink later, nothing else. Sounds like it should've sounded all along.
+
+---
