@@ -95,7 +95,7 @@ class TileWidget extends StatelessWidget {
           .scale(end: Offset.zero, duration: 150.ms, curve: Curves.easeInBack);
     }
 
-    if (tile.isLineClearTrigger && !tile.isBloodTarget) {
+    if (tile.isLineClearTrigger) {
       content = content
           .animate()
           .scaleXY(
