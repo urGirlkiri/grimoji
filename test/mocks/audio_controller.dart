@@ -19,6 +19,12 @@ class MockAudioController implements AudioController {
   void playSfx(Sfx type) {}
 
   @override
+  void playSfxLoop(Sfx type) {}
+
+  @override
+  void stopSfxLoop(Sfx type) {}
+
+  @override
   void dispose() {
     disposeCalled = true;
   }

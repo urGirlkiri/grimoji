@@ -58,6 +58,8 @@ class AudioController {
 
   final Set<int> _pendingSfxPlayers = {};
 
+  final Map<Sfx, int> _loopingSfxPlayers = {};
+
   PlaylistType _currentPlaylist = PlaylistType.none;
 
   int _activeTransitionId = 0;
@@ -116,6 +118,7 @@ class AudioController {
         Sfx.ufoFlight,
         Sfx.ufoBeam,
         Sfx.ufoAbduct,
+        Sfx.wheelRoll,
       ]),
     );
   }
@@ -208,6 +211,59 @@ class AudioController {
         });
   }
 
+  /// Plays [type] on a loop until [stopSfxLoop] is called.
+  void playSfxLoop(Sfx type) {
+    final audioOn = _settings?.audioOn.value ?? false;
+    if (!audioOn) return;
+    final soundsOn = _settings?.soundsOn.value ?? false;
+    if (!soundsOn) return;
+    if (_loopingSfxPlayers.containsKey(type)) return;
+
+    final options = soundTypeToFilename(type);
+    if (options.isEmpty) return;
+    final filename = options[_random.nextInt(options.length)];
+
+    var currentIndex = -1;
+    for (var i = 0; i < _sfxPlayers.length; i++) {
+      if (_sfxPlayers[i].state != PlayerState.playing &&
+          !_pendingSfxPlayers.contains(i)) {
+        currentIndex = i;
+        break;
+      }
+    }
+    if (currentIndex == -1) {
+      currentIndex = _currentSfxPlayer;
+      _currentSfxPlayer = (_currentSfxPlayer + 1) % _sfxPlayers.length;
+    }
+    _pendingSfxPlayers.add(currentIndex);
+    _loopingSfxPlayers[type] = currentIndex;
+    final player = _sfxPlayers[currentIndex];
+    final volume =
+        soundTypeToVolume(type) * (_settings?.sfxVolume.value ?? 1.0);
+    final assetPath = 'sfx/$filename';
+
+    _sfxPlayerFutures[currentIndex] = _sfxPlayerFutures[currentIndex]
+        .then((_) async {
+          await _ensureSfxLoaded(assetPath);
+          await player.setReleaseMode(ReleaseMode.loop);
+          await player.play(AssetSource(assetPath), volume: volume);
+        })
+        .whenComplete(() => _pendingSfxPlayers.remove(currentIndex))
+        .catchError((Object e, StackTrace s) {
+          _log.warning('SFX loop failed for $assetPath', e, s);
+        });
+  }
+
+  void stopSfxLoop(Sfx type) {
+    final index = _loopingSfxPlayers.remove(type);
+    if (index == null) return;
+    final player = _sfxPlayers[index];
+    unawaited(() async {
+      await player.setReleaseMode(ReleaseMode.release);
+      await player.stop();
+    }());
+  }
+
   Future<void> _playSfxAsset(
     AudioPlayer player,
     String assetPath,
@@ -215,6 +271,7 @@ class AudioController {
   ) async {
     try {
       await _ensureSfxLoaded(assetPath);
+      await player.setReleaseMode(ReleaseMode.release);
       await player.play(AssetSource(assetPath), volume: volume);
     } catch (e, stack) {
       _log.warning('Failed to play SFX $assetPath', e, stack);
@@ -499,6 +556,7 @@ class AudioController {
     _log.info('Stopping all sound');
     _musicPlayer.pause();
     _voicePlayer.pause();
+    _loopingSfxPlayers.clear();
     for (final player in _sfxPlayers) {
       player.stop();
     }

@@ -813,17 +813,20 @@ class GameCoordinator {
       );
       state.updateUI();
       if (!await _safeDelay(wheelWindUpDuration)) return false;
-      audio.playSfx(Sfx.wheelRoll);
-
-      for (final wheel in wheels) {
-        onWheelRoll?.call(wheel.effect);
+      audio.playSfxLoop(Sfx.wheelRoll);
+      try {
+        for (final wheel in wheels) {
+          onWheelRoll?.call(wheel.effect);
+        }
+        for (var step = 0; step < 3; step++) {
+          if (!await _safeDelay(wheelBombDropInterval)) return false;
+          _effects.dropWheelBombs(wheels, step);
+          state.updateUI();
+        }
+        if (!await _safeDelay(wheelPostDropPause)) return false;
+      } finally {
+        audio.stopSfxLoop(Sfx.wheelRoll);
       }
-      for (var step = 0; step < 3; step++) {
-        if (!await _safeDelay(wheelBombDropInterval)) return false;
-        _effects.dropWheelBombs(wheels, step);
-        state.updateUI();
-      }
-      if (!await _safeDelay(wheelPostDropPause)) return false;
       if (!await _effects.completeWheelEffects(wheels)) return false;
     }
 
