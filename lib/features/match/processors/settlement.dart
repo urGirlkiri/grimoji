@@ -29,13 +29,13 @@ class SettlementProcessor {
     if (clearFlyingFlags) boardManager.clearAllFlyingFlags();
 
     state.updateUI();
-    await waitForEndOfFrame();
+    await waitForEndOfFrame(skip: state.skipVisuals);
     if (state.isDisposed) return null;
 
     boardManager.triggerInitialFall();
 
     state.updateUI();
-    await waitForEndOfFrame();
+    await waitForEndOfFrame(skip: state.skipVisuals);
     if (state.isDisposed) return null;
 
     if (!await _delay(fallDuration)) return null;

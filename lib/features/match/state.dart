@@ -7,6 +7,7 @@ class GameState extends ChangeNotifier {
   bool isPaused = false;
   bool isDisposed = false;
   bool isGameOver = false;
+  bool skipVisuals = false;
 
   bool isFeverTime = false;
   bool isFeverComplete = false;

@@ -59,6 +59,9 @@ class LevelState extends ChangeNotifier {
   bool _isDisposed = false;
   bool _hasStarted = false;
 
+  bool get skipVisuals => gameState.skipVisuals;
+  set skipVisuals(bool value) => gameState.skipVisuals = value;
+
   Completer<TileCoordinate>? _powerupSelectionCompleter;
   TileCoordinate? _powerupHoverTarget;
   Powerup? _selectedPowerup;
