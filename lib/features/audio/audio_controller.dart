@@ -152,7 +152,7 @@ class AudioController {
   /// The controller will ignore this call when the attached settings'
   /// [SettingsController.audioOn] is `true` or if its
   /// [SettingsController.soundsOn] is `false`.
-  void playSfx(Sfx type) {
+  void playSfx(Sfx type, {double? playbackRate}) {
     final audioOn = _settings?.audioOn.value ?? false;
     if (!audioOn) {
       _log.fine(() => 'Ignoring playing sound ($type) because audio is muted.');
@@ -203,7 +203,14 @@ class AudioController {
     final assetPath = 'sfx/$filename';
 
     _sfxPlayerFutures[currentIndex] = _sfxPlayerFutures[currentIndex]
-        .then((_) => _playSfxAsset(currentPlayer, assetPath, finalVolume))
+        .then(
+          (_) => _playSfxAsset(
+            currentPlayer,
+            assetPath,
+            finalVolume,
+            playbackRate,
+          ),
+        )
         .whenComplete(() {
           _pendingSfxPlayers.remove(currentIndex);
         })
@@ -268,11 +275,13 @@ class AudioController {
   Future<void> _playSfxAsset(
     AudioPlayer player,
     String assetPath,
-    double volume,
-  ) async {
+    double volume, [
+    double? playbackRate,
+  ]) async {
     try {
       await _ensureSfxLoaded(assetPath);
       await player.setReleaseMode(ReleaseMode.release);
+      await player.setPlaybackRate(playbackRate ?? 1.0);
       await player.play(AssetSource(assetPath), volume: volume);
     } catch (e, stack) {
       _log.warning('Failed to play SFX $assetPath', e, stack);

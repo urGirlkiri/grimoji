@@ -27,6 +27,7 @@ double soundTypeToVolume(Sfx type) {
     case Sfx.transmute:
     case Sfx.clownLaugh:
     case Sfx.bonusChime:
+    case Sfx.comboChime:
     case Sfx.ufoFlight:
     case Sfx.mediumWhoosh:
     case Sfx.ghostHaunt:

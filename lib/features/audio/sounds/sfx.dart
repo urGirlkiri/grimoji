@@ -35,7 +35,10 @@ enum Sfx {
   bloodSplatter,
   potionDrop,
   poopSquelch,
+
   bonusChime,
+  comboChime,
+
   punch,
   glug,
 

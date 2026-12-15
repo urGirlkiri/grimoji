@@ -9,7 +9,6 @@ List<String> soundTypeToFilename(Sfx type) => switch (type) {
   ],
 
   Sfx.clownLaugh => const ['clown_laugh.m4a'],
-  Sfx.bonusChime => const ['chime.m4a'],
 
   Sfx.ufoAbduct => const ['ufo_abduct.m4a'],
   Sfx.ufoFlight => const ['ufo_flight.m4a'],
@@ -64,6 +63,9 @@ List<String> soundTypeToFilename(Sfx type) => switch (type) {
   Sfx.targetCollected => const ['twubi.m4a'],
   
   Sfx.glug => const ['glug.m4a'],
+
+  Sfx.bonusChime => const ['chime.m4a'],
+  Sfx.comboChime => const ['chime.m4a'],
 
   Sfx.recipeLocked => const ['recipe_locked.m4a'],
 
