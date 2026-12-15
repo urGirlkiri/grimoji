@@ -337,7 +337,9 @@ class LevelState extends ChangeNotifier {
     TileCoordinate coord,
     UFOBeamType beamType,
   ) {
-    audio.playSfx(beamType == UFOBeamType.abduct ? Sfx.ufoAbduct : Sfx.ufoBeam);
+    if (beamType == UFOBeamType.abduct) {
+      audio.playSfx(Sfx.ufoAbduct);
+    }
     onUFOBeamImpact?.call(beamIndex, coord, beamType);
   }
 

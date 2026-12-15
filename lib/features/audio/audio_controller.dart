@@ -113,6 +113,9 @@ class AudioController {
         Sfx.liteWhoosh,
         Sfx.mediumWhoosh,
         Sfx.strongWhoosh,
+        Sfx.ufoFlight,
+        Sfx.ufoBeam,
+        Sfx.ufoAbduct,
       ]),
     );
   }

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter_svg/svg.dart';
+import 'package:grimoji/features/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effects/ufo/animation/abducted_emoji.dart';
@@ -42,6 +43,25 @@ class _UFOAnimationState extends State<UFOAnimation>
   Timer? _readinessTimer;
   bool _wasProcessing = false;
   bool _replanInFlight = false;
+  bool _departureSfxPlayed = false;
+
+  double get _departureStartT {
+    final totalMs = _controller.duration!.inMilliseconds;
+    var endMs = 0;
+    for (int i = 0; i < widget.effect.targets.length; i++) {
+      final holdMs =
+          (widget.effect.beamTypes[i] == UFOBeamType.abduct
+              ? ufoAbductDuration.inMilliseconds
+              : 0) +
+          100;
+      final hoverEndMs =
+          widget.effect.beamDelays[i].inMilliseconds +
+          ufoBeamDuration.inMilliseconds +
+          holdMs;
+      if (hoverEndMs > endMs) endMs = hoverEndMs;
+    }
+    return endMs / totalMs;
+  }
 
   @override
   void initState() {
@@ -174,6 +194,11 @@ class _UFOAnimationState extends State<UFOAnimation>
       }
     }
 
+    if (!_departureSfxPlayed && t >= _departureStartT) {
+      _departureSfxPlayed = true;
+      context.read<LevelState>().audio.playSfx(Sfx.ufoFlight);
+    }
+
     _activeBeams.removeWhere((beam) => beam.isComplete);
     for (final beam in _activeBeams) {
       beam.update(t);
@@ -211,6 +236,10 @@ class _UFOAnimationState extends State<UFOAnimation>
         startTime: _controller.value,
       ),
     );
+
+    if (beamType == UFOBeamType.explosive) {
+      context.read<LevelState>().audio.playSfx(Sfx.ufoBeam);
+    }
 
     if (beamType == UFOBeamType.abduct) {
       final levelState = context.read<LevelState>();

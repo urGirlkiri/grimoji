@@ -94,7 +94,7 @@ void main() async {
 
   await profileController.load();
   profileController.checkCauldronRegen();
-  // profileController.updatePowerupCount('blood', 100);
+  // profileController.updatePowerupCount('ufo', 100);
 
   if (settingsController.dailyClaimReminderOn.value) {
     if (await reminder.areNotificationsEnabled()) {
