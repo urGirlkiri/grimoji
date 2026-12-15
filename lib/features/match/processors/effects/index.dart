@@ -291,6 +291,7 @@ class EffectsProcessor {
         consumedTiles.add(TileCoordinate(row: row, col: col));
         tile.isSwallowTarget = false;
         tile.isSwallowTrigger = false;
+        tile.isSwallowConsumed = true;
       }
       if (tile.isRowClearTrigger) {
         lineClearEvents.add(

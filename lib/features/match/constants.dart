@@ -77,8 +77,12 @@ const Duration lineClearDuration = Duration(milliseconds: 300);
 
 // ==== Black Hole Swallow ===
 
+/// How long the black hole trigger tile spins down out of existence, matching
+/// the spin its swallowed victims use.
+const Duration swallowTriggerDuration = Duration(milliseconds: 450);
+
 /// The pacing lock that pauses the board logic while a black hole spins and sucks an emoji down.
-const Duration swallowAnimationLock = Duration(milliseconds: 700);
+const Duration swallowAnimationLock = Duration(milliseconds: 1000);
 
 // ==== Fever Mode ===
 

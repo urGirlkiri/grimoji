@@ -24,6 +24,7 @@ class Tile {
 
   bool isSwallowTrigger = false;
   bool isSwallowTarget = false;
+  bool isSwallowConsumed = false;
 
   bool isLineClearTrigger = false;
   bool isLineClearTarget = false;
@@ -97,6 +98,7 @@ class Tile {
 
     newTile.isSwallowTarget = isSwallowTarget;
     newTile.isSwallowTrigger = isSwallowTrigger;
+    newTile.isSwallowConsumed = isSwallowConsumed;
 
     newTile.isLineClearTrigger = isLineClearTrigger;
     newTile.isLineClearTarget = isLineClearTarget;
@@ -142,6 +144,7 @@ class Tile {
 
     isSwallowTarget = false;
     isSwallowTrigger = false;
+    isSwallowConsumed = false;
 
     isLineClearTrigger = false;
     isLineClearTarget = false;

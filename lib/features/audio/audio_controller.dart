@@ -119,6 +119,7 @@ class AudioController {
         Sfx.ufoBeam,
         Sfx.ufoAbduct,
         Sfx.wheelRoll,
+        Sfx.glug,
       ]),
     );
   }

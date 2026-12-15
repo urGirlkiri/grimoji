@@ -1,14 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/swallow.dart';
+import 'package:grimoji/features/match/board/widgets/tile_grid/tile/swallow_trigger.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_content/index.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/index.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/models/tile.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 import 'package:grimoji/widgets/painters/crack.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TileWidget extends StatelessWidget {
   const TileWidget({
@@ -80,19 +81,7 @@ class TileWidget extends StatelessWidget {
     }
 
     if (tile.isSwallowTrigger) {
-      content = content
-          .animate()
-          .scale(
-            begin: Offset.zero,
-            end: const Offset(1.1, 1.1),
-            duration: 150.ms,
-            curve: Curves.easeOutBack,
-          )
-          .then()
-          .shake(hz: 8, duration: 200.ms, curve: Curves.linear)
-          .rotate(begin: 0, end: -6, duration: 450.ms, curve: Curves.linear)
-          .then()
-          .scale(end: Offset.zero, duration: 150.ms, curve: Curves.easeInBack);
+      content = SwallowTrigger(child: content);
     }
 
     if (tile.isLineClearTrigger) {
@@ -139,7 +128,9 @@ class TileWidget extends StatelessWidget {
       height: tHeight,
       child: Builder(
         builder: (context) {
-          if (tile.hasTargetFlown || tile.isAbducted) {
+          if (tile.hasTargetFlown ||
+              tile.isAbducted ||
+              tile.isSwallowConsumed) {
             return const SizedBox.shrink();
           }
 

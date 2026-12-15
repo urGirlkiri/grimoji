@@ -148,6 +148,7 @@ class GameCoordinator {
     state.updateUI();
 
     if (_effects.hasSwallowPending) {
+      audio.playSfx(Sfx.glug);
       if (!await _safeDelay(swallowAnimationLock)) return;
     }
 
@@ -217,6 +218,7 @@ class GameCoordinator {
 
       final hasSwallow = _effects.hasSwallowPending;
       if (hasSwallow) {
+        audio.playSfx(Sfx.glug);
         if (!await _safeDelay(swallowAnimationLock)) return;
       }
 
