@@ -75,8 +75,11 @@ class FeverProcessor {
   }
 
   void skip() {
-    _skipRequested = true;
+    state.skipVisuals = true;
   }
+
+  Future<void> _wait(Duration duration) =>
+      state.skipVisuals ? Future<void>.value() : Future<void>.delayed(duration);
 
   Future<bool> executeSequence({
     required int bonusBombs,
@@ -105,6 +108,7 @@ class FeverProcessor {
   }
 
   void _finishFever(bool completed) {
+    state.skipVisuals = false;
     state.setFeverTime(false);
     if (completed) {
       state.setFeverComplete(true);
@@ -128,12 +132,12 @@ class FeverProcessor {
       boardManager.spawnBomb();
       onSpawn();
       state.updateUI();
-      await Future<void>.delayed(feverBombSpawnInterval);
+      await _wait(feverBombSpawnInterval);
     }
 
     if (bonusBombs == 0) return !_shouldAbort;
 
-    await Future<void>.delayed(feverDetonationChainDelay);
+    await _wait(feverDetonationChainDelay);
     if (!await _waitIfPaused()) return false;
     for (var index = 0; index < bonusBombs; index++) {
       if (!await _waitIfPaused() || boardManager.countSafeBombs() == 0) break;
@@ -145,7 +149,7 @@ class FeverProcessor {
 
       boardManager.triggerNextBomb();
       state.updateUI();
-      await Future<void>.delayed(feverDetonationChainDelay);
+      await _wait(feverDetonationChainDelay);
       if (!await _waitIfPaused()) return false;
 
       await cascadeSequence(focusCoordinate);
@@ -159,7 +163,7 @@ class FeverProcessor {
       state.setReFeverBombs(boardManager.countSafeBombs());
       state.decrementFeverTimer();
       state.updateUI();
-      await Future<void>.delayed(feverClockTickInterval);
+      await _wait(feverClockTickInterval);
     }
 
     if (!await _waitIfPaused()) return false;
@@ -253,7 +257,7 @@ class FeverProcessor {
     }
 
     state.updateUI();
-    await Future<void>.delayed(swallowAnimationLock);
+    await _wait(swallowAnimationLock);
     if (_shouldAbort) return false;
     await sweepBehaviors();
     return !_shouldAbort;

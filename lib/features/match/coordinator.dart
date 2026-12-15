@@ -286,6 +286,7 @@ class GameCoordinator {
 
   void skipFever() {
     state.setGameOver();
+    state.skipVisuals = true;
     _fever.skip();
   }
 
@@ -720,14 +721,16 @@ class GameCoordinator {
   }
 
   Future<bool> _safeDelay(Duration duration) async {
+    if (state.skipVisuals) return !state.isDisposed;
     await Future.delayed(duration);
     return !state.isDisposed;
   }
 
   Future<bool> _refreshAndWait(Duration duration) async {
     state.updateUI();
-    await waitForEndOfFrame();
+    await waitForEndOfFrame(skip: state.skipVisuals);
     if (state.isDisposed) return false;
+    if (state.skipVisuals) return true;
     await Future.delayed(duration);
     return !state.isDisposed;
   }
@@ -872,17 +875,25 @@ class GameCoordinator {
         if (state.isDisposed) return false;
       }
     }
+
     if (simultaneous) {
       state.updateUI();
-      final longest = ghosts.any((g) => g.effect.isHaunting)
-          ? ghostHauntDuration
-          : ghostDiveDuration;
-      if (!await _safeDelay(longest)) return false;
-      for (final animation in animations) {
-        await animation;
-        if (state.isDisposed) return false;
+      if (state.skipVisuals) {
+        for (final animation in animations) {
+          if (animation != null) unawaited(animation);
+        }
+      } else {
+        final longest = ghosts.any((g) => g.effect.isHaunting)
+            ? ghostHauntDuration
+            : ghostDiveDuration;
+        if (!await _safeDelay(longest)) return false;
+        for (final animation in animations) {
+          await animation;
+          if (state.isDisposed) return false;
+        }
       }
     }
+
     final dives = ghosts.where((g) => !g.effect.isHaunting).toList();
     _resolveCollectedEmojis(await _effects.completeGhostEffects(ghosts));
     if (dives.isNotEmpty) {

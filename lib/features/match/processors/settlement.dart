@@ -79,6 +79,7 @@ class SettlementProcessor {
 
   Future<bool> _delay(Duration duration) async {
     state.updateUI();
+    if (state.skipVisuals) return !state.isDisposed;
     await Future.delayed(duration);
     return !state.isDisposed;
   }
