@@ -84,3 +84,21 @@ It went green eventually.
 The "now" graph in Journal 1 is from that run.
 
 ---
+
+## Journal 4 | The juice pass | December 9th | ~2 hours
+
+Small polish session.
+
+The punch felt about 95% right after yesterday but the whoosh still fired on impact, which is technically correct but viscerally late: the glove is already out of sight by then and it reads more like an echo than an instant hit.
+
+Now [punch.dart](lib/features/level/widgets/footer/powerups/punch.dart) fires the sfx ~190ms into the [fly animation](lib/features/level/widgets/overlays/punch_animation/animation.dart) instead, so the whoosh carries through the flight and lands exactly on the hit.
+
+This creates the illusion of an instant knockout. Smoothest juice in the game right now.
+
+Also bumped the [daily claim notification](lib/services/notifications/daily_claim.dart) to high importance and swapped the status bar icon to `@drawable/ic_launcher_monochrome` in the [notification service](lib/services/notifications/index.dart), android was showing the full color launcher icon and it looked off. Fun trap: android locks a channel's importance once it's created, so raising it meant minting a new channel id, hence `daily_claim_reminder_v2`.
+
+Housekeeping while i was at it: migrated all the material imports to the new `material_ui` package.
+
+## ![The glove flying over the board mid-punch](assets/journals/punch-glove-flight.png)
+
+---
