@@ -89,9 +89,9 @@ The "now" graph in Journal 1 is from that run.
 
 Small polish session.
 
-The punch felt about 95% right after yesterday but the whoosh still fired on impact, which is technically correct but viscerally late: the glove is already out of sight by then and it reads more like an echo than an instant hit.
+The punch felt about 95% right after yesterday but the punch sfx still fired on impact, which is technically correct but viscerally late: the glove is already out of sight by then and it reads more like an echo than an instant hit.
 
-Now [punch.dart](lib/features/level/widgets/footer/powerups/punch.dart) fires the sfx ~190ms into the [fly animation](lib/features/level/widgets/overlays/punch_animation/animation.dart) instead, so the whoosh carries through the flight and lands exactly on the hit.
+Now [punch.dart](lib/features/level/widgets/footer/powerups/punch.dart) fires the sfx ~190ms into the [fly animation](lib/features/level/widgets/overlays/punch_animation/animation.dart) instead, so it carries through the flight and lands exactly on the hit.
 
 This creates the illusion of an instant knockout. Smoothest juice in the game right now.
 
@@ -169,7 +169,7 @@ UFO first.
 
 Its sfx ran on a fixed timeline, so the abduct zap and the ship's departure were always a little off from what was on screen. The beams now fire their own sounds at the moment they actually land, and departure waits for the last beam's hover to end before the fly-away sfx goes.
 
-Then i went further and wapped in a better abduct sound, and while i was in the animation i made the beam retract upward carrying the abducted emoji instead of just blinking out.
+Then i went further and swapped in a better abduct sound, and while i was in the animation i made the beam retract upward carrying the abducted emoji instead of just blinking out.
 
 Now it looks like a more intentional abduction.
 
@@ -177,14 +177,46 @@ Then the wheel roll.
 
 The roll was a fixed-length clip which always made its sfx cut before it walked over the final emoji in its path. The audio controller learned loops for this: the roll now plays until the wheels actually finish touching emojis, then stops.
 
-Black hole got the funniest one: a swalloing glug. It also spins along with whatever it's swallowing now, so the whole thing reads like an actual gulp instead of a tile silently blinking out of existence.
+Black hole got the funniest one: a swallowing glug. It also spins along with whatever it's swallowing now, so the whole thing reads like an actual gulp instead of a tile silently blinking out of existence.
 
 Last, cascades.
 
-Combos sounded identical every step, flat and unstasifying even during huge combos. Now, the sfx player can take a playbackRate , and each cascade step pitches the combo chime up a notch, capped before it gets annoying.
+Combos sounded identical every step, flat and unsatisfying even during huge combos. Now, the sfx player can take a playbackRate, and each cascade step pitches the combo chime up a notch, capped before it gets annoying.
 
-Long chains finally sound like they're escalating which is more satsifying.
+Long chains finally sound like they're escalating which is more satisfying.
 
 Closed out by pulling the end-of-frame waits into a timeout safe util in [frame.dart](lib/utils/frame.dart), mostly so tests stop flaking on them.
 
-## ![GAME FEEL](assets/journals/game-feel.png)
+![GAME FEEL](assets/journals/game-feel.png)
+
+---
+
+## Journal 9 | The honest skip button | December 15th | ~4 hours
+
+Started with a ghost bug: the pause dialog flashing for a single frame every time a level loads.
+
+Traced it to a lifecycle quirk.
+
+Desktop flutter fires a transient `inactive` during window init, the handler paused instantly, `resumed` unpaused right after, and the dialog popped in and out of existence. The fix was a 500ms debounce: real alt-tabs still pause, startup blips get cancelled by the resume that always follows them.
+
+Then the punch refused to make a sound, and the file was the criminal all along.
+
+`punch.m4a` shipped as 24kHz mono, a format some platforms just won't decode. Every play call succeeded and nothing came out of the speakers. Re-encoded it to the same AAC-LC 48kHz mono as `poof.m4a`, the format family every working sfx already lives in.
+
+Then i rewired poof timing to the blood-drop pattern anyway. The glove animation marks its own frames, so the punch sfx now fires mid-flight as the glove closes in and the poof lands on the exact impact frame the moment it connects. Before it was a blind delay after the animation ended.
+
+Then tests reminded me why i have tests.
+
+Ten failures, all the same story: the new `endOfFrame` waits hang forever under `fakeAsync` because fake clocks don't pump frames. That's what `waitForEndOfFrame`'s 100ms timeout is for. Real app gets the frame sync, tests fall through. One failure was different, a stale test asserting tile coordinates mid-pipeline, when `applyGravity` now deliberately leaves survivors' coords stale as their fall start position. The test asserts after `triggerInitialFall` now. Same invariant, correct phase.
+
+Then the headline.
+
+Skipping fever used to mean "abort and take whatever score exists". Every undetonated bomb and unplayed sweep just vanished into the void.
+
+Now skip means "finish fast, silently".
+
+A `skipVisuals` flag turns every delay and frame-wait into a no-op, so the whole remaining sequence (bombs, cascades, ghost dives, pole clears, every collected emoji and combo point) computes in milliseconds and the win lands with the real final stars instead of whatever the score happened to be.
+
+Two suppressions made the skip actually quiet: `suppressSfx` on the audio controller so twenty sounds don't compress into a machine gun rounds, and gating the ghost and wheel spawns so nothing animates over a board that's already fastvforwaded.
+
+![GAME FEEL](assets/journals/game-feel.png)
