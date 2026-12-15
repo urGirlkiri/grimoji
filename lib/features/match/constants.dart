@@ -219,3 +219,27 @@ const Duration clownEmojiCycleDuration = Duration(milliseconds: 150);
 
 /// Duration of the glow effect on the clown during shuffle.
 const Duration clownGlowDuration = Duration(milliseconds: 2000);
+
+// ─── Comet ─────────────────────────────────────────────────────────────────
+
+/// How far the comet blast reaches from the impactt tile (1 = 3x3 square)
+const int cometBlastRadius = 1;
+
+const cometFly = 600;
+const cometBurst = 600;
+
+/// How long the comet takes to dive onto the target tile
+const Duration cometFlyDuration = Duration(milliseconds: cometFly);
+
+// How long the impact flash and debris linger after the comet lands.
+const Duration cometBurstDuration = Duration(milliseconds: cometBurst);
+
+/// Total Lifetime of the comet dive animation
+const Duration cometTotalDuration = Duration(
+  milliseconds: cometFly + cometBurst,
+);
+
+/// How long the comet effect entry lives in the effect manager after creation.
+const Duration cometLifetime = Duration(
+  milliseconds: cometFly + cometBurst + 300,
+);

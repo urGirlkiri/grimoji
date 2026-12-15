@@ -359,6 +359,56 @@ class GameCoordinator {
     await _cascadeSequence(coord);
   }
 
+  TileSet _cometBlastArea(TileCoordinate center) {
+    final tiles = <TileCoordinate>{};
+    for (var dr = -cometBlastRadius; dr <= cometBlastRadius; dr++) {
+      for (var dc = -cometBlastRadius; dc <= cometBlastRadius; dc++) {
+        final r = center.row + dr;
+        final c = center.col + dc;
+        if (r >= 0 &&
+            r < BoardManager.rows &&
+            c >= 0 &&
+            c < BoardManager.cols) {
+          tiles.add(TileCoordinate(row: r, col: c));
+        }
+      }
+    }
+    return tiles;
+  }
+
+  void cometImpact(TileCoordinate center) {
+    if (state.isGameOver || state.isPaused) return;
+
+    for (final coord in _cometBlastArea((center))) {
+      engine.grid[coord.row][coord.col].isExploding = true;
+    }
+    state.updateUI();
+  }
+
+  Future<void> cometTile(TileCoordinate center) async {
+    if (state.isGameOver || state.isPaused || state.isProcessing) return;
+
+    state.setProcessing(true);
+
+    final blast = _cometBlastArea(center);
+    final collected = <CollectedEmoji>[];
+
+    for (final coord in blast) {
+      final tile = engine.grid[coord.row][coord.col];
+      if (tile.emoji == engine.level.targetEmoji) {
+        collected.add(CollectedEmoji(emoji: tile.emoji, count: 1));
+      }
+    }
+
+    if (collected.isNotEmpty) _resolveCollectedEmojis(collected);
+
+    await _safeDelay(matchFreezeDuration);
+    if (state.isDisposed) return;
+
+    await _settlement.settleBoard(BoardRegion(blast));
+    await _cascadeSequence(center);
+  }
+
   Future<void> testTubeImpact(
     TileCoordinate coord,
     GameEmoji targetEmoji,

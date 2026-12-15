@@ -75,6 +75,10 @@ class LevelState extends ChangeNotifier {
 
   void Function(TileCoordinate)? onBloodDrop;
   void Function(TileCoordinate)? onTestTube;
+
+  void Function(TileCoordinate)? onComet;
+  void Function(TileCoordinate)? onCometImpact;
+
   void Function()? onUFO;
   void Function(int beamIndex, TileCoordinate coord, UFOBeamType beamType)?
   onUFOBeamImpact;
@@ -127,6 +131,10 @@ class LevelState extends ChangeNotifier {
       hasMaxCStars: () => _crimsonTracker.hasMaxStars,
       startingBoosters: startingBoosters,
     );
+
+    onCometImpact = (coord) {
+      coordinator.cometImpact(coord);
+    };
 
     onUFOBeamImpact = (beamIndex, coord, beamType) {
       coordinator.ufoBeamImpact(beamIndex, coord, beamType);
@@ -349,6 +357,21 @@ class LevelState extends ChangeNotifier {
     onTestTube?.call(coord);
   }
 
+  void triggerUFO() {
+    audio.playSfx(Sfx.ufoFlight);
+    onUFO?.call();
+  }
+
+  void triggerComet(TileCoordinate coord) {
+    audio.playSfx(Sfx.cometFlight);
+    onComet?.call(coord);
+  }
+
+  void impactComet(TileCoordinate coord) {
+    audio.playSfx(Sfx.cometImpact);
+    onCometImpact?.call(coord);
+  }
+
   void impactUFOBeam(
     int beamIndex,
     TileCoordinate coord,
@@ -358,11 +381,6 @@ class LevelState extends ChangeNotifier {
       audio.playSfx(Sfx.ufoAbduct);
     }
     onUFOBeamImpact?.call(beamIndex, coord, beamType);
-  }
-
-  void triggerUFO() {
-    audio.playSfx(Sfx.ufoFlight);
-    onUFO?.call();
   }
 
   void completePowerupAnimation() {
