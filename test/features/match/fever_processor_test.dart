@@ -6,6 +6,7 @@ import 'package:grimoji/features/match/processors/effects/index.dart';
 import 'package:grimoji/features/match/processors/fever/index.dart';
 import 'package:grimoji/features/match/processors/settlement.dart';
 import 'package:grimoji/features/match/state.dart';
+
 import '../../helpers/test_level.dart';
 import '../../mocks/audio_controller.dart';
 
@@ -78,19 +79,17 @@ void main() {
       expect(state.isFeverTime, isFalse);
     });
 
-    test(
-      'skipping an active fever exits through the shared cleanup path',
-      () async {
-        state.setProcessing(true);
-        final sequence = fever.executeSequence(bonusBombs: 0, onSpawn: () {});
+    test('skipping an active fever fast-forwards it to completion', () async {
+      final sequence = fever.executeSequence(bonusBombs: 0, onSpawn: () {});
 
-        fever.skip();
+      fever.skip();
+      expect(state.skipVisuals, isTrue);
 
-        expect(await sequence, isFalse);
-        expect(state.isFeverComplete, isFalse);
-        expect(state.isFeverTime, isFalse);
-      },
-    );
+      expect(await sequence, isTrue);
+      expect(state.isFeverComplete, isTrue);
+      expect(state.isFeverTime, isFalse);
+      expect(state.skipVisuals, isFalse);
+    });
 
     test('exits early when hasCrimsonMaxStars returns true', () async {
       final level = TestLevel.create();

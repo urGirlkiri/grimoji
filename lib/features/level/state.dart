@@ -237,11 +237,15 @@ class LevelState extends ChangeNotifier {
         });
   }
 
-  void skipFeverAndComplete() {
+  Future<void> skipFeverAndComplete() async {
     if (_isDisposed) return;
     coordinator.skipFever();
     audio.playMenuMusic();
     gameState.setHasTargetCombo(true);
+    while (gameState.isFeverTime && !_isDisposed) {
+      await Future.delayed(const Duration(milliseconds: 50));
+    }
+    if (_isDisposed) return;
     onWin.call(goalManager.calculateStars());
   }
 

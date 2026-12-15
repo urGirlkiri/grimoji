@@ -35,8 +35,6 @@ class FeverProcessor {
   final Future<bool> Function() sweepBehaviors;
   final bool Function() hasMaxCStars;
 
-  bool _skipRequested = false;
-
   FeverProcessor({
     required this.engine,
     required this.state,
@@ -50,8 +48,7 @@ class FeverProcessor {
     required this.hasMaxCStars,
   });
 
-  bool get _shouldAbort =>
-      _skipRequested || state.isDisposed || hasMaxCStars();
+  bool get _shouldAbort => state.isDisposed || hasMaxCStars();
 
   Future<bool> _waitIfPaused() async {
     while (state.isPaused && !_shouldAbort) {
@@ -97,7 +94,6 @@ class FeverProcessor {
   }
 
   void _beginFever(int bonusBombs) {
-    _skipRequested = false;
     state.setFeverComplete(false);
     state.setFeverTime(true);
     state.setFeverBombCount(bonusBombs);
