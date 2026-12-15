@@ -1,7 +1,6 @@
 import 'dart:developer' as dev;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:grimoji/app/index.dart';
@@ -18,6 +17,7 @@ import 'package:grimoji/features/settings/models/settings_data.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 void main() async {
@@ -94,6 +94,7 @@ void main() async {
 
   await profileController.load();
   profileController.checkCauldronRegen();
+  // profileController.updatePowerupCount('blood', 100);
 
   if (settingsController.dailyClaimReminderOn.value) {
     if (await reminder.areNotificationsEnabled()) {

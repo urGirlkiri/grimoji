@@ -205,9 +205,9 @@ class BoardManager {
       if (destroyedCount == 0) continue;
 
       if (destroyedCount > 0) {
-        _log.info(
-          'Gravity col $c: destroyed=$destroyedCount highestRow=$highestDestroyedRow remaining=${remainingTiles.length}',
-        );
+        // _log.info(
+        //   'Gravity col $c: destroyed=$destroyedCount highestRow=$highestDestroyedRow remaining=${remainingTiles.length}',
+        // );
       }
 
       affectedColumns.add(c);

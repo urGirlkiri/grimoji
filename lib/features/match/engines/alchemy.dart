@@ -57,9 +57,9 @@ class AlchemyEngine {
     final TileSet transmutedTiles = {};
     final TileSet transformed = {};
 
-    _log.info(
-      'Cascade step: ${matchedGroups.length} groups, tilesToDestroy=${tilesToDestroy.length}, transformed=${transformed.length}',
-    );
+    // _log.info(
+    //   'Cascade step: ${matchedGroups.length} groups, tilesToDestroy=${tilesToDestroy.length}, transformed=${transformed.length}',
+    // );
 
     int mergedEmojis = 0;
 

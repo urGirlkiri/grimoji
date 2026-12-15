@@ -454,7 +454,7 @@ class LevelState extends ChangeNotifier {
   void startLevel() {
     if (_isDisposed || _hasStarted) return;
     _hasStarted = true;
-    
+
     audio.playLevelMusic();
     timeManager.start();
     coordinator.startInitialDrop();
