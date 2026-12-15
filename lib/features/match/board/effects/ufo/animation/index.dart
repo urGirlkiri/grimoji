@@ -226,27 +226,27 @@ class _UFOAnimationState extends State<UFOAnimation>
     final targetX = (target.col * stepX) + (widget.tileWidth / 2);
     final targetY = (target.row * stepY) + (widget.tileHeight / 2);
     final ufoY = -widget.tileHeight * 0.2;
+    final ufoSize = widget.tileWidth * 0.8;
+    final ufoCenterY = (-widget.tileHeight * 0.2) + (ufoSize / 2);
+
+    if (beamType == UFOBeamType.explosive) {
+      context.read<LevelState>().audio.playSfx(Sfx.ufoBeam);
+    }
 
     _activeBeams.add(
       BeamAnimation(
         targetX: targetX,
         targetY: targetY,
         ufoY: ufoY,
+        abductEndY: beamType == UFOBeamType.abduct ? ufoCenterY : targetY,
         beamType: beamType,
         startTime: _controller.value,
       ),
     );
 
-    if (beamType == UFOBeamType.explosive) {
-      context.read<LevelState>().audio.playSfx(Sfx.ufoBeam);
-    }
-
     if (beamType == UFOBeamType.abduct) {
       final levelState = context.read<LevelState>();
       final tile = levelState.boardManager.gridTiles[target.row][target.col];
-
-      final ufoSize = widget.tileWidth * 0.8;
-      final ufoCenterY = (-widget.tileHeight * 0.2) + (ufoSize / 2);
 
       late final AbductedEmojiWidget abductWidget;
       abductWidget = AbductedEmojiWidget(
