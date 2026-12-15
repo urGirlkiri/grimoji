@@ -160,3 +160,31 @@ Something like the first time you notice the stink.
 ![The poop emoji leaking stinky green smoke on the board](assets/journals/poop-stinky-smoke.png)
 
 ---
+
+## Journal 8 | Powerup sfx timing | December 15th | ~3 hours
+
+The morning's autopsy left me with a pattern: fire the sound on the animation event, not next to it. So i went down the footer powerups and gave each the same treatment.
+
+UFO first.
+
+Its sfx ran on a fixed timeline, so the abduct zap and the ship's departure were always a little off from what was on screen. The beams now fire their own sounds at the moment they actually land, and departure waits for the last beam's hover to end before the fly-away sfx goes.
+
+Then i went further and wapped in a better abduct sound, and while i was in the animation i made the beam retract upward carrying the abducted emoji instead of just blinking out.
+
+Now it looks like a more intentional abduction.
+
+Then the wheel roll.
+
+The roll was a fixed-length clip which always made its sfx cut before it walked over the final emoji in its path. The audio controller learned loops for this: the roll now plays until the wheels actually finish touching emojis, then stops.
+
+Black hole got the funniest one: a swalloing glug. It also spins along with whatever it's swallowing now, so the whole thing reads like an actual gulp instead of a tile silently blinking out of existence.
+
+Last, cascades.
+
+Combos sounded identical every step, flat and unstasifying even during huge combos. Now, the sfx player can take a playbackRate , and each cascade step pitches the combo chime up a notch, capped before it gets annoying.
+
+Long chains finally sound like they're escalating which is more satsifying.
+
+Closed out by pulling the end-of-frame waits into a timeout safe util in [frame.dart](lib/utils/frame.dart), mostly so tests stop flaking on them.
+
+## ![GAME FEEL](assets/journals/game-feel.png)
