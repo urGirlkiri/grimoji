@@ -495,6 +495,8 @@ class GameCoordinator {
 
       if (!isFirstMatch) {
         state.incrementCombo();
+        final rate = (1.0 + state.currentComboMultiplier * 0.1).clamp(1.0, 1.5);
+        audio.playSfx(Sfx.comboChime, playbackRate: rate);
       }
 
       if (!await _handleMatchAnimations(
