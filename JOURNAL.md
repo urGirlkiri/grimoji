@@ -102,3 +102,23 @@ Housekeeping while i was at it: migrated all the material imports to the new `ma
 ## ![The glove flying over the board mid-punch](assets/journals/punch-glove-flight.png)
 
 ---
+
+## Journal 5 | Board lifecycle bugs | December 9th | ~4 hours
+
+While playing the game on my ipad i noticed two bugs that i had to record and relay, only then did i finaly notice the cause n effect.
+
+First: the level was secretly restarting itself. Board refills could re-enter [`startLevel`](lib/features/level/state.dart), so a level that was already running would suddenly replay the music and the initial drop like it just booted.
+
+Which is not a feature.
+
+There was no guard at all, so the fix was a `_hasStarted` flag. `startLevel` runs once per level instance now, refills can knock all they want.
+
+Then the late night one.
+
+Cascade refills looked wrong and for a while i couldn't say why. Turns out incoming tiles dropping from above the board and surviving tiles sliding into cleared slots were animating in different rendered phases, so they visibly started at different times.
+
+The solution was moving the incoming tiles into the same phase in [settlement](lib/features/match/processors/settlement.dart) and now the whole board falls together like it should.
+
+![The cascade trigger](assets/journals/cascade-refill-seam.png)
+
+---
