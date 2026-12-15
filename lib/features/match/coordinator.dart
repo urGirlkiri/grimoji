@@ -640,7 +640,7 @@ class GameCoordinator {
 
   Future<void> _runCoreCascadeLoop(TileCoordinate focusCoordinate) async {
     if (state.isDisposed) return;
-    announcer.clear();
+    if (!_isDrainingBeamImpacts) announcer.clear();
     state.setComboMultiplier(0);
     state.resetTilesCleared();
 
@@ -897,15 +897,15 @@ class GameCoordinator {
 
     if (drained.clearedLines.isNotEmpty) {
       if (!await _refreshAndWait(lineClearBeamDuration)) return false;
+      switch (drained.lineClearEvents.length) {
+        case 1:
+          audio.playSfx(Sfx.liteWhoosh);
+        case 2:
+          audio.playSfx(Sfx.mediumWhoosh);
+        default:
+          audio.playSfx(Sfx.strongWhoosh);
+      }
       for (final event in drained.lineClearEvents) {
-        switch (drained.lineClearEvents.length) {
-          case 1:
-            audio.playSfx(Sfx.liteWhoosh);
-          case 2:
-            audio.playSfx(Sfx.mediumWhoosh);
-          case 3:
-            audio.playSfx(Sfx.strongWhoosh);
-        }
         onLineClear?.call(event.row, event.col, event.isHorizontal);
       }
       await WidgetsBinding.instance.endOfFrame;

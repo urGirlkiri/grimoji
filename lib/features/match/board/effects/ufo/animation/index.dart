@@ -2,9 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:grimoji/features/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effects/ufo/animation/abducted_emoji.dart';
@@ -16,6 +14,7 @@ import 'package:grimoji/features/match/board/effects/ufo/models/keyframe.dart';
 import 'package:grimoji/features/match/board/manager.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class UFOAnimation extends StatefulWidget {
@@ -77,7 +76,6 @@ class _UFOAnimationState extends State<UFOAnimation>
 
     if (_wasProcessing && hasPendingBeams) {
       _wasProcessing = false;
-      levelState.audio.playSfx(Sfx.ufoFlight);
       _replanRemainingBeams();
     }
 
@@ -106,13 +104,17 @@ class _UFOAnimationState extends State<UFOAnimation>
       );
       if (!mounted) return;
 
-      for (int j = 0; j < remaining && j < plan.targets.length; j++) {
+      for (int j = 0; j < remaining; j++) {
         final idx = firstPending + j;
-        widget.effect.targets[idx] = plan.targets[j];
-        widget.effect.beamTypes[idx] = plan.beamTypes[j];
-        widget.effect.tileIds[idx] = j < plan.tileIds.length
-            ? plan.tileIds[j]
-            : '';
+        if (j < plan.targets.length) {
+          widget.effect.targets[idx] = plan.targets[j];
+          widget.effect.beamTypes[idx] = plan.beamTypes[j];
+        }
+        if (idx < widget.effect.tileIds.length) {
+          widget.effect.tileIds[idx] = j < plan.tileIds.length
+              ? plan.tileIds[j]
+              : '';
+        }
       }
     } finally {
       _replanInFlight = false;
