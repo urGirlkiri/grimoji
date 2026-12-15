@@ -55,8 +55,8 @@ class BoardManager {
       } while (gridTiles[barberRow][barberCol].emoji == Emojis.impSmile);
       gridTiles[barberRow][barberCol].emoji = Emojis.barberPole;
     }
-    // gridTiles[0][0].emoji = Emojis.barberPole;
-    // gridTiles[0][1].emoji = Emojis.barberPole;
+    // gridTiles[0][0].emoji = Emojis.poop;
+    // gridTiles[0][1].emoji = Emojis.poop;
 
     // gridTiles[1][1].emoji = Emojis.clown;
     // gridTiles[1][1].emoji = Emojis.bomb;

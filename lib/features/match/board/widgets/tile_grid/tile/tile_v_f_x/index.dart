@@ -1,11 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/alchemy/reactions/models/reaction.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
-import 'package:grimoji/features/match/models/tile.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/explosion.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/match.dart';
+import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/poop_smoke/index.dart';
+import 'package:grimoji/features/match/models/tile.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TileVFX extends StatelessWidget {
   final Tile tile;
@@ -21,7 +22,6 @@ class TileVFX extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final reaction = RecipeBook.getReactionFor(displayEmoji);
     final isExplosive =
         reaction != null && reaction.type == ReactionType.explosive;
@@ -30,6 +30,10 @@ class TileVFX extends StatelessWidget {
       return isExplosive
           ? TileExplosion(size: tWidth)
           : TileMatch(size: tWidth, color: palette.mist);
+    }
+
+    if (displayEmoji == Emojis.poop) {
+      return PoopSmoke(size: tWidth);
     }
 
     return const SizedBox.shrink();
