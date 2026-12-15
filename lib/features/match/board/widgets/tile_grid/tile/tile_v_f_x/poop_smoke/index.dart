@@ -24,18 +24,15 @@ class _PoopSmokeState extends State<PoopSmoke> {
   final List<GridParticle> _particles = [];
   final Random _random = Random();
   Timer? _timer;
-  int _ticks = 0;
 
   @override
   void initState() {
     super.initState();
+    _spawnBurst();
     _timer = Timer.periodic(_tick, _onTick);
   }
 
   void _onTick(Timer timer) {
-    _ticks++;
-    if (_ticks % 3 == 0) _spawnPuff();
-
     const dt = 0.05;
 
     for (final p in _particles) {
@@ -44,26 +41,32 @@ class _PoopSmokeState extends State<PoopSmoke> {
     }
     _particles.removeWhere((p) => p.life <= 0);
 
+    if (_particles.isEmpty) {
+      timer.cancel();
+      _timer = null;
+    }
+
     if (mounted) setState(() {});
   }
 
-  void _spawnPuff() {
+  void _spawnBurst() {
     final w = widget.size;
     final centerX = w / 2;
-    final bottomY = w * 0.75;
+    final centerY = w / 2;
 
-    for (int i = 0; i < 4; i++) {
-      final spread = (w * 0.15) + (_random.nextDouble() * w * 0.2);
+    for (int i = 0; i < 24; i++) {
+      final angle = _random.nextDouble() * 2 * pi;
+      final speed = 15.0 + _random.nextDouble() * 35.0;
 
       _particles.add(
         GridParticle(
-          x: centerX + (_random.nextDouble() - 0.5) * spread,
-          y: bottomY + (_random.nextDouble() * w * 0.1),
-          vx: (_random.nextDouble() - 0.5) * 12.0,
-          vy: -(15.0 + _random.nextDouble() * 25.0),
-          size: 3.0 + _random.nextDouble() * 4.0,
+          x: centerX + (cos(angle) * w * 0.15),
+          y: centerY + w * 0.15 + (sin(angle) * w * 0.1),
+          vx: cos(angle) * speed,
+          vy: sin(angle) * speed * 0.5 - (10.0 + _random.nextDouble() * 30.0),
+          size: 3.0 + _random.nextDouble() * 5.0,
           color: _greenShades[_random.nextInt(_greenShades.length)],
-          maxLife: 0.8 + _random.nextDouble() * 0.5,
+          maxLife: 0.7 + _random.nextDouble() * 0.6,
         ),
       );
     }
@@ -77,6 +80,8 @@ class _PoopSmokeState extends State<PoopSmoke> {
 
   @override
   Widget build(BuildContext context) {
+    if (_particles.isEmpty) return const SizedBox.shrink();
+
     return OverflowBox(
       maxWidth: widget.size,
       maxHeight: widget.size,

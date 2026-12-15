@@ -8,10 +8,8 @@ import 'package:grimoji/features/audio/sounds/sfx.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:grimoji/features/match/models/tile.dart';
 import 'package:grimoji/features/match/types.dart';
-import 'package:logging/logging.dart';
 
 class BoardManager {
-  final Logger _log = Logger('BoardManager');
   static const int rows = 8;
   static const int cols = 5;
 
@@ -55,8 +53,8 @@ class BoardManager {
       } while (gridTiles[barberRow][barberCol].emoji == Emojis.impSmile);
       gridTiles[barberRow][barberCol].emoji = Emojis.barberPole;
     }
-    // gridTiles[0][0].emoji = Emojis.poop;
-    // gridTiles[0][1].emoji = Emojis.poop;
+    // gridTiles[0][0].emoji = Emojis.impSmile;
+    // gridTiles[0][1].emoji = Emojis.impSmile;
 
     // gridTiles[1][1].emoji = Emojis.clown;
     // gridTiles[1][1].emoji = Emojis.bomb;
