@@ -151,15 +151,24 @@ class LevelState extends ChangeNotifier {
     lifecycleNotifier.addListener(_onLifecycleChanged);
   }
 
+  Timer? _lifecycleDebounce;
+
   void _onLifecycleChanged() {
     final state = lifecycleNotifier.value;
+    _lifecycleDebounce?.cancel();
+
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused) {
-      if (!gameState.isPaused && !gameState.isGameOver) {
-        coordinator.togglePause();
-      }
-    } else if (state == AppLifecycleState.resumed) {
+      _lifecycleDebounce = Timer(const Duration(milliseconds: 500), () {
+        if (!gameState.isPaused && !gameState.isGameOver) {
+          coordinator.togglePause();
+        }
+      });
+      return;
+    }
+
+    if (state == AppLifecycleState.resumed) {
       if (gameState.isPaused && !gameState.isGameOver) {
         boardManager.settleTileCoordinates();
         coordinator.togglePause();
@@ -465,6 +474,7 @@ class LevelState extends ChangeNotifier {
   @override
   void dispose() {
     _isDisposed = true;
+    _lifecycleDebounce?.cancel();
     timeManager.dispose();
     gameState.removeListener(notifyListeners);
     gameState.removeListener(_onGameStateChanged);
