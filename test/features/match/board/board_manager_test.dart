@@ -2,8 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/config/levels/game_level.dart';
 import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:grimoji/features/match/detectors/match.dart';
+import 'package:grimoji/features/match/models/coordinate.dart';
+
 import '../../../helpers/test_level.dart';
 
 void main() {
@@ -108,6 +109,7 @@ void main() {
         };
 
         boardManager.applyGravity(tilesToDestroy);
+        boardManager.triggerInitialFall();
 
         for (int r = 0; r < BoardManager.rows; r++) {
           for (int c = 0; c < BoardManager.cols; c++) {

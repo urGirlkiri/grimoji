@@ -30,6 +30,7 @@ import 'package:grimoji/features/match/processors/fever/index.dart';
 import 'package:grimoji/features/match/processors/settlement.dart';
 import 'package:grimoji/features/match/state.dart';
 import 'package:grimoji/features/match/types.dart';
+import 'package:grimoji/utils/frame.dart';
 import 'package:logging/logging.dart';
 
 class GameCoordinator {
@@ -725,7 +726,7 @@ class GameCoordinator {
 
   Future<bool> _refreshAndWait(Duration duration) async {
     state.updateUI();
-    await WidgetsBinding.instance.endOfFrame;
+    await waitForEndOfFrame();
     if (state.isDisposed) return false;
     await Future.delayed(duration);
     return !state.isDisposed;
@@ -917,7 +918,7 @@ class GameCoordinator {
       for (final event in drained.lineClearEvents) {
         onLineClear?.call(event.row, event.col, event.isHorizontal);
       }
-      await WidgetsBinding.instance.endOfFrame;
+      await waitForEndOfFrame();
       if (state.isDisposed) return false;
       await Future.delayed(preShatterDelay);
       if (state.isDisposed ||
