@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/powerups.dart';
 import 'package:grimoji/features/level/models/powerup_handler.dart';
@@ -24,14 +26,13 @@ class BloodHandler implements PowerupHandler {
 
       levelState.onPowerupImpact = () {
         levelState.coordinator.bloodDropImpact(selected);
+        unawaited(levelState.coordinator.bloodTile(selected));
       };
 
       final animation = levelState.startPowerupAnimation();
       levelState.triggerBloodDrop(selected);
 
       await animation;
-
-      await levelState.coordinator.bloodTile(selected);
     } catch (e) {
       _log.info('Cancelled: $e');
       levelState.updatePowerupHoverTarget(null);

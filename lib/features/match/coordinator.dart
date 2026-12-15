@@ -345,10 +345,10 @@ class GameCoordinator {
       const BehaviorAction(type: ActionType.clearCol),
     ];
     engine.executeBehaviorActions(actions, coord.row, coord.col);
-    audio.playSfx(Sfx.swipe);
+    audio.playSfx(Sfx.mediumWhoosh);
     state.updateUI();
 
-    await _drainBehaviorFlags();
+    await _drainBehaviorFlags(false);
     if (state.isDisposed) return;
 
     await _cascadeSequence(coord);
@@ -883,7 +883,7 @@ class GameCoordinator {
     return !state.isDisposed;
   }
 
-  Future<bool> _drainBehaviorFlags() async {
+  Future<bool> _drainBehaviorFlags([bool playLineClearWhoosh = true]) async {
     final drained = await _effects.drainBehaviorFlags();
     if (state.isDisposed) return false;
 
@@ -897,13 +897,15 @@ class GameCoordinator {
 
     if (drained.clearedLines.isNotEmpty) {
       if (!await _refreshAndWait(lineClearBeamDuration)) return false;
-      switch (drained.lineClearEvents.length) {
-        case 1:
-          audio.playSfx(Sfx.liteWhoosh);
-        case 2:
-          audio.playSfx(Sfx.mediumWhoosh);
-        default:
-          audio.playSfx(Sfx.strongWhoosh);
+      if (playLineClearWhoosh) {
+        switch (drained.lineClearEvents.length) {
+          case 1:
+            audio.playSfx(Sfx.liteWhoosh);
+          case 2:
+            audio.playSfx(Sfx.mediumWhoosh);
+          default:
+            audio.playSfx(Sfx.strongWhoosh);
+        }
       }
       for (final event in drained.lineClearEvents) {
         onLineClear?.call(event.row, event.col, event.isHorizontal);

@@ -56,6 +56,8 @@ class AudioController {
 
   final Set<String> _loadedSfx = {};
 
+  final Set<int> _pendingSfxPlayers = {};
+
   PlaylistType _currentPlaylist = PlaylistType.none;
 
   int _activeTransitionId = 0;
@@ -103,7 +105,15 @@ class AudioController {
     AudioPlayer.global.setAudioContext(audioContext);
 
     unawaited(
-      _preloadSfxs(const [Sfx.buttonTap, Sfx.ghostDive, Sfx.ghostHaunt]),
+      _preloadSfxs(const [
+        Sfx.buttonTap,
+        Sfx.ghostDive,
+        Sfx.ghostHaunt,
+        Sfx.bloodSplatter,
+        Sfx.liteWhoosh,
+        Sfx.mediumWhoosh,
+        Sfx.strongWhoosh,
+      ]),
     );
   }
 
@@ -166,13 +176,19 @@ class AudioController {
     final filename = options[_random.nextInt(options.length)];
     _log.fine(() => '- Chosen filename: $filename');
 
-    var currentIndex = _sfxPlayers.indexWhere(
-      (p) => p.state != PlayerState.playing,
-    );
+    var currentIndex = -1;
+    for (var i = 0; i < _sfxPlayers.length; i++) {
+      if (_sfxPlayers[i].state != PlayerState.playing &&
+          !_pendingSfxPlayers.contains(i)) {
+        currentIndex = i;
+        break;
+      }
+    }
     if (currentIndex == -1) {
       currentIndex = _currentSfxPlayer;
       _currentSfxPlayer = (_currentSfxPlayer + 1) % _sfxPlayers.length;
     }
+    _pendingSfxPlayers.add(currentIndex);
     final currentPlayer = _sfxPlayers[currentIndex];
 
     final double finalVolume =
@@ -181,6 +197,9 @@ class AudioController {
 
     _sfxPlayerFutures[currentIndex] = _sfxPlayerFutures[currentIndex]
         .then((_) => _playSfxAsset(currentPlayer, assetPath, finalVolume))
+        .whenComplete(() {
+          _pendingSfxPlayers.remove(currentIndex);
+        })
         .catchError((Object e, StackTrace s) {
           _log.warning('SFX playback failed for $assetPath', e, s);
         });
