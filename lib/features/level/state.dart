@@ -245,6 +245,7 @@ class LevelState extends ChangeNotifier {
     while (gameState.isFeverTime && !_isDisposed) {
       await Future.delayed(const Duration(milliseconds: 50));
     }
+    audio.suppressSfx = false;
     if (_isDisposed) return;
     onWin.call(goalManager.calculateStars());
   }

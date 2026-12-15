@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/app/lifecycle.dart' show AppLifecycleStateNotifier;
@@ -177,7 +179,7 @@ class _LevelScreenState extends State<LevelScreen> {
     if (_hasSkippedFever) return;
     _hasSkippedFever = true;
     context.readAudio.playSfx(Sfx.congrats);
-    _levelState.skipFeverAndComplete();
+    unawaited(_levelState.skipFeverAndComplete());
   }
 
   @override

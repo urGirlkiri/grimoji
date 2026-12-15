@@ -287,6 +287,7 @@ class GameCoordinator {
   void skipFever() {
     state.setGameOver();
     state.skipVisuals = true;
+    audio.suppressSfx = true;
     _fever.skip();
   }
 
@@ -824,7 +825,7 @@ class GameCoordinator {
       audio.playSfxLoop(Sfx.wheelRoll);
       try {
         for (final wheel in wheels) {
-          onWheelRoll?.call(wheel.effect);
+          if (!state.skipVisuals) onWheelRoll?.call(wheel.effect);
         }
         for (var step = 0; step < 3; step++) {
           if (!await _safeDelay(wheelBombDropInterval)) return false;
@@ -857,13 +858,15 @@ class GameCoordinator {
     final animations = <Future<void>?>[];
     final playedSfx = <Sfx>{};
     for (final ghost in ghosts) {
-      final sfx = ghost.effect.isHaunting ? Sfx.ghostHaunt : Sfx.ghostDive;
-      if (!simultaneous || playedSfx.add(sfx)) audio.playSfx(sfx);
-      animations.add(
-        ghost.effect.isHaunting
-            ? onGhostHaunt?.call(ghost.effect)
-            : onGhostDive?.call(ghost.effect),
-      );
+      if (!state.skipVisuals) {
+        final sfx = ghost.effect.isHaunting ? Sfx.ghostHaunt : Sfx.ghostDive;
+        if (!simultaneous || playedSfx.add(sfx)) audio.playSfx(sfx);
+        animations.add(
+          ghost.effect.isHaunting
+              ? onGhostHaunt?.call(ghost.effect)
+              : onGhostDive?.call(ghost.effect),
+        );
+      }
       if (!simultaneous) {
         state.updateUI();
         if (!await _safeDelay(

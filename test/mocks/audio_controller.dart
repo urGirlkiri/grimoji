@@ -10,6 +10,9 @@ class MockAudioController implements AudioController {
   bool disposeCalled = false;
 
   @override
+  bool suppressSfx = false;
+
+  @override
   void playVoice(Dialog type) {
     playVoiceCallCount++;
     playedVoices.add(type);

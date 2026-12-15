@@ -62,6 +62,8 @@ class AudioController {
 
   PlaylistType _currentPlaylist = PlaylistType.none;
 
+  bool suppressSfx = false;
+
   int _activeTransitionId = 0;
 
   /// Creates an instance that plays music and sound.
@@ -153,6 +155,7 @@ class AudioController {
   /// [SettingsController.audioOn] is `true` or if its
   /// [SettingsController.soundsOn] is `false`.
   void playSfx(Sfx type, {double? playbackRate}) {
+    if (suppressSfx) return;
     final audioOn = _settings?.audioOn.value ?? false;
     if (!audioOn) {
       _log.fine(() => 'Ignoring playing sound ($type) because audio is muted.');
@@ -221,6 +224,7 @@ class AudioController {
 
   /// Plays [type] on a loop until [stopSfxLoop] is called.
   void playSfxLoop(Sfx type) {
+    if (suppressSfx) return;
     final audioOn = _settings?.audioOn.value ?? false;
     if (!audioOn) return;
     final soundsOn = _settings?.soundsOn.value ?? false;
