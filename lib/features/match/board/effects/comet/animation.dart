@@ -125,7 +125,7 @@ class _CometAnimationState extends State<CometAnimation>
         final travelAngle = atan2(dy, dx);
 
         final flyProgress = t < impactT
-            ? Curves.easeIn.transform(t / impactT)
+            ? Curves.easeInQuad.transform(t / impactT)
             : 1.0;
 
         final x = widget.start.dx + dx * flyProgress;
@@ -153,7 +153,7 @@ class _CometAnimationState extends State<CometAnimation>
               child: Opacity(
                 opacity: cometOpacity,
                 child: Transform.rotate(
-                  angle: travelAngle,
+                  angle: travelAngle - 3 * pi / 4,
                   child: EmojiWidget.svg(emoji: Emojis.comet, size: cometSize),
                 ),
               ),

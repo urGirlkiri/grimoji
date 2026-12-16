@@ -1,5 +1,6 @@
 import 'package:grimoji/features/match/board/effects/comet/animation.dart';
 import 'package:grimoji/features/match/board/effects/comet/effect.dart';
+import 'package:grimoji/features/match/board/manager.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,11 +21,8 @@ class CometOverlay extends StatelessWidget {
     final double stepX = tileWidth + tileSpacingGap;
     final double stepY = tileHeight + tileSpacingGap;
 
-    final boardBox = context.findRenderObject() as RenderBox?;
-    final boardOrigin = boardBox?.localToGlobal(Offset.zero) ?? Offset.zero;
-
-    final screen = MediaQuery.sizeOf(context);
-    final start = Offset(screen.width + tileWidth, -tileHeight) - boardOrigin;
+    final boardWidth = BoardManager.cols * stepX - tileSpacingGap;
+    final start = Offset(boardWidth + tileWidth * 0.5, -tileHeight * 0.5);
 
     return ValueListenableBuilder<List<CometEffect>>(
       valueListenable: notifier,
