@@ -300,8 +300,9 @@ class GameCoordinator {
   void clearHint() => _hint.clear();
   void cancelHintTimer() => _hint.cancel();
 
-  void punchImpact(TileCoordinate coord) {
-    if (state.isGameOver || state.isPaused) return;
+  Future<void> punchImpact(TileCoordinate coord) async {
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed) return;
 
     final tile = engine.grid[coord.row][coord.col];
     tile.isExploding = true;
@@ -310,10 +311,14 @@ class GameCoordinator {
   }
 
   Future<void> punchTile(TileCoordinate coord) async {
-    if (state.isGameOver || state.isPaused || state.isProcessing) return;
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
 
     state.setProcessing(true);
     final tile = engine.grid[coord.row][coord.col];
+    tile.isExploding = true;
+    state.updateUI();
     if (tile.emoji == engine.level.targetEmoji) {
       _resolveCollectedEmojis([CollectedEmoji(emoji: tile.emoji, count: 1)]);
     }
@@ -325,8 +330,10 @@ class GameCoordinator {
     await _finalizeTurnLifecycle();
   }
 
-  void bloodDropImpact(TileCoordinate coord) {
-    if (state.isGameOver || state.isPaused) return;
+  Future<void> bloodDropImpact(TileCoordinate coord) async {
+    if (state.isGameOver || state.isDisposed) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed) return;
 
     final tile = engine.grid[coord.row][coord.col];
     tile
@@ -341,7 +348,9 @@ class GameCoordinator {
   }
 
   Future<void> bloodTile(TileCoordinate coord) async {
-    if (state.isGameOver || state.isPaused || state.isProcessing) return;
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
 
     state.setProcessing(true);
 
@@ -376,8 +385,10 @@ class GameCoordinator {
     return tiles;
   }
 
-  void cometImpact(TileCoordinate center) {
-    if (state.isGameOver || state.isPaused) return;
+  Future<void> cometImpact(TileCoordinate center) async {
+    if (state.isGameOver || state.isDisposed) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed) return;
 
     for (final coord in _cometBlastArea(center)) {
       engine.grid[coord.row][coord.col].isExploding = true;
@@ -386,11 +397,18 @@ class GameCoordinator {
   }
 
   Future<void> cometTile(TileCoordinate center) async {
-    if (state.isGameOver || state.isPaused || state.isProcessing) return;
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
 
     state.setProcessing(true);
 
     final blast = _cometBlastArea(center);
+
+    for (final coord in blast) {
+      engine.grid[coord.row][coord.col].isExploding = true;
+    }
+    state.updateUI();
     final collected = <CollectedEmoji>[];
 
     for (final coord in blast) {
@@ -413,7 +431,9 @@ class GameCoordinator {
     TileCoordinate coord,
     GameEmoji targetEmoji,
   ) async {
-    if (state.isGameOver || state.isPaused) return;
+    if (state.isGameOver || state.isDisposed) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed) return;
 
     state.setProcessing(true);
 
@@ -446,7 +466,8 @@ class GameCoordinator {
     TileCoordinate coord,
     UFOBeamType beamType,
   ) async {
-    if (state.isGameOver || state.isPaused) return;
+    await _waitIfPaused();
+    if (state.isGameOver || state.isDisposed) return;
 
     if (beamType == UFOBeamType.abduct) {
       engine.grid[coord.row][coord.col].isAbducted = true;
