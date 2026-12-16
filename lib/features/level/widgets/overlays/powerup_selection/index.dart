@@ -37,7 +37,6 @@ class PowerupSelectionOverlay extends StatelessWidget {
             final size = constraints.biggest;
             final isMobile = size.height >= size.width;
             const double top = 0;
-            final double? bottom = isMobile ? null : 0;
             final double? left = isMobile ? 0 : null;
             const double right = 0;
             final double? width = isMobile ? null : size.width * 0.3;
@@ -137,7 +136,6 @@ class PowerupSelectionOverlay extends StatelessWidget {
                     if (!isAnimating)
                       Positioned(
                         top: top,
-                        bottom: bottom,
                         left: left,
                         right: right,
                         width: width,
