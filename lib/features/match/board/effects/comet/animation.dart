@@ -20,6 +20,13 @@ class CometAnimation extends StatefulWidget {
 
   static const sparkleColor = Color(0xFFFFFF8D);
 
+  static const fireColors = [
+    Color(0xFFFF6D00),
+    Color(0xFFFF9100),
+    Color(0xFFFFC400),
+    Color(0xFFFFFF8D),
+  ];
+
   const CometAnimation({
     super.key,
     required this.coord,
@@ -61,7 +68,11 @@ class _CometAnimationState extends State<CometAnimation>
 
   void _onTick() {
     final t = _controller.value;
-    if (t < _impactT) _emitTrail();
+
+    if (t < _impactT) {
+      _emitTrail();
+      _emitFire(t);
+    }
 
     if (!_impactCalled && t >= _impactT) {
       _impactCalled = true;
@@ -102,7 +113,9 @@ class _CometAnimationState extends State<CometAnimation>
           vx: cos(angle) * velocity,
           vy: sin(angle) * velocity - 80.0,
           size: 3.0 + _random.nextDouble() * 5.0,
-          color: _random.nextBool() ? palette.crimson : palette.dusk,
+          color: _random.nextBool()
+              ? CometAnimation.fireColors[0]
+              : CometAnimation.fireColors[1],
           maxLife: 0.4 + _random.nextDouble() * 0.4,
         ),
       );
@@ -139,8 +152,31 @@ class _CometAnimationState extends State<CometAnimation>
           vx: (_random.nextDouble() - 0.5) * 60,
           vy: (_random.nextDouble() - 0.5) * 60,
           size: 1.5 + _random.nextDouble() * 2.0,
-          color: _random.nextBool() ? palette.trueWhite : CometAnimation.sparkleColor,
+          color: _random.nextBool()
+              ? palette.trueWhite
+              : CometAnimation.sparkleColor,
           maxLife: 0.35 + _random.nextDouble() * 0.25,
+        ),
+      );
+    }
+  }
+
+  void _emitFire(double t) {
+    final flyProgress = Curves.easeInQuad.transform(t / _impactT);
+    final head = _cometPosition(t);
+    final count = 1 + (flyProgress * 3).floor();
+
+    for (var i = 0; i < count; i++) {
+      _particles.add(
+        GridParticle(
+          x: head.dx + (_random.nextDouble() - 0.5) * 8,
+          y: head.dy + (_random.nextDouble() - 0.5) * 8,
+          vx: (_random.nextDouble() - 0.5) * 8,
+          vy: -30 - _random.nextDouble() * 60,
+          size: (1.5 + _random.nextDouble() * 4) * (0.6 + flyProgress * 0.7),
+          color: CometAnimation
+              .fireColors[_random.nextInt(CometAnimation.fireColors.length)],
+          maxLife: 0.25 + _random.nextDouble() * 0.3,
         ),
       );
     }
