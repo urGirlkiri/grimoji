@@ -148,7 +148,8 @@ class TileWidget extends StatelessWidget {
         builder: (context) {
           if (tile.hasTargetFlown ||
               tile.isAbducted ||
-              tile.isSwallowConsumed) {
+              tile.isSwallowConsumed ||
+              tile.cometConsumed) {
             return const SizedBox.shrink();
           }
 

@@ -391,13 +391,9 @@ class GameCoordinator {
     if (state.isGameOver || state.isDisposed) return;
 
     for (final coord in _cometBlastArea(center)) {
-      engine.grid[coord.row][coord.col]
-        ..isExploding = true
-        ..isPowerupTarget = false
-        ..cometHeat = 0
-        ..cometPushX = 0
-        ..cometPushY = 0;
+      engine.grid[coord.row][coord.col].cometConsumed = true;
     }
+    engine.grid[center.row][center.col].isPowerupTarget = false;
     state.updateUI();
   }
 
@@ -410,14 +406,7 @@ class GameCoordinator {
 
     final blast = _cometBlastArea(center);
 
-    for (final coord in blast) {
-      engine.grid[coord.row][coord.col]
-        ..isExploding = true
-        ..isPowerupTarget = false
-        ..cometHeat = 0
-        ..cometPushX = 0
-        ..cometPushY = 0;
-    }
+    engine.grid[center.row][center.col].isPowerupTarget = false;
     state.updateUI();
     final collected = <CollectedEmoji>[];
 

@@ -66,6 +66,7 @@ class CometOverlay extends StatelessWidget {
               start: start,
               target: target,
               tileWidth: tileWidth,
+              tileHeight: tileHeight,
               blastTiles: blastTiles,
             );
           }).toList(),

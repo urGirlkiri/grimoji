@@ -16,6 +16,7 @@ class CometAnimation extends StatefulWidget {
   final Offset start;
   final Offset target;
   final double tileWidth;
+  final double tileHeight;
   final Map<TileCoordinate, Offset> blastTiles;
 
   static const sparkleColor = Color(0xFFFFFF8D);
@@ -33,6 +34,7 @@ class CometAnimation extends StatefulWidget {
     required this.start,
     required this.target,
     required this.tileWidth,
+    required this.tileHeight,
     required this.blastTiles,
   });
 
@@ -85,11 +87,12 @@ class _CometAnimationState extends State<CometAnimation>
 
     if (!_impactCalled && t >= _impactT) {
       _impactCalled = true;
-      _spawnFlash();
     }
 
     if (_impactCalled && !_blastCalled) {
       final heatT = ((t - _impactT) / (_blastT - _impactT)).clamp(0.0, 1.0);
+      final heat = 0.6 + 0.4 * heatT;
+
       final pushes = <TileCoordinate, Offset>{};
 
       for (final c in widget.blastTiles.keys) {
@@ -103,7 +106,7 @@ class _CometAnimationState extends State<CometAnimation>
             ? Offset.zero
             : Offset(dc / dist, dr / dist) * heatT * maxPush;
       }
-      context.read<LevelState>().scorchBlastTiles(pushes, heatT);
+      context.read<LevelState>().scorchBlastTiles(pushes, heat);
     }
 
     if (!_blastCalled && t >= _blastT) {
@@ -147,7 +150,7 @@ class _CometAnimationState extends State<CometAnimation>
 
     return Offset(
       x - cos(travelAngle) * headLead,
-      y - cos(travelAngle) * headLead,
+      y - sin(travelAngle) * headLead,
     );
   }
 
@@ -191,38 +194,27 @@ class _CometAnimationState extends State<CometAnimation>
     }
   }
 
-  void _spawnFlash() {
-    _particles.add(
-      GridParticle(
-        x: widget.target.dx,
-        y: widget.target.dy,
-        vx: 0,
-        vy: 0,
-        size: widget.tileWidth * 0.9,
-        color: CometAnimation.fireColors[3],
-        maxLife: 0.15,
-      ),
-    );
-  }
-
   void _spawnSmoke() {
-    for (var i = 0; i < 22; i++) {
-      final angle = _random.nextDouble() * 2 * pi;
-      final speed = 15 + _random.nextDouble() * 45;
-
-      _smoke.add(
-        GridParticle(
-          x: widget.target.dx,
-          y: widget.target.dy,
-          vx: cos(angle) * speed * 0.4,
-          vy: -40 - _random.nextDouble() * 80,
-          size: 5 + _random.nextDouble() * 8,
-          color:
-              CometAnimation.fireColors[1 +
-                  _random.nextInt(CometAnimation.fireColors.length - 1)],
-          maxLife: 0.6 + _random.nextDouble() * 0.5,
-        ),
-      );
+    for (final o in widget.blastTiles.values) {
+      final cx = o.dx + widget.tileWidth / 2;
+      final cy = o.dy + widget.tileHeight / 2;
+      for (var i = 0; i < 4; i++) {
+        final angle = _random.nextDouble() * 2 * pi;
+        final speed = 15 + _random.nextDouble() * 45;
+        _smoke.add(
+          GridParticle(
+            x: cx + cos(angle) * speed * 0.3,
+            y: cy + sin(angle) * speed * 0.3,
+            vx: cos(angle) * speed * 0.4,
+            vy: -40 - _random.nextDouble() * 80,
+            size: 5 + _random.nextDouble() * 8,
+            color:
+                CometAnimation.fireColors[1 +
+                    _random.nextInt(CometAnimation.fireColors.length - 1)],
+            maxLife: 0.6 + _random.nextDouble() * 0.5,
+          ),
+        );
+      }
     }
   }
 
@@ -255,10 +247,6 @@ class _CometAnimationState extends State<CometAnimation>
         final cometOpacity = t < impactT
             ? 1.0
             : (1.0 - postImpact / 0.25).clamp(0.0, 1.0);
-
-        final glowT = (!_impactCalled || _blastCalled)
-            ? 0.0
-            : ((t - _impactT) / (_blastT - _impactT)).clamp(0.0, 1.0);
 
         final heatT = t < _impactT
             ? Curves.easeIn.transform(t / _impactT)

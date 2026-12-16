@@ -61,6 +61,7 @@ class Tile {
   double cometHeat = 0.0;
   double cometPushX = 0.0;
   double cometPushY = 0.0;
+  bool cometConsumed = false;
 
   Tile({
     required this.coordinate,
@@ -126,6 +127,7 @@ class Tile {
     newTile.cometHeat = cometHeat;
     newTile.cometPushX = cometPushX;
     newTile.cometPushY = cometPushY;
+    newTile.cometConsumed = cometConsumed;
 
     return newTile;
   }
@@ -179,6 +181,7 @@ class Tile {
     cometHeat = 0.0;
     cometPushX = 0.0;
     cometPushY = 0.0;
+    cometConsumed = false;
   }
 
   void clearBehavior() {
