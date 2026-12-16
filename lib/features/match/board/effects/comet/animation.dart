@@ -16,7 +16,7 @@ class CometAnimation extends StatefulWidget {
   final Offset start;
   final Offset target;
   final double tileWidth;
-  final List<Offset> blastTiles;
+  final Map<TileCoordinate, Offset> blastTiles;
 
   static const sparkleColor = Color(0xFFFFFF8D);
 
@@ -86,6 +86,24 @@ class _CometAnimationState extends State<CometAnimation>
     if (!_impactCalled && t >= _impactT) {
       _impactCalled = true;
       _spawnFlash();
+    }
+
+    if (_impactCalled && !_blastCalled) {
+      final heatT = ((t - _impactT) / (_blastT - _impactT)).clamp(0.0, 1.0);
+      final pushes = <TileCoordinate, Offset>{};
+
+      for (final c in widget.blastTiles.keys) {
+        final dr = c.row - widget.coord.row;
+        final dc = c.col - widget.coord.col;
+        final dist = sqrt(dr * dr + dc * dc);
+
+        const maxPush = 18.0;
+
+        pushes[c] = dist == 0
+            ? Offset.zero
+            : Offset(dc / dist, dr / dist) * heatT * maxPush;
+      }
+      context.read<LevelState>().scorchBlastTiles(pushes, heatT);
     }
 
     if (!_blastCalled && t >= _blastT) {
@@ -180,7 +198,7 @@ class _CometAnimationState extends State<CometAnimation>
         y: widget.target.dy,
         vx: 0,
         vy: 0,
-        size: widget.tileWidth * 09,
+        size: widget.tileWidth * 0.9,
         color: CometAnimation.fireColors[3],
         maxLife: 0.15,
       ),
@@ -242,6 +260,10 @@ class _CometAnimationState extends State<CometAnimation>
             ? 0.0
             : ((t - _impactT) / (_blastT - _impactT)).clamp(0.0, 1.0);
 
+        final heatT = t < _impactT
+            ? Curves.easeIn.transform(t / _impactT)
+            : 1.0;
+
         return Stack(
           clipBehavior: Clip.none,
           children: [
@@ -257,17 +279,6 @@ class _CometAnimationState extends State<CometAnimation>
               ),
             ),
 
-            ...widget.blastTiles.map(
-              (o) => Positioned(
-                child: IgnorePointer(
-                  child: Container(
-                    color: CometAnimation.fireColors[2].withValues(
-                      alpha: glowT * 0.65,
-                    ),
-                  ),
-                ),
-              ),
-            ),
             Positioned(
               left: pos.dx - cometSize / 2,
               top: pos.dy - cometSize / 2,
@@ -275,9 +286,22 @@ class _CometAnimationState extends State<CometAnimation>
               height: cometSize,
               child: Opacity(
                 opacity: cometOpacity,
-                child: Transform.rotate(
-                  angle: travelAngle - 3 * pi / 4,
-                  child: EmojiWidget.svg(emoji: Emojis.comet, size: cometSize),
+                child: ColorFiltered(
+                  colorFilter: ColorFilter.mode(
+                    Color.lerp(
+                      CometAnimation.fireColors[2],
+                      palette.crimson,
+                      heatT,
+                    )!,
+                    BlendMode.srcATop,
+                  ),
+                  child: Transform.rotate(
+                    angle: travelAngle - 3 * pi / 4,
+                    child: EmojiWidget.svg(
+                      emoji: Emojis.comet,
+                      size: cometSize,
+                    ),
+                  ),
                 ),
               ),
             ),

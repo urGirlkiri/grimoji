@@ -2,6 +2,7 @@ import 'package:grimoji/features/match/board/effects/comet/animation.dart';
 import 'package:grimoji/features/match/board/effects/comet/effect.dart';
 import 'package:grimoji/features/match/board/manager.dart';
 import 'package:grimoji/features/match/constants.dart';
+import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CometOverlay extends StatelessWidget {
@@ -27,7 +28,7 @@ class CometOverlay extends StatelessWidget {
         return Stack(
           clipBehavior: Clip.none,
           children: effects.map((effect) {
-            final blastTiles = <Offset>[];
+            final blastTiles = <TileCoordinate, Offset>{};
             for (var dr = -cometBlastRadius; dr <= cometBlastRadius; dr++) {
               for (var dc = -cometBlastRadius; dc <= cometBlastRadius; dc++) {
                 final r = effect.coord.row + dr;
@@ -38,7 +39,11 @@ class CometOverlay extends StatelessWidget {
                     c >= BoardManager.cols) {
                   continue;
                 }
-                blastTiles.add(Offset(c * stepX, r * stepY));
+                
+                blastTiles[TileCoordinate(row: r, col: c)] = Offset(
+                  c * stepX,
+                  r * stepY,
+                );
               }
             }
 

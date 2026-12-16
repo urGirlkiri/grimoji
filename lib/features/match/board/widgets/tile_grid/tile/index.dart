@@ -1,6 +1,7 @@
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
+import 'package:grimoji/features/match/board/effects/comet/animation.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/swallow.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/swallow_trigger.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_content/index.dart';
@@ -77,6 +78,23 @@ class TileWidget extends StatelessWidget {
             ),
           ),
         ],
+      );
+    }
+
+    if (tile.cometHeat > 0) {
+      content = Transform.translate(
+        offset: Offset(tile.cometPushX, tile.cometPushY),
+        child: ColorFiltered(
+          colorFilter: ColorFilter.mode(
+            Color.lerp(
+              CometAnimation.fireColors[2],
+              palette.crimson,
+              tile.cometHeat,
+            )!,
+            BlendMode.srcATop,
+          ),
+          child: content,
+        ),
       );
     }
 

@@ -58,6 +58,10 @@ class Tile {
   bool isShuffling = false;
   bool isClownShuffling = false;
 
+  double cometHeat = 0.0;
+  double cometPushX = 0.0;
+  double cometPushY = 0.0;
+
   Tile({
     required this.coordinate,
     required this.emoji,
@@ -119,6 +123,10 @@ class Tile {
     newTile.isShuffling = isShuffling;
     newTile.isClownShuffling = isClownShuffling;
 
+    newTile.cometHeat = cometHeat;
+    newTile.cometPushX = cometPushX;
+    newTile.cometPushY = cometPushY;
+
     return newTile;
   }
 
@@ -167,6 +175,10 @@ class Tile {
 
     isShuffling = false;
     isClownShuffling = false;
+
+    cometHeat = 0.0;
+    cometPushX = 0.0;
+    cometPushY = 0.0;
   }
 
   void clearBehavior() {

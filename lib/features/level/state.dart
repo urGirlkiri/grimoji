@@ -372,6 +372,16 @@ class LevelState extends ChangeNotifier {
     onCometImpact?.call(coord);
   }
 
+  void scorchBlastTiles(Map<TileCoordinate, Offset> pushes, double heat) {
+    for (final e in pushes.entries) {
+      final tile = boardManager.gridTiles[e.key.row][e.key.col];
+      tile.cometHeat = heat;
+      tile.cometPushX = e.value.dx;
+      tile.cometPushY = e.value.dy;
+    }
+    gameState.updateUI();
+  }
+
   void impactUFOBeam(
     int beamIndex,
     TileCoordinate coord,
