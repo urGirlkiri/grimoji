@@ -70,7 +70,7 @@ class _UFOBeamState extends State<UFOBeam> with SingleTickerProviderStateMixin {
 
         return Positioned(
           left: beam.targetX - (widget.tileWidth * 0.005),
-          top: beam.ufoY + (widget.tileHeight * 0.67),
+          top: beam.ufoY + (widget.tileHeight * 0.75),
           width: widget.tileWidth * 0.5,
           height: exactBeamHeight < 0 ? 0 : exactBeamHeight,
           child: Align(
