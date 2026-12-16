@@ -220,3 +220,49 @@ A `skipVisuals` flag turns every delay and frame-wait into a no-op, so the whole
 Two suppressions made the skip actually quiet: `suppressSfx` on the audio controller so twenty sounds don't compress into a machine gun rounds, and gating the ghost and wheel spawns so nothing animates over a board that's already fastvforwaded.
 
 ![GAME FEEL](assets/journals/game-feel.png)
+
+---
+
+## Journal 10 | The comet that studies the board | December 16th | ~6 hours
+
+Started as an audio ghost and ended with a meteor.
+
+First the ghost: the blood drop's splatter + whoosh went silent again and everything looked right. Asset on disk, mapping correct, the callback chain firing all the way to `playSfx`.
+
+Still silence.
+
+The answer was a dumb `switch`. It only had cases for 1, 2 and 3 cleared lines. Blood's own cross clear is 2, but let a ghost beam or a second pole drain in the same sweep and the count hits 4. No case matched, no whoosh, nothing. Bonus bug: the switch lived inside the per-event loop, so it asked for the same whoosh once per event and the cooldown quietly ate the repeats. Hoisted it out, gave it a `default` → strong whoosh, and wrote a repro test recording every `playSfx` call so the missing sound can't be argued with.
+
+Then the comet itself, the last unwired powerup in the footer.
+
+It works like the UFO, no tile tap, the powerup studies the board and picks where to dive. `CometAnalyzer` scores every possible 3×3 center: target emojis weighted highest, intrusives and unmatchables next, collectible powerups penalized, off-board cells taxed.
+
+It dives where the blast hurts most, and it fires itself: no tap needed, same auto-fire path the ufo beams use.
+
+![The UFO beam path the comet's auto-fire mirrors](assets/journals/ufo-aligned-beam.png)
+
+Then the dive itself launches from whichever top corner gives the longer diagonal run, so a right-side target gets the comet from the left corner and the streak stays a streak. Flight is `easeInQuad`, so it starts slow and falls into the impact like gravity is actually pulling it.
+
+![The comet streaking diagonally toward its target](assets/journals/comet-diagonal-dive.png)
+
+Turns out the comet doesn't face down-right like i assumed. Its head sits bottom-left in the viewBox. That's why it needs `travelAngle - 3π/4` to face where it's going, and why it kept landing half a tile past the target: the head leads the center by ~55% of its size. Pulled the draw position back along the travel vector so the head lands, not the center. Plus a cos/sin typo inside that correction, because of course there was.
+
+Then the bug that earned its own paragraph.
+
+Paused the game mid-dive, come back after a while, and the board is riddled with literal holes. The animation keeps ticking under the pause dialog, so the impact frame marked the blast tiles, `cometTile` ran, and its first line was `if (isPaused) return`. It bailed, the settle never ran, nine tiles stayed exploded forever. The fix wasn't guarding harder, it was waiting: every powerup now goes through `_waitIfPaused` instead of early-returning. Same latent bug lived in punch, blood, test tube and the ufo beams, and blood and test tube were worse since they set `isProcessing` at impact, so bailing meant a soft-locked board not just a hole.
+
+All wait now.
+
+The fire pass is where it stopped being a falling emoji. Sparkles trail off the tail, two particles a tick at the head, light gravity so they float and fade behind it. Fire puffs ramp up the closer it gets, so it visibly ignites on approach.
+
+![Sparkles trailing off the comet's tail mid-dive](assets/journals/comet-sparkle-trail.png)
+
+The comet and every blast tile also heat up through an amber→red tint, and during the hot window the eight ring tiles get shoved outward like the shockwave is already pushing them.
+
+Two more corrections before the final look. The "flash" particle rendered as a giant yellow blob because the particle size is a radius not a diameter, deleted it and let the tiles flash directly. And blast tiles shouldn't each puff, that's the per-tile poof i explicitly didn't want, so a `cometConsumed` flag shrinks them out the moment the smoke lands, same trick the ufo abduction uses. The smoke itself is the poop's blurred painter repainted in browns and ember.
+
+![Fire debris and smoke columns where the blast landed](assets/journals/comet-ember-debris.png)
+
+The trailer caught a gap too: it simulates a tile tap for every powerup, which auto-fire ones never ask for. Comet and UFO now take the no-selection path hourglass already used.
+
+![The board after the comet: blast zone cleared, ember marks cooling](assets/journals/comet-blast-aftermath.png)
