@@ -470,6 +470,7 @@ class LevelState extends ChangeNotifier {
 
   double get crimsonProgress => _crimsonTracker.progress;
   int get crimsonStars => _crimsonTracker.stars;
+  int get normalStars => goalManager.calculateStars();
   int get crimsonScore => _crimsonTracker.score;
 
   void recordCrimsonProgress({

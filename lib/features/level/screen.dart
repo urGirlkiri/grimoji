@@ -1,29 +1,29 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/app/lifecycle.dart' show AppLifecycleStateNotifier;
 import 'package:grimoji/config/levels/game_level.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/audio/sounds/sfx.dart';
-import 'package:grimoji/features/level/widgets/footer/skip_btn.dart';
-import 'package:grimoji/features/level/widgets/overlays/level_complete.dart';
-import 'package:grimoji/features/level/widgets/overlays/powerup_selection/index.dart';
+import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/confetti.dart';
-import 'package:grimoji/features/trailer/controller.dart';
-import 'package:grimoji/features/match/board/index.dart';
-import 'package:grimoji/features/level/widgets/header/index.dart';
 import 'package:grimoji/features/level/widgets/footer/index.dart';
-import 'package:grimoji/features/level/controller.dart';
-import 'package:grimoji/widgets/dialogs/pause_dialog.dart';
-import 'package:grimoji/widgets/dialogs/quit_dialog.dart';
+import 'package:grimoji/features/level/widgets/footer/skip_btn.dart';
+import 'package:grimoji/features/level/widgets/header/index.dart';
+import 'package:grimoji/features/level/widgets/overlays/level_complete.dart';
+import 'package:grimoji/features/level/widgets/overlays/powerup_selection/index.dart';
+import 'package:grimoji/features/match/board/index.dart';
 import 'package:grimoji/features/settings/dialogs/settings.dart';
+import 'package:grimoji/features/trailer/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
+import 'package:grimoji/widgets/dialogs/pause_dialog.dart';
+import 'package:grimoji/widgets/dialogs/quit_dialog.dart';
 import 'package:grimoji/widgets/responsive_screen.dart';
-import 'package:provider/provider.dart';
 import 'package:logging/logging.dart' hide Level;
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class LevelScreen extends StatefulWidget {
   final GameLevel level;
@@ -101,6 +101,10 @@ class _LevelScreenState extends State<LevelScreen> {
       PauseDialog(
         onResume: () {},
         onQuit: () {
+          if (_levelState.normalStars > 0) {
+            _playerWon();
+            return;
+          }
           GoRouter.of(context).goNamed(
             Routes.levelFail,
             pathParameters: {'level': widget.level.number.toString()},
@@ -124,8 +128,10 @@ class _LevelScreenState extends State<LevelScreen> {
     });
   }
 
-  Future<void> _playerWon(int normalStars) async {
+  Future<void> _playerWon() async {
     if (!mounted) return;
+
+    int normalStars = _levelState.normalStars;
     _log.info(
       'Level ${widget.level.number} won with $normalStars normal stars and ${_levelState.crimsonStars} crimson stars!',
     );
@@ -188,7 +194,7 @@ class _LevelScreenState extends State<LevelScreen> {
     context.readAudio.playLevelMusic();
 
     _levelState = LevelState(
-      onWin: _playerWon,
+      onWin: (_) => _playerWon(),
       onLose: _playerFailed,
       level: widget.level,
       audio: context.readAudio,
