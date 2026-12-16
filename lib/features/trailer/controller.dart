@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/features/alchemy/reactions/models/reaction.dart';
+import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/footer/powerups/index.dart';
 import 'package:grimoji/features/match/board/manager.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TrailerDriver {
   static final _log = Logger('TrailerDriver');
@@ -256,7 +256,7 @@ class TrailerDriver {
     levelState.bumpPowerupIcon(id);
     await _delay(_powerupReadPause);
 
-    if (id == 'hourglass') {
+    if (id == 'hourglass' || id == 'comet' || id == 'ufo') {
       if (_disposed || !context.mounted) return;
       await handler.execute(context, powerup, levelState);
       await _waitUntilIdle();
