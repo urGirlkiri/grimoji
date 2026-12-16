@@ -1,4 +1,4 @@
-import 'package:flutter/src/widgets/framework.dart';
+import 'package:flutter/widgets.dart';
 import 'package:grimoji/config/powerups.dart';
 import 'package:grimoji/features/level/models/powerup_handler.dart';
 import 'package:grimoji/features/level/state.dart';

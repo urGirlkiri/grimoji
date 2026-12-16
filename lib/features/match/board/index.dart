@@ -4,7 +4,7 @@ import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/match/board/controllers/gesture.dart';
 import 'package:grimoji/features/match/board/controllers/v_f_x.dart';
 import 'package:grimoji/features/match/board/effects/blood_drop/index.dart';
-import 'package:grimoji/features/match/board/effects/commet/index.dart';
+import 'package:grimoji/features/match/board/effects/comet/index.dart';
 import 'package:grimoji/features/match/board/effects/ghost_dive/index.dart';
 import 'package:grimoji/features/match/board/effects/ghost_haunt/index.dart';
 import 'package:grimoji/features/match/board/effects/line_clear/index.dart';

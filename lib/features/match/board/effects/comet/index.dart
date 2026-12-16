@@ -1,5 +1,5 @@
-import 'package:grimoji/features/match/board/effects/commet/animation.dart';
-import 'package:grimoji/features/match/board/effects/commet/effect.dart';
+import 'package:grimoji/features/match/board/effects/comet/animation.dart';
+import 'package:grimoji/features/match/board/effects/comet/effect.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,23 +20,27 @@ class CometOverlay extends StatelessWidget {
     final double stepX = tileWidth + tileSpacingGap;
     final double stepY = tileHeight + tileSpacingGap;
 
+    final boardBox = context.findRenderObject() as RenderBox?;
+    final boardOrigin = boardBox?.localToGlobal(Offset.zero) ?? Offset.zero;
+
+    final screen = MediaQuery.sizeOf(context);
+    final start = Offset(screen.width + tileWidth, -tileHeight) - boardOrigin;
+
     return ValueListenableBuilder<List<CometEffect>>(
       valueListenable: notifier,
       builder: (context, effects, _) {
         return Stack(
           clipBehavior: Clip.none,
           children: effects.map((effect) {
-            return Positioned(
+            return CometAnimation(
               key: ValueKey(effect.id),
-              left: effect.coord.col * stepX,
-              top: effect.coord.row * stepY,
-              width: tileWidth,
-              height: tileHeight,
-              child: CometAnimation(
-                coord: effect.coord,
-                tileWidth: tileWidth,
-                tileHeight: tileHeight,
+              coord: effect.coord,
+              start: start,
+              target: Offset(
+                effect.coord.col * stepX + tileWidth / 2,
+                effect.coord.row * stepY + tileHeight / 2,
               ),
+              tileWidth: tileWidth,
             );
           }).toList(),
         );

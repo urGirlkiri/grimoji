@@ -379,7 +379,7 @@ class GameCoordinator {
   void cometImpact(TileCoordinate center) {
     if (state.isGameOver || state.isPaused) return;
 
-    for (final coord in _cometBlastArea((center))) {
+    for (final coord in _cometBlastArea(center)) {
       engine.grid[coord.row][coord.col].isExploding = true;
     }
     state.updateUI();
