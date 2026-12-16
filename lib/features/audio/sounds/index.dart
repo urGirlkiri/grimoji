@@ -14,8 +14,8 @@ List<String> soundTypeToFilename(Sfx type) => switch (type) {
   Sfx.ufoFlight => const ['ufo_flight.m4a'],
   Sfx.ufoBeam => const ['ufo_beam.m4a'],
 
-  Sfx.cometFlight => const ['whoosh_strong.m4a'],
-  Sfx.cometImpact => const ['bomb.m4a'],
+  Sfx.cometFlight => const ['comet_trail.m4a'],
+  Sfx.cometImpact => const ['comet_blast.m4a'],
 
   Sfx.liteWhoosh => const ['whoosh_lite.m4a'],
   Sfx.mediumWhoosh => const ['whoosh_medium.m4a'],
