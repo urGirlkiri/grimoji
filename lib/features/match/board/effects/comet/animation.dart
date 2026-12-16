@@ -132,6 +132,11 @@ class _CometAnimationState extends State<CometAnimation>
         final y = widget.start.dy + dy * flyProgress;
 
         final cometSize = widget.tileWidth * 1.1;
+
+        final headLead = cometSize * 0.55;
+        final drawX = x - cos(travelAngle) * headLead;
+        final drawY = y - sin(travelAngle) * headLead;
+
         final postImpact = (t - impactT).clamp(0.0, 1.0);
         final cometOpacity = t < impactT
             ? 1.0
@@ -146,8 +151,8 @@ class _CometAnimationState extends State<CometAnimation>
               ),
             ),
             Positioned(
-              left: x - cometSize / 2,
-              top: y - cometSize / 2,
+              left: drawX - cometSize / 2,
+              top: drawY - cometSize / 2,
               width: cometSize,
               height: cometSize,
               child: Opacity(
