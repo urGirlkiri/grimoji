@@ -4,6 +4,7 @@ import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/painter.dart';
+import 'package:grimoji/features/match/board/widgets/tile_grid/tile/tile_v_f_x/poop_smoke/painter.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
 import 'package:grimoji/features/match/models/particle.dart';
@@ -26,6 +27,14 @@ class CometAnimation extends StatefulWidget {
     Color(0xFFFF9100),
     Color(0xFFFFC400),
     Color(0xFFFFFF8D),
+  ];
+
+  static const smokeColors = [
+    Color(0xFF4E342E), // dark warm brown
+    Color(0xFF6D4C41), // brown
+    Color(0xFF8D6E63), // warm grey-brown
+    Color(0xFF616161), // neutral grey
+    Color(0xFFFF9100), // sparse ember fleck
   ];
 
   const CometAnimation({
@@ -198,20 +207,21 @@ class _CometAnimationState extends State<CometAnimation>
     for (final o in widget.blastTiles.values) {
       final cx = o.dx + widget.tileWidth / 2;
       final cy = o.dy + widget.tileHeight / 2;
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 6; i++) {
         final angle = _random.nextDouble() * 2 * pi;
-        final speed = 15 + _random.nextDouble() * 45;
+        final speed = 15 + _random.nextDouble() * 40;
         _smoke.add(
           GridParticle(
             x: cx + cos(angle) * speed * 0.3,
             y: cy + sin(angle) * speed * 0.3,
-            vx: cos(angle) * speed * 0.4,
-            vy: -40 - _random.nextDouble() * 80,
-            size: 5 + _random.nextDouble() * 8,
+            vx: cos(angle) * speed * 0.5,
+            vy: -25 - _random.nextDouble() * 55,
+            size: 7 + _random.nextDouble() * 10,
             color:
-                CometAnimation.fireColors[1 +
-                    _random.nextInt(CometAnimation.fireColors.length - 1)],
-            maxLife: 0.6 + _random.nextDouble() * 0.5,
+                CometAnimation.smokeColors[_random.nextInt(
+                  CometAnimation.smokeColors.length,
+                )],
+            maxLife: 0.7 + _random.nextDouble() * 0.6,
           ),
         );
       }
@@ -261,11 +271,7 @@ class _CometAnimationState extends State<CometAnimation>
               ),
             ),
 
-            Positioned.fill(
-              child: CustomPaint(
-                painter: ParticleCanvPainter(_smoke, isCircular: true),
-              ),
-            ),
+            Positioned.fill(child: CustomPaint(painter: SmokePainter(_smoke))),
 
             Positioned(
               left: pos.dx - cometSize / 2,

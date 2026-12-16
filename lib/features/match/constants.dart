@@ -245,4 +245,4 @@ const Duration cometLifetime = Duration(
 );
 
 /// How long the blast tiles glow yello-hot between touchdown and the puff.
-const Duration cometHotPhase = Duration(milliseconds: 300);
+const Duration cometHotPhase = Duration(milliseconds: 140);
