@@ -16,6 +16,9 @@ class CometAnimation extends StatefulWidget {
   final Offset start;
   final Offset target;
   final double tileWidth;
+  final List<Offset> blastTiles;
+
+  static const sparkleColor = Color(0xFFFFFF8D);
 
   const CometAnimation({
     super.key,
@@ -23,6 +26,7 @@ class CometAnimation extends StatefulWidget {
     required this.start,
     required this.target,
     required this.tileWidth,
+    required this.blastTiles,
   });
 
   @override
@@ -57,6 +61,7 @@ class _CometAnimationState extends State<CometAnimation>
 
   void _onTick() {
     final t = _controller.value;
+    if (t < _impactT) _emitTrail();
 
     if (!_impactCalled && t >= _impactT) {
       _impactCalled = true;
@@ -73,8 +78,9 @@ class _CometAnimationState extends State<CometAnimation>
       final dt = t - _lastT;
       _lastT = t;
       for (final p in _particles) {
-        p.update(dt, gravity: 300.0, drag: 0.92);
+        p.update(dt, gravity: 60.0, drag: 0.94);
       }
+      _particles.removeWhere((p) => p.life <= 0);
     }
   }
 
@@ -103,6 +109,43 @@ class _CometAnimationState extends State<CometAnimation>
     }
   }
 
+  Offset _cometPosition(double t) {
+    final dx = widget.target.dx - widget.start.dx;
+    final dy = widget.target.dy - widget.start.dy;
+
+    final flyProgress = t < _impactT
+        ? Curves.easeInQuad.transform(t / _impactT)
+        : 1.0;
+
+    final x = widget.start.dx + dx * flyProgress;
+    final y = widget.start.dy + dy * flyProgress;
+
+    final travelAngle = atan2(dy, dx);
+    final headLead = widget.tileWidth * 1.1 * 0.55;
+
+    return Offset(
+      x - cos(travelAngle) * headLead,
+      y - cos(travelAngle) * headLead,
+    );
+  }
+
+  void _emitTrail() {
+    final head = _cometPosition(_controller.value);
+    for (var i = 0; i < 2; i++) {
+      _particles.add(
+        GridParticle(
+          x: head.dx + (_random.nextDouble() - 0.5) * widget.tileWidth * 0.35,
+          y: head.dy + (_random.nextDouble() - 0.5) * widget.tileWidth * 0.35,
+          vx: (_random.nextDouble() - 0.5) * 60,
+          vy: (_random.nextDouble() - 0.5) * 60,
+          size: 1.5 + _random.nextDouble() * 2.0,
+          color: _random.nextBool() ? palette.trueWhite : CometAnimation.sparkleColor,
+          maxLife: 0.35 + _random.nextDouble() * 0.25,
+        ),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _controller.removeListener(_onTick);
@@ -124,18 +167,9 @@ class _CometAnimationState extends State<CometAnimation>
 
         final travelAngle = atan2(dy, dx);
 
-        final flyProgress = t < impactT
-            ? Curves.easeInQuad.transform(t / impactT)
-            : 1.0;
-
-        final x = widget.start.dx + dx * flyProgress;
-        final y = widget.start.dy + dy * flyProgress;
+        final pos = _cometPosition(t);
 
         final cometSize = widget.tileWidth * 1.1;
-
-        final headLead = cometSize * 0.55;
-        final drawX = x - cos(travelAngle) * headLead;
-        final drawY = y - sin(travelAngle) * headLead;
 
         final postImpact = (t - impactT).clamp(0.0, 1.0);
         final cometOpacity = t < impactT
@@ -147,12 +181,12 @@ class _CometAnimationState extends State<CometAnimation>
           children: [
             Positioned.fill(
               child: CustomPaint(
-                painter: ParticleCanvPainter(_particles, isCircular: false),
+                painter: ParticleCanvPainter(_particles, isCircular: true),
               ),
             ),
             Positioned(
-              left: drawX - cometSize / 2,
-              top: drawY - cometSize / 2,
+              left: pos.dx - cometSize / 2,
+              top: pos.dy - cometSize / 2,
               width: cometSize,
               height: cometSize,
               child: Opacity(

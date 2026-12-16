@@ -226,7 +226,7 @@ const Duration clownGlowDuration = Duration(milliseconds: 2000);
 const int cometBlastRadius = 1;
 
 const cometFly = 600;
-const cometBurst = 600;
+const cometBurst = 750;
 
 /// How long the comet takes to dive onto the target tile
 const Duration cometFlyDuration = Duration(milliseconds: cometFly);
@@ -243,3 +243,6 @@ const Duration cometTotalDuration = Duration(
 const Duration cometLifetime = Duration(
   milliseconds: cometFly + cometBurst + 300,
 );
+
+/// How long the blast tiles glow yello-hot between touchdown and the puff.
+const Duration cometHotPhase = Duration(milliseconds: 300);
