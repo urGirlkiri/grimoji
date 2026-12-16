@@ -45,13 +45,20 @@ class _CometAnimationState extends State<CometAnimation>
   late final AnimationController _controller;
 
   bool _impactCalled = false;
+  bool _blastCalled = false;
+
   double _lastT = 0.0;
 
   final List<GridParticle> _particles = [];
+  final List<GridParticle> _smoke = [];
   final Random _random = Random();
 
   double get _impactT =>
       cometFlyDuration.inMilliseconds / cometTotalDuration.inMilliseconds;
+
+  double get _blastT =>
+      (cometFlyDuration + cometHotPhase).inMilliseconds /
+      cometTotalDuration.inMilliseconds;
 
   @override
   void initState() {
@@ -68,6 +75,8 @@ class _CometAnimationState extends State<CometAnimation>
 
   void _onTick() {
     final t = _controller.value;
+    final dt = t - _lastT;
+    _lastT = t;
 
     if (t < _impactT) {
       _emitTrail();
@@ -76,49 +85,31 @@ class _CometAnimationState extends State<CometAnimation>
 
     if (!_impactCalled && t >= _impactT) {
       _impactCalled = true;
-      _lastT = t;
-      _spawnParticles();
+      _spawnFlash();
+    }
+
+    if (!_blastCalled && t >= _blastT) {
+      _blastCalled = true;
+      _spawnSmoke();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          context.read<LevelState>().impactComet(widget.coord);
-        }
+        if (mounted) context.read<LevelState>().impactComet(widget.coord);
       });
     }
 
-    if (_particles.isNotEmpty) {
-      final dt = t - _lastT;
-      _lastT = t;
-      for (final p in _particles) {
-        p.update(dt, gravity: 60.0, drag: 0.94);
-      }
-      _particles.removeWhere((p) => p.life <= 0);
+    for (final p in _particles) {
+      p.update(dt, gravity: 60.0, drag: 0.94);
     }
+    for (final p in _smoke) {
+      p.update(dt, gravity: -60.0, drag: 0.96);
+      p.size *= 1.015;
+    }
+    _particles.removeWhere((p) => p.life <= 0);
+    _smoke.removeWhere((p) => p.life <= 0);
   }
 
   void _onStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
       if (mounted) context.read<LevelState>().completePowerupAnimation();
-    }
-  }
-
-  void _spawnParticles() {
-    for (int i = 0; i < 35; i++) {
-      final angle = _random.nextDouble() * 2 * pi;
-      final velocity = 140.0 + _random.nextDouble() * 260.0;
-
-      _particles.add(
-        GridParticle(
-          x: widget.target.dx,
-          y: widget.target.dy,
-          vx: cos(angle) * velocity,
-          vy: sin(angle) * velocity - 80.0,
-          size: 3.0 + _random.nextDouble() * 5.0,
-          color: _random.nextBool()
-              ? CometAnimation.fireColors[0]
-              : CometAnimation.fireColors[1],
-          maxLife: 0.4 + _random.nextDouble() * 0.4,
-        ),
-      );
     }
   }
 
@@ -182,6 +173,41 @@ class _CometAnimationState extends State<CometAnimation>
     }
   }
 
+  void _spawnFlash() {
+    _particles.add(
+      GridParticle(
+        x: widget.target.dx,
+        y: widget.target.dy,
+        vx: 0,
+        vy: 0,
+        size: widget.tileWidth * 09,
+        color: CometAnimation.fireColors[3],
+        maxLife: 0.15,
+      ),
+    );
+  }
+
+  void _spawnSmoke() {
+    for (var i = 0; i < 22; i++) {
+      final angle = _random.nextDouble() * 2 * pi;
+      final speed = 15 + _random.nextDouble() * 45;
+
+      _smoke.add(
+        GridParticle(
+          x: widget.target.dx,
+          y: widget.target.dy,
+          vx: cos(angle) * speed * 0.4,
+          vy: -40 - _random.nextDouble() * 80,
+          size: 5 + _random.nextDouble() * 8,
+          color:
+              CometAnimation.fireColors[1 +
+                  _random.nextInt(CometAnimation.fireColors.length - 1)],
+          maxLife: 0.6 + _random.nextDouble() * 0.5,
+        ),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _controller.removeListener(_onTick);
@@ -212,12 +238,34 @@ class _CometAnimationState extends State<CometAnimation>
             ? 1.0
             : (1.0 - postImpact / 0.25).clamp(0.0, 1.0);
 
+        final glowT = (!_impactCalled || _blastCalled)
+            ? 0.0
+            : ((t - _impactT) / (_blastT - _impactT)).clamp(0.0, 1.0);
+
         return Stack(
           clipBehavior: Clip.none,
           children: [
             Positioned.fill(
               child: CustomPaint(
                 painter: ParticleCanvPainter(_particles, isCircular: true),
+              ),
+            ),
+
+            Positioned.fill(
+              child: CustomPaint(
+                painter: ParticleCanvPainter(_smoke, isCircular: true),
+              ),
+            ),
+
+            ...widget.blastTiles.map(
+              (o) => Positioned(
+                child: IgnorePointer(
+                  child: Container(
+                    color: CometAnimation.fireColors[2].withValues(
+                      alpha: glowT * 0.65,
+                    ),
+                  ),
+                ),
               ),
             ),
             Positioned(
