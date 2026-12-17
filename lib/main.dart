@@ -68,6 +68,17 @@ void main() async {
             if (profileController?.canClaimDaily() != true) return;
             profileController!.claimDailyReward();
 
+            rootScaffoldMessengerKey.currentState?.showSnackBar(
+              const SnackBar(
+                behavior: SnackBarBehavior.floating,
+                content: Text(
+                  'Claimed +15 Dices!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+            );
+
             final location = router.state.matchedLocation;
             final shouldOpenMarket =
                 !location.startsWith(Routes.levelPlayRoute) &&
