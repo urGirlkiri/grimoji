@@ -1,6 +1,7 @@
 import 'package:grimoji/features/match/board/effects/ufo/models/beam.dart';
 import 'package:grimoji/features/match/board/effects/ufo/models/beam_type.dart';
 import 'package:grimoji/features/match/constants.dart';
+import 'package:grimoji/utils/context_data.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UFOBeam extends StatefulWidget {
@@ -70,7 +71,7 @@ class _UFOBeamState extends State<UFOBeam> with SingleTickerProviderStateMixin {
 
         return Positioned(
           left: beam.targetX - (widget.tileWidth * 0.005),
-          top: beam.ufoY + (widget.tileHeight * 0.75),
+          top: beam.ufoY + (widget.tileHeight *( context.isLargeScreen ? 1.5 : 0.75)),
           width: widget.tileWidth * 0.5,
           height: exactBeamHeight < 0 ? 0 : exactBeamHeight,
           child: Align(
