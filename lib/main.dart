@@ -66,11 +66,23 @@ void main() async {
         if (payload == Routes.marketRoute) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (profileController?.canClaimDaily() != true) return;
-            final ts = DateTime.now().millisecondsSinceEpoch;
-            router.go('${Routes.marketRoute}?claim=dice&ts=$ts');
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              marketScroller.scrollToDailyReward();
-            });
+            profileController!.claimDailyReward();
+
+            final location = router.state.matchedLocation;
+            final shouldOpenMarket =
+                !location.startsWith(Routes.levelPlayRoute) &&
+                !location.startsWith(Routes.levelHintRoute) &&
+                !location.startsWith(Routes.levelWonRoute) &&
+                !location.startsWith(Routes.levelFailRoute) &&
+                !location.startsWith(Routes.cauldronPlayRoute);
+
+            if (shouldOpenMarket) {
+              final ts = DateTime.now().millisecondsSinceEpoch;
+              router.go('${Routes.marketRoute}?claim=dice&ts=$ts');
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                marketScroller.scrollToDailyReward();
+              });
+            }
           });
         }
       },
