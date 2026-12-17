@@ -13,7 +13,6 @@ class Content extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     final selectedPowerup = context.watch<LevelState>().selectedPowerup;
     final topPadding = MediaQuery.paddingOf(context).top;
 
@@ -31,36 +30,39 @@ class Content extends StatelessWidget {
             bottom: 15,
           ),
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (selectedPowerup != null && !isAnimating)
-                  EmojiWidget(
-                    key: context.read<LevelState>().powerupIconKey,
-                    assetPath: selectedPowerup.iconPath,
-                    size: 80,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (selectedPowerup != null && !isAnimating)
+                    EmojiWidget(
+                      key: context.read<LevelState>().powerupIconKey,
+                      assetPath: selectedPowerup.iconPath,
+                      size: 80,
+                    ),
+                  const SizedBox(height: 16),
+                  Text(
+                    selectedPowerup!.name,
+                    textAlign: TextAlign.center,
+                    style: context.theme.textTheme.titleMedium?.copyWith(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: palette.trueWhite,
+                    ),
                   ),
-                const SizedBox(height: 16),
-                Text(
-                  selectedPowerup!.name,
-                  textAlign: TextAlign.center,
-                  style: context.theme.textTheme.titleMedium?.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: palette.trueWhite,
+                  const SizedBox(height: 8),
+                  Text(
+                    'Tap any emoji to use powerup',
+                    textAlign: TextAlign.center,
+                    style: context.theme.textTheme.bodyMedium?.copyWith(
+                      fontSize: 14,
+                      color: palette.moonlight,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Tap any emoji to use powerup',
-                  textAlign: TextAlign.center,
-                  style: context.theme.textTheme.bodyMedium?.copyWith(
-                    fontSize: 14,
-                    color: palette.moonlight,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
