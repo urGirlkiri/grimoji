@@ -39,6 +39,8 @@ class AudioController {
   /// on [setSource].
   Future<void> _voicePlayerFuture = Future<void>.value();
 
+  late final Future<void> _audioReady;
+
   int _currentSfxPlayer = 0;
 
   static const _sameSfxCooldown = Duration(milliseconds: 100);
@@ -106,7 +108,12 @@ class AudioController {
         options: const {AVAudioSessionOptions.mixWithOthers},
       ),
     );
-    AudioPlayer.global.setAudioContext(audioContext);
+
+    _audioReady = Future.wait<void>([
+      _musicPlayer.setAudioContext(audioContext),
+      _voicePlayer.setAudioContext(audioContext),
+      for (final player in _sfxPlayers) player.setAudioContext(audioContext),
+    ]).then<void>((_) {});
 
     unawaited(
       _preloadSfxs(const [
@@ -256,6 +263,7 @@ class AudioController {
 
     _sfxPlayerFutures[currentIndex] = _sfxPlayerFutures[currentIndex]
         .then((_) async {
+          await _audioReady;
           await _ensureSfxLoaded(assetPath);
           await player.setReleaseMode(ReleaseMode.loop);
           await player.play(AssetSource(assetPath), volume: volume);
@@ -283,10 +291,17 @@ class AudioController {
     double? playbackRate,
   ]) async {
     try {
+      await _audioReady;
+
       await _ensureSfxLoaded(assetPath);
+
+      await player.stop();
+
       await player.setReleaseMode(ReleaseMode.release);
+      await player.setSource(AssetSource(assetPath));
+      await player.setVolume(volume);
       await player.setPlaybackRate(playbackRate ?? 1.0);
-      await player.play(AssetSource(assetPath), volume: volume);
+      await player.resume();
     } catch (e, stack) {
       _log.warning('Failed to play SFX $assetPath', e, stack);
     }
@@ -305,6 +320,7 @@ class AudioController {
 
   Future<void> _playVoiceAsset(String file, double volume) async {
     try {
+      await _audioReady;
       await _voicePlayer.play(AssetSource('voice/$file'), volume: volume);
     } catch (e, stack) {
       _log.warning('Failed to play voice $file', e, stack);
@@ -452,6 +468,7 @@ class AudioController {
     final double targetVolume =
         initialVolume ?? _settings?.musicVolume.value ?? 1.0;
     try {
+      await _audioReady;
       await _musicPlayer.play(
         AssetSource('music/${_playlist.first.filename}'),
         volume: targetVolume,
