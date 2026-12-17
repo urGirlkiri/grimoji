@@ -190,13 +190,19 @@ class BoardManager {
       int highestDestroyedRow = -1;
 
       for (int r = 0; r < rows; r++) {
-        if (tilesToDestroy.any((m) => m.row == r && m.col == c)) {
+        final tile = gridTiles[r][c];
+        final isConsumed =
+            tile.hasTargetFlown ||
+            tile.isAbducted ||
+            tile.isSwallowConsumed ||
+            tile.cometConsumed;
+        if (isConsumed || tilesToDestroy.any((m) => m.row == r && m.col == c)) {
           destroyedCount++;
           if (r > highestDestroyedRow) {
             highestDestroyedRow = r;
           }
         } else {
-          remainingTiles.add(gridTiles[r][c]);
+          remainingTiles.add(tile);
         }
       }
 

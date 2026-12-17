@@ -398,9 +398,12 @@ class GameCoordinator {
   }
 
   Future<void> cometTile(TileCoordinate center) async {
-    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
+    if (state.isGameOver || state.isDisposed) return;
     await _waitIfPaused();
-    if (state.isGameOver || state.isDisposed || state.isProcessing) return;
+    while (state.isProcessing && !state.isGameOver && !state.isDisposed) {
+      await Future<void>.delayed(flagPollingInterval);
+    }
+    if (state.isGameOver || state.isDisposed) return;
 
     state.setProcessing(true);
 
