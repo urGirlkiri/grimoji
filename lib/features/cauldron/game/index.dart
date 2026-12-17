@@ -1,18 +1,20 @@
 import 'dart:async';
+
 import 'package:flame/events.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:material_ui/material_ui.dart' hide PointerMoveEvent;
 import 'package:grimoji/app/theme/palette.dart';
-import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
-import 'package:grimoji/features/cauldron/game/sensors/out_of_bounds.dart';
-import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:grimoji/features/cauldron/game/core/camera.dart';
 import 'package:grimoji/features/cauldron/game/core/container/front.dart';
-import 'package:grimoji/features/cauldron/game/core/emoji_spawner/index.dart';
-import 'package:grimoji/features/cauldron/game/core/prediction_line.dart';
 import 'package:grimoji/features/cauldron/game/core/container/index.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
+import 'package:grimoji/features/cauldron/game/core/emoji_spawner/index.dart';
+import 'package:grimoji/features/cauldron/game/core/prediction_line.dart';
+import 'package:grimoji/features/cauldron/game/core/world_physics.dart';
+import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
+import 'package:grimoji/features/cauldron/game/sensors/out_of_bounds.dart';
 import 'package:grimoji/features/cauldron/game/sensors/overflow_sensor/index.dart';
+import 'package:grimoji/features/cauldron/game/state.dart';
+import 'package:material_ui/material_ui.dart' hide PointerMoveEvent;
 
 class CauldronGame extends Forge2DGame
     with TapCallbacks, PointerMoveCallbacks, DragCallbacks {
@@ -35,7 +37,7 @@ class CauldronGame extends Forge2DGame
   static const double dropSpawnY = -4.5;
   static const double cauldronBottomY = 4.1;
   static const bool showHalfLine = false;
-  
+
   static const int insideScore = 2;
   static const int outsideDecrease = 1;
   static const int outsidePenalty = 10;
@@ -50,12 +52,13 @@ class CauldronGame extends Forge2DGame
     required this.colorScheme,
     required this.globalScale,
     required this.gameState,
-  }) : super(gravity: Vector2(0, 30)) {
+  }) : super(world: WorldPhysics(), gravity: Vector2(0, 30)) {
     debugMode = false;
   }
 
-
   void reset() {
+    (world as WorldPhysics).resetAccumator();
+
     final emojis = world.children.whereType<EmojiBody>().toList();
     for (final emoji in emojis) {
       emoji.removeFromParent();
@@ -77,7 +80,7 @@ class CauldronGame extends Forge2DGame
       gameState.subtractScore(outsidePenalty);
     }
     gameState.subtractScore(outsideDecrease);
-    
+
     emoji.removeFromParent();
   }
 
