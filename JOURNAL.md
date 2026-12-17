@@ -292,3 +292,29 @@ After removing the bottom pin, they now sit where they belong.
 ![The powerup instructions card](assets/journals/powerup-instructions.png)
 
 ---
+
+## Journal 13 | The pot that ate its own pile | December 17th | ~1.5 hours
+
+On desktop the cauldron fills the way a pot should: emojis drop in, bounce off each other, stack up into a pile. My ipad does it too.
+
+On android the same ~160 emojis flatten into a pancake at the bottom.
+
+![The ~160 emojis flattened into a pancake](assets/journals/cauldron-pancake.png)
+
+Blamed my low end android at first. Then the emulator did the same thing, on hardware that isn't low end at all.
+
+So it's not the phone.
+
+The flame engine steps physics once per rendered frame and gives it however long that frame took. On a smooth machine every step is a tiny nudge and the pile settles gently.
+
+On a struggling one each frame is a bigger jump, and ~160 bodies all touching each other get kicked forward in giant strides instead of small nudges. They tunnel, they overlap, they compact.
+
+![The pile compacted into the bottom curve](assets/journals/cauldron-pancake-compact.png)
+
+The fix: never let physics take whatever time the frame happened to take. The world now steps in fixed 1/60-second chunks and only catches up five steps at a time, so android gets the same small nudges linux was getting all along.
+
+Finally, a pot instead of a pancake.
+
+![After the fix](assets/journals/cauldron-fixed-full-pile.png)
+
+---
