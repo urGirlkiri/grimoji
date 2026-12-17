@@ -14,7 +14,7 @@ class WorldPhysics extends Forge2DWorld {
   void update(double dt) {
     if (!dt.isFinite || dt < 0) return;
 
-    _accumulator = dt.clamp(0.0, _fixedStep * _maxStepsPerFrame);
+    _accumulator += dt.clamp(0.0, _fixedStep * _maxStepsPerFrame);
 
     var steps = 0;
     while (_accumulator >= _fixedStep && steps < _maxStepsPerFrame) {
