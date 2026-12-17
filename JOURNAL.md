@@ -99,7 +99,7 @@ Also bumped the [daily claim notification](lib/services/notifications/daily_clai
 
 Housekeeping while i was at it: migrated all the material imports to the new `material_ui` package.
 
-## ![The glove flying over the board mid-punch](assets/journals/punch-glove-flight.png)
+![The glove flying over the board mid-punch](assets/journals/punch-glove-flight.png)
 
 ---
 
@@ -266,3 +266,29 @@ Two more corrections before the final look. The "flash" particle rendered as a g
 The trailer caught a gap too: it simulates a tile tap for every powerup, which auto-fire ones never ask for. Comet and UFO now take the no-selection path hourglass already used.
 
 ![The board after the comet: blast zone cleared, ember marks cooling](assets/journals/comet-blast-aftermath.png)
+
+---
+
+## Journal 11 | Another round with release workflow | December 16th | ~10 minutes
+
+Bumped the version and the pipeline fought back again.
+
+This time almost everything went green except for the windows exe that never made it to the releases. Inno was saving `windows-setup.exe` somewhere the release wasn't looking.
+
+I made two fixes: point Inno's `OutputDir` straight at the workspace, and turn on `fail_on_unmatched_files` so a missing artifact fails the release loudly next time instead of shipping without it.
+
+![The releases](assets/journals/release-assets-missing-exe.png)
+
+---
+
+## Journal 12 | Game bailout | December 16th | ~15 minutes
+
+Quitting a level used to be an outright loss, even if you already collected stars and just wanted out. Now quitting with at least one normal star routes to victory with whatever you collected.
+
+Also fixed the powerup instructions on wide screens: the overlay was pinned top and bottom, so the instructions stretched across the whole side panel and floated mid-air.
+
+After removing the bottom pin, they now sit where they belong.
+
+![The powerup instructions card](assets/journals/powerup-instructions.png)
+
+---
