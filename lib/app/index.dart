@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/lifecycle.dart';
 import 'package:grimoji/app/theme/index.dart';
 import 'package:grimoji/app/theme/palette.dart';
@@ -10,7 +9,10 @@ import 'package:grimoji/features/profile/controller.dart';
 import 'package:grimoji/features/settings/controller.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:grimoji/utils/context_data.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+
+final rootScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
 class Grimoji extends StatelessWidget {
   final ProfileController profileController;
@@ -57,6 +59,7 @@ class Grimoji extends StatelessWidget {
 
             return MaterialApp.router(
               title: 'Grimoji',
+              scaffoldMessengerKey: rootScaffoldMessengerKey,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.buildTheme(palette, scale),
               routerConfig: router,
