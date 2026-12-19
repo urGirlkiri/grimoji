@@ -355,3 +355,20 @@ The rest were minor visual fixes.
 
 ---
 
+## Journal 16 | Quality Gaming | December 17th | ~2 hours
+
+Claiming your daily dice mid-game used to kick you out of the level to go collect it, then you had to find your way back. Now it claims right in place and a snackbar confirms it landed.
+
+No leaving the board or cauldron, yay!
+
+While i was in the footer, fixed the powerup selection plaque overflowing its box.
+
+Then the best one: the accumulator from this afternoon got its fix. It was assigning instead of adding, which meant leftover frame time got thrown away every frame.
+
+Now it carries forward, so drops in the pot feel smoother.
+
+![Daily reward notification over a live level](assets/journals/daily-reward-notification.png)
+
+Edit: except the in-place claim wasn't quite true. While trying to take a screenshot, tapping the notification mid-level, sent me to the market anyway. The in-game check was comparing the live path against the route pattern, so `/map/play/3` never matched `/map/play/:level`. Only the routes without parameters were actually being caught. So i swapped it to check the matched route's name instead.
+
+---
