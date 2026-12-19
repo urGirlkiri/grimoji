@@ -5,7 +5,6 @@ import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/features/cauldron/game/dialogs/game_over.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
-import 'package:grimoji/features/cauldron/game/widgets/fire_overlay.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';
 import 'package:grimoji/features/cauldron/game/widgets/score_card.dart';
 import 'package:grimoji/features/settings/dialogs/settings.dart';
@@ -217,7 +216,6 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
                       ),
                     ),
                   ),
-                  FireOverlay(game: _game),
                   Positioned(
                     right: 4,
                     child: Column(
