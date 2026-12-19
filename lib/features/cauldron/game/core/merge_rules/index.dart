@@ -15,7 +15,7 @@ class MergeRules {
           => EmojiMerge(Emojis.windFace, EmojiMerge.basicPoints),
       (var a, var b) 
           when a == Emojis.droplet && b == Emojis.droplet 
-          => EmojiMerge(Emojis.wave, EmojiMerge.basicPoints),
+          => EmojiMerge(Emojis.wave, EmojiMerge.basicPoints, sizeScale: 1.2),
       _ => null,
     };
   }

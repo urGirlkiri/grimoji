@@ -38,12 +38,10 @@ class CauldronGame extends Forge2DGame
   static const double cauldronBottomY = 4.1;
   static const bool showHalfLine = false;
 
-  static const int insideScore = 2;
-  static const int outsideDecrease = 1;
-  static const int outsidePenalty = 10;
-
+  int _mergeCount = 0;
   bool isAuto = false;
   bool _isHolding = false;
+
   double _autoDropTimer = 0.0;
   final double _autoDropInterval = 0.2;
 
@@ -55,6 +53,9 @@ class CauldronGame extends Forge2DGame
   }) : super(world: WorldPhysics(), gravity: Vector2(0, 30)) {
     debugMode = false;
   }
+
+  int get mergeCount => _mergeCount;
+  int get outsidePenalty => _mergeCount * 10;
 
   void reset() {
     (world as WorldPhysics).resetAccumator();
@@ -79,7 +80,6 @@ class CauldronGame extends Forge2DGame
       _scoredInside.remove(emoji);
       gameState.subtractScore(outsidePenalty);
     }
-    gameState.subtractScore(outsideDecrease);
 
     emoji.removeFromParent();
   }
@@ -87,7 +87,6 @@ class CauldronGame extends Forge2DGame
   void fellInside(EmojiBody emoji) {
     if (!_scoredInside.contains(emoji)) {
       _scoredInside.add(emoji);
-      gameState.addScore(insideScore);
     }
   }
 
