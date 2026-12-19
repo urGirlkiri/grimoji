@@ -344,3 +344,14 @@ There's still one problem though: the emulator sometimes looks like it fast-forw
 A problem for another night.
 
 ---
+
+## Journal 15 | Comet aftermath | December 17th | ~1 hour
+
+I noticed something odd in a playtest: after a blast, parts of the board just wouldn't settle. Gaps stayed open with tiles hovering above them.
+
+Gravity's collapse pass only counted tiles marked for destruction, so anything abducted, swallowed or destroyed by comet still read as occupied. The solution was simple: treat every consumed tile as empty. Now the board pushes down to cover the gaps as it should.
+
+The rest were minor visual fixes.
+
+---
+
