@@ -29,7 +29,6 @@ class InsideLandingSensor extends BodyComponent<CauldronGame>
   void beginContact(Object other, Contact contact) {
     if (other is EmojiBody) {
       scoreTracker.fellInside(other);
-      other.removeFromParent();
     }
     super.beginContact(other, contact);
   }

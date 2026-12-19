@@ -19,6 +19,12 @@ mixin DropInput
   }
 
   @override
+  void onTapDown(TapDownEvent event) {
+    dropper.press(event.canvasPosition);
+    super.onTapDown(event);
+  }
+
+  @override
   void onDragStart(DragStartEvent event) {
     dropper.press(event.canvasPosition);
     super.onDragStart(event);
@@ -32,8 +38,14 @@ mixin DropInput
 
   @override
   void onDragEnd(DragEndEvent event) {
-    dropper.cancel();
+    dropper.release(null);
     super.onDragEnd(event);
+  }
+
+  @override
+  void onTapCancel(TapCancelEvent event) {
+    dropper.cancel();
+    super.onTapCancel(event);
   }
 
   @override
@@ -41,5 +53,4 @@ mixin DropInput
     dropper.cancel();
     super.onDragCancel(event);
   }
-
 }

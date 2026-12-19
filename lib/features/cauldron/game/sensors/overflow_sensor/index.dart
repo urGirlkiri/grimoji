@@ -1,14 +1,18 @@
 import 'dart:ui';
 
 import 'package:flame_forge2d/flame_forge2d.dart';
+import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/features/cauldron/game/core/constants.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/sensors/overflow_sensor/contact.dart';
+import 'package:grimoji/features/cauldron/game/state.dart';
 
 class OverflowSensor extends BodyComponent<Forge2DGame> {
+  final CauldronState gameState;
   final Vector2 size;
   final Vector2 sensorPosition;
   final Color lineColor;
-  final VoidCallback onGameOver;
+  final VoidCallback? onGameOver;
 
   final Set<EmojiBody> overlappingEmojis = {};
 
@@ -17,11 +21,28 @@ class OverflowSensor extends BodyComponent<Forge2DGame> {
   double _overflowTimer = 0.0;
 
   OverflowSensor({
-    required this.size,
-    required this.sensorPosition,
-    required this.lineColor,
-    required this.onGameOver,
-  }) : super(paint: Paint()..color = lineColor.withValues(alpha: 0.0));
+    required this.gameState,
+    this.onGameOver,
+    Vector2? size,
+    Vector2? sensorPosition,
+    Color? lineColor,
+  }) : size = size ?? Vector2(cauldronWorldSize.x - 3, 0.1),
+       sensorPosition = sensorPosition ?? Vector2(0, cauldronOverflowY),
+       lineColor = lineColor ?? palette.crimson,
+       super(
+         paint: Paint()
+           ..color = (lineColor ?? palette.crimson).withValues(alpha: 0.0),
+       );
+
+  void _triggerGameOver() {
+    final callback =
+        onGameOver ??
+        () {
+          gameState.setGameOver();
+          game.pauseEngine();
+        };
+    callback();
+  }
 
   @override
   Body createBody() {
@@ -54,7 +75,7 @@ class OverflowSensor extends BodyComponent<Forge2DGame> {
         paint.color = lineColor.withValues(alpha: 0.6);
       }
       if (_overflowTimer >= overflowTriggerTime) {
-        onGameOver();
+        _triggerGameOver();
       }
     } else {
       if (_overflowTimer > 0) {
