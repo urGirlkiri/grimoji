@@ -1,13 +1,13 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
+import 'package:grimoji/features/profile/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ScoreCard extends StatelessWidget {
-  static const highScore = 20000;
 
   const ScoreCard({
     super.key,
@@ -16,6 +16,10 @@ class ScoreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final highScore = context.select<ProfileController, int>(
+      (p) => p.cauldronBestScore,
+    );
+    
     final scale = context.globalScale;
     final score = context.select<CauldronState, int>((s) => s.score);
     return Container(

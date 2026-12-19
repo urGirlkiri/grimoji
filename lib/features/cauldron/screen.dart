@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/features/cauldron/widgets/cauldron.dart';
-import 'package:grimoji/features/cauldron/widgets/ranking.dart';
+import 'package:grimoji/features/cauldron/widgets/ranking/index.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CauldronScreen extends StatelessWidget {
   const CauldronScreen({super.key});
