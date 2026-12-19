@@ -371,4 +371,30 @@ Now it carries forward, so drops in the pot feel smoother.
 
 Edit: except the in-place claim wasn't quite true. While trying to take a screenshot, tapping the notification mid-level, sent me to the market anyway. The in-game check was comparing the live path against the route pattern, so `/map/play/3` never matched `/map/play/:level`. Only the routes without parameters were actually being caught. So i swapped it to check the matched route's name instead.
 
+Edit(Again): InGame Daily claim now works, yay!
+
+![Claimed +15 Dices snackbar over a live level](assets/journals/dice-claim-in-game.png)
+
 ---
+
+## Journal 17 | Over to the cauldron | December 19th | ~3 hours
+
+Finally completed match-3 mechanics, i wanted to also make the mascot live but my drawing skills are a bit rusty so i'll have to postpone that part.
+
+This means i only have one area to focus on: The Witch Cauldron, finally.
+
+💧 + 🔥 = 🌬️
+💧 + 💧 → 🌊
+
+Nothing fancy, just setting up the merge mechanics and juice. Later i'll add proper progression rules and yada yada.
+
+At first the game scanned the whole pot for merge pairs every step. Worked, but clunky.
+
+So detection moved onto the emojis themselves: two bodies that form a pair and touch get flagged, drift toward each other, and after a short fuse they merge right where they met. One becomes the other, mid-pile.
+
+A fused 🌊 also takes real space in the pile now, and the outside penalty accounts for merges too.
+
+![Cauldron piled with merged windss](assets/journals/cauldron-merge-pile.png)
+
+---
+

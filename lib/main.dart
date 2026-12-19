@@ -79,13 +79,16 @@ void main() async {
               ),
             );
 
-            final location = router.state.matchedLocation;
-            final shouldOpenMarket =
-                !location.startsWith(Routes.levelPlayRoute) &&
-                !location.startsWith(Routes.levelHintRoute) &&
-                !location.startsWith(Routes.levelWonRoute) &&
-                !location.startsWith(Routes.levelFailRoute) &&
-                !location.startsWith(Routes.cauldronPlayRoute);
+            const inGameRoutes = {
+              Routes.levelPlay,
+              Routes.levelHint,
+              Routes.levelWon,
+              Routes.levelFail,
+              Routes.cauldronPlay,
+            };
+            final shouldOpenMarket = !inGameRoutes.contains(
+              router.state.topRoute?.name,
+            );
 
             if (shouldOpenMarket) {
               final ts = DateTime.now().millisecondsSinceEpoch;
