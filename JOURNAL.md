@@ -398,3 +398,35 @@ A fused 🌊 also takes real space in the pile now, and the outside penalty acco
 
 ---
 
+## Journal 18 | Refactor | December 19th | ~3 hours
+
+Before the pot could get juicier, it needed a cleanup.
+
+The cauldron game class had grown into one file doing everything: dropping, scoring, merging, all crammed in the same place. Touching one thing meant scrolling past three others. I faced the same challenge when i was writing match-3 and it cost me when the file was already big.
+
+So this time, i split it. The class moved into core, dropping became its own `EmojiDropper`, scoring became a `ScoreTracker`, merges became a `MergeManager`.
+
+Each piece owns one job now.
+
+And the payoff was instant.
+
+I wanted to juice up the cauldron with sfx, particles and score popups. After the split, adding them was easy to reason about.
+
+![Refactored CauldronGame ](assets/journals/cauldron-refactored-class.png)
+
+---
+
+## Journal 19 | Merges you can hear and see | December 19th | ~1 hour
+
+Stayed in the pot a little longer for the feedback layer.
+
+A merge needed to feel like an event, not two emojis quietly becoming one. So the burst particles now fire on the fusion itself, a floating popup shows what the merge earned, and every fuse plays its own sfx.
+
+Also added a new rule while i was in the rules file: 🔥 + 🔥 = 💥, with an amber accent, just for the fun of it :).
+Then i removed the smile emoji from the spawnable list to make testing easy.
+
+And that's another version.
+
+![Fires fusing](assets/journals/fire-merge-popup.png)
+
+---
