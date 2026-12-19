@@ -423,10 +423,15 @@ Stayed in the pot a little longer for the feedback layer.
 A merge needed to feel like an event, not two emojis quietly becoming one. So the burst particles now fire on the fusion itself, a floating popup shows what the merge earned, and every fuse plays its own sfx.
 
 Also added a new rule while i was in the rules file: 🔥 + 🔥 = 💥, with an amber accent, just for the fun of it :).
+
+![Fires fusing](assets/journals/fire-merge-popup.png)
+
 Then i removed the smile emoji from the spawnable list to make testing easy.
 
 And that's another version.
 
-![Fires fusing](assets/journals/fire-merge-popup.png)
+Edit: the windows exe finally made it through. There it is ;)
+
+![Release assets including windows-setup.exe](assets/journals/release-assets-with-exe.png)
 
 ---
