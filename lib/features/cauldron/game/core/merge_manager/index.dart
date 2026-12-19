@@ -3,6 +3,7 @@ import 'package:flame_forge2d/forge2d_game.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/emoji_merge.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/merge_burst/index.dart';
+import 'package:grimoji/features/cauldron/game/core/score_tracker/popup.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
 
 class MergeManager extends Component with HasGameReference<Forge2DGame> {
@@ -76,6 +77,14 @@ class MergeManager extends Component with HasGameReference<Forge2DGame> {
     );
 
     game.world.add(MergeBurst(position: midpoint, color: pending.merge.accent));
+
+    game.world.add(
+      ScorePopup(
+        position: midpoint,
+        text: '+${pending.merge.points}',
+        color: pending.merge.accent,
+      ),
+    );
 
     pending.first.removeFromParent();
     pending.second.removeFromParent();
