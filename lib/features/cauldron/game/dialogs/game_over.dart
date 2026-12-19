@@ -1,12 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
+import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 import 'package:grimoji/widgets/custom/pill_button.dart';
 import 'package:grimoji/widgets/custom/scroll_dialog.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GameOverDialog extends StatelessWidget {
   final int score;
+  final bool isNewBest;
+
   final VoidCallback onRetry;
   final VoidCallback onQuit;
 
@@ -15,6 +18,7 @@ class GameOverDialog extends StatelessWidget {
     required this.score,
     required this.onRetry,
     required this.onQuit,
+    this.isNewBest = false,
   });
 
   @override
@@ -31,17 +35,31 @@ class GameOverDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               EmojiWidget.lottie(
-                emoji: Emojis.cryingCatFace,
+                emoji: isNewBest ? Emojis.grinning : Emojis.cryingCatFace,
                 useDropShadow: true,
-                size: 100,
+                size: 100 * context.globalScale,
               ),
               const SizedBox(height: 16),
-              Text(
-                "Game Over",
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineLarge,
-              ),
+              if (!isNewBest)
+                Text(
+                  "Game Over",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineLarge,
+                ),
               const SizedBox(height: 12),
+              if (isNewBest) ...[
+                Text(
+                  'NEW HIGH SCORE!',
+
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                    color: palette.magicCyanDeep,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 5),
+              ],
               Text(
                 "Score: $score",
                 textAlign: TextAlign.center,

@@ -8,25 +8,23 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ScoreCard extends StatelessWidget {
-
-  const ScoreCard({
-    super.key,
-  });
-
+  const ScoreCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final highScore = context.select<ProfileController, int>(
       (p) => p.cauldronBestScore,
     );
-    
+
     final scale = context.globalScale;
     final score = context.select<CauldronState, int>((s) => s.score);
+    final displayBest = score > highScore ? score : highScore;
+    final isBeatingBest = highScore > 0 && score > highScore;
     return Container(
       width: 150 * scale,
-      padding:  EdgeInsets.symmetric(
-        horizontal: 16 *scale,
-        vertical: 6 *scale,
+      padding: EdgeInsets.symmetric(
+        horizontal: 16 * scale,
+        vertical: 6 * scale,
       ),
       decoration: BoxDecoration(
         color: Color.alphaBlend(
@@ -60,9 +58,18 @@ class ScoreCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              EmojiWidget.svg(emoji: Emojis.moai, size: 30 * context.globalScale),
+              EmojiWidget.svg(
+                emoji: Emojis.moai,
+                size: 30 * context.globalScale,
+              ),
               const SizedBox(width: 3),
-              Text(highScore.toString(), style: context.theme.textTheme.bodyMedium),
+              Text(
+                displayBest.toString(),
+                style: context.theme.textTheme.bodyMedium?.copyWith(
+                  color: isBeatingBest ? palette.magicCyan : null,
+                  fontWeight: isBeatingBest ? FontWeight.w900 : null,
+                ),
+              ),
             ],
           ),
         ],

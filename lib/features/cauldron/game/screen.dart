@@ -7,6 +7,7 @@ import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';
 import 'package:grimoji/features/cauldron/game/widgets/score_card.dart';
+import 'package:grimoji/features/profile/controller.dart';
 import 'package:grimoji/features/settings/dialogs/settings.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
@@ -27,6 +28,8 @@ class CauldronPlayScreen extends StatefulWidget {
 class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
   late final CauldronGame _game;
   late final CauldronState _gameState;
+  late final ProfileController _profile;
+
   bool _isGameInitialized = false;
   bool _isPauseDialogOpen = false;
   bool _isQuitDialogOpen = false;
@@ -52,11 +55,15 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
   }
 
   void _showGameOverDialog() {
-    context.readProfile.recordCauldronScore(_gameState.score);
+    final score = _gameState.score;
+    final isNewBest = score > 0 && score > _profile.cauldronBestScore;
+
+    context.readProfile.recordCauldronScore(score);
     showAnimatedDialog(
       context,
       GameOverDialog(
-        score: _gameState.score,
+        score: score,
+        isNewBest: isNewBest,
         onRetry: () {
           _game.reset();
         },
@@ -72,6 +79,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_isGameInitialized) {
+      _profile = context.readProfile;
       _game = CauldronGame(
         colorScheme: context.theme.colorScheme,
         globalScale: context.globalScale,
@@ -255,6 +263,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
   @override
   void dispose() {
     _gameState.removeListener(_onGameStateChanged);
+    _profile.recordCauldronScore(_gameState.score);
     _gameState.dispose();
     _game.dispose();
     _isGameInitialized = false;
