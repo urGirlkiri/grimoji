@@ -1,7 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:grimoji/features/cauldron/game/core/container/vertices.dart';
-import 'package:grimoji/features/cauldron/game/index.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:logging/logging.dart';
 
 class CauldronBack extends BodyComponent<CauldronGame> {

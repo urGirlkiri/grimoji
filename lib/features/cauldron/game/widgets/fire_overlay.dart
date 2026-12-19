@@ -1,9 +1,9 @@
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/cauldron/game/index.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FireOverlay extends StatefulWidget {
   final CauldronGame game;

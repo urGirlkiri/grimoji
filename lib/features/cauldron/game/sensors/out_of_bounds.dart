@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:grimoji/features/cauldron/game/index.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 
 class OutOfBoundsSensor extends BodyComponent<CauldronGame>

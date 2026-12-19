@@ -2,7 +2,7 @@ import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/app/theme/palette.dart';
-import 'package:grimoji/features/cauldron/game/index.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
 import 'package:grimoji/features/cauldron/game/widgets/fire_overlay.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';

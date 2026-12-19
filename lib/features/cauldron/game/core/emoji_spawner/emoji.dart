@@ -3,7 +3,7 @@ import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flame_svg/flame_svg.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_rules/index.dart';
-import 'package:grimoji/features/cauldron/game/index.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
 
 class EmojiBody extends BodyComponent<CauldronGame> with ContactCallbacks {
   static const double vsize = 1.0;
