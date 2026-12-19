@@ -8,6 +8,7 @@ import 'package:grimoji/features/cauldron/game/core/container/front.dart';
 import 'package:grimoji/features/cauldron/game/core/container/index.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/index.dart';
+import 'package:grimoji/features/cauldron/game/core/merge_rules/emoji_merge.dart';
 import 'package:grimoji/features/cauldron/game/core/prediction_line.dart';
 import 'package:grimoji/features/cauldron/game/core/world_physics.dart';
 import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
@@ -38,12 +39,16 @@ class CauldronGame extends Forge2DGame
   static const double cauldronBottomY = 4.1;
   static const bool showHalfLine = false;
 
-  int _mergeCount = 0;
   bool isAuto = false;
   bool _isHolding = false;
 
   double _autoDropTimer = 0.0;
   final double _autoDropInterval = 0.2;
+
+  int _mergeCount = 0;
+  double _mergeElapses = 0;
+
+  ({EmojiBody first, EmojiBody second, EmojiMerge merge})? _pendingMerge;
 
   CauldronGame({
     required this.context,
@@ -87,6 +92,19 @@ class CauldronGame extends Forge2DGame
   void fellInside(EmojiBody emoji) {
     if (!_scoredInside.contains(emoji)) {
       _scoredInside.add(emoji);
+    }
+  }
+
+  void mergeEmojis(EmojiBody first, EmojiBody second, EmojiMerge merge) {
+    if (gameState.isGameOver ||
+        _pendingMerge != null ||
+        first.isMerging ||
+        second.isMerging ||
+        first.isDisposed ||
+        second.isDisposed ||
+        !first.isMounted ||
+        !second.isMounted) {
+      return;
     }
   }
 

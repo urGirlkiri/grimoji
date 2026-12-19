@@ -2,9 +2,10 @@ import 'package:flame/components.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flame_svg/flame_svg.dart';
 import 'package:grimoji/config/emojis/index.dart';
+import 'package:grimoji/features/cauldron/game/core/merge_rules/index.dart';
 import 'package:grimoji/features/cauldron/game/index.dart';
 
-class EmojiBody extends BodyComponent<CauldronGame> {
+class EmojiBody extends BodyComponent<CauldronGame> with ContactCallbacks {
   static const double vsize = 1.0;
 
   final double scaleFactor;
@@ -12,8 +13,15 @@ class EmojiBody extends BodyComponent<CauldronGame> {
   final GameEmoji emoji;
   final Svg? svg;
 
+  Vector2? _mergeDirection;
+  double _mergeTimer = 0;
   double _bulletTimer = 0;
+
+  bool isMerging = false;
+  bool isDisposed = false;
+
   static const double _bulletDisableAfter = 1.0;
+  static const double mergeDuration = 0.12;
 
   EmojiBody({
     required this.initialPosition,
@@ -32,18 +40,27 @@ class EmojiBody extends BodyComponent<CauldronGame> {
     final svgInstance =
         svg ?? await Svg.load(emoji.svg.replaceAll('assets/', ''));
 
-    final svgComp = SvgComponent(
-      svg: svgInstance,
-      size: Vector2.all(vsize * scaleFactor * 1.1),
-      anchor: Anchor.center,
+    add(
+      SvgComponent(
+        svg: svgInstance,
+        size:Vector2.all(vsize * scaleFactor * 1.1),
+        anchor: Anchor.center,
+      ),
     );
-
-    add(svgComp);
   }
 
   @override
   void update(double dt) {
     super.update(dt);
+
+    if (_mergeDirection != null) {
+      _mergeTimer += dt;
+
+      final progress = (_mergeTimer / mergeDuration).clamp(0.0, 1.0);
+      final offset = _mergeDirection! * 18 * dt * (1 - progress);
+      body.setTransform(body.position + offset, body.angle);
+    }
+
     if (body.isBullet) {
       _bulletTimer += dt;
       if (_bulletTimer >= _bulletDisableAfter) {
@@ -72,15 +89,12 @@ class EmojiBody extends BodyComponent<CauldronGame> {
 
     if (vertices.length >= 3 && vertices.length <= 8) {
       final polygonShape = PolygonShape()..set(vertices);
-
-      final fixtureDef = FixtureDef(
+      body.createFixture(FixtureDef(
         polygonShape,
         density: 0.9,
         friction: 1.0,
         restitution: 0.02,
-      );
-
-      body.createFixture(fixtureDef);
+      ));
     } else {
       final fallbackShape = CircleShape()..radius = 0.5 * scaleFactor;
       body.createFixture(
@@ -95,5 +109,37 @@ class EmojiBody extends BodyComponent<CauldronGame> {
 
     body.userData = this;
     return body;
+  }
+
+  @override
+  void beginContact(Object other, Contact contact) {
+    super.beginContact(other, contact);
+
+    if (!isMounted ||
+        other is! EmojiBody ||
+        !other.isMounted ||
+        game.gameState.isGameOver) {
+      return;
+    }
+
+    if (other.isMerging || isMerging) {
+      return;
+    }
+
+    final merge = MergeRules.forPair(emoji, other.emoji);
+    if (merge == null) return;
+
+    if (identical(this, other)) return;
+    if (other.emoji == emoji && other.body.position.x < body.position.x) {
+      return;
+    }
+
+    game.mergeEmojis(this, other, merge);
+  }
+
+  @override
+  void onRemove() {
+    isDisposed = true;
+    super.onRemove();
   }
 }
