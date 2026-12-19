@@ -73,6 +73,8 @@ class CauldronGame extends Forge2DGame
     await super.onLoad();
 
     _spawner = EmojiSpawner(gameState: gameState);
+    _overflowSensor = OverflowSensor(gameState: gameState);
+
     predictionLine = PredictionLine();
     dropper = EmojiDropper(predictionLine: predictionLine, spawner: _spawner);
     mergeManager = MergeManager(gameState: gameState);
@@ -86,14 +88,11 @@ class CauldronGame extends Forge2DGame
     );
 
     await world.add(predictionLine);
-    await world.add(_spawner);
     await world.add(dropper);
     await world.add(mergeManager);
 
-    _spawner.rollNextEmoji();
-
-    _overflowSensor = OverflowSensor(gameState: gameState);
     await world.add(_overflowSensor);
+    await world.add(_spawner);
 
     await world.add(
       CauldronFront(
@@ -104,6 +103,8 @@ class CauldronGame extends Forge2DGame
 
     await world.add(OutOfBoundsSensor(scoreTracker: scoreTracker));
     await world.add(InsideLandingSensor(scoreTracker: scoreTracker));
+
+    _spawner.rollNextEmoji();
   }
 
   @override
