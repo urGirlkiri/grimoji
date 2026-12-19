@@ -228,7 +228,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
                           onChanged: (bool val) {
                             setState(() {
                               _auto = val;
-                              _game.isAuto = val;
+                              _game.dropper.autoDrop = val;
                             });
                           },
                         ),

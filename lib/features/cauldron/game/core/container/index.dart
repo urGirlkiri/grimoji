@@ -1,5 +1,6 @@
 import 'package:flame/components.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
+import 'package:grimoji/features/cauldron/game/core/constants.dart';
 import 'package:grimoji/features/cauldron/game/core/container/vertices.dart';
 import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:logging/logging.dart';
@@ -39,8 +40,8 @@ class CauldronBack extends BodyComponent<CauldronGame> {
       ..createLoop(vertices.sublist(0, vertices.length - 1));
     body.createFixture(FixtureDef(shape, friction: 1.0, restitution: 0.05));
 
-    final floorWidth = CauldronGame.worldCauldronSize.x - 3.5;
-    final floorTop = CauldronGame.cauldronBottomY - position.y;
+    final floorWidth = cauldronWorldSize.x - 3.5;
+    final floorTop = cauldronBottomY - position.y;
 
     final floorShape = PolygonShape()
       ..setAsBox(floorWidth / 2, 0.5, Vector2(0, floorTop + 0.5), 0);

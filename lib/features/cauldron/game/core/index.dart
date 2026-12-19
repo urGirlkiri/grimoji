@@ -6,10 +6,12 @@ import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/cauldron/game/core/container/camera.dart';
 import 'package:grimoji/features/cauldron/game/core/container/front.dart';
 import 'package:grimoji/features/cauldron/game/core/container/index.dart';
+import 'package:grimoji/features/cauldron/game/core/emoji_dropper/index.dart';
+import 'package:grimoji/features/cauldron/game/core/emoji_dropper/line.dart';
+import 'package:grimoji/features/cauldron/game/core/emoji_dropper/mixin.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/index.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_rules/emoji_merge.dart';
-import 'package:grimoji/features/cauldron/game/core/prediction_line.dart';
 import 'package:grimoji/features/cauldron/game/core/world_physics.dart';
 import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
 import 'package:grimoji/features/cauldron/game/sensors/out_of_bounds.dart';
@@ -18,7 +20,7 @@ import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:material_ui/material_ui.dart' hide PointerMoveEvent;
 
 class CauldronGame extends Forge2DGame
-    with TapCallbacks, PointerMoveCallbacks, DragCallbacks {
+    with TapCallbacks, PointerMoveCallbacks, DragCallbacks, DropInput {
   final ColorScheme colorScheme;
   final double globalScale;
   final BuildContext context;
@@ -32,21 +34,11 @@ class CauldronGame extends Forge2DGame
   static final Vector2 worldCauldronSize = Vector2(10.5125, 9.573);
   static const double overflowPosition = -6;
 
-  static const double minDropX = -4.5;
-  static const double maxDropX = 4.5;
-
-  static const double dropSpawnY = -4.5;
-  static const double cauldronBottomY = 4.1;
-  static const bool showHalfLine = false;
-
-  bool isAuto = false;
-  bool _isHolding = false;
-
-  double _autoDropTimer = 0.0;
-  final double _autoDropInterval = 0.2;
-
   int _mergeCount = 0;
   double _mergeElapsed = 0;
+
+  @override
+  late final EmojiDropper dropper;
 
   ({EmojiBody first, EmojiBody second, EmojiMerge merge})? _pendingMerge;
 
@@ -166,16 +158,18 @@ class CauldronGame extends Forge2DGame
   FutureOr<void> onLoad() async {
     await super.onLoad();
 
+    _spawner = EmojiSpawner(gameState: gameState);
     predictionLine = PredictionLine();
+    dropper = EmojiDropper(predictionLine: predictionLine, spawner: _spawner);
 
     await world.add(
       CauldronBack(worldSize: worldCauldronSize, position: Vector2(0, 0.5)),
     );
 
     await world.add(predictionLine);
-
-    _spawner = EmojiSpawner(gameState: gameState);
     await world.add(_spawner);
+    await world.add(dropper);
+
     _spawner.rollNextEmoji();
 
     _overflowSensor = OverflowSensor(
@@ -210,93 +204,5 @@ class CauldronGame extends Forge2DGame
   void update(double dt) {
     super.update(dt);
     _processPendingMerge(dt);
-
-    if (isAuto && _isHolding) {
-      _autoDropTimer += dt;
-      if (_autoDropTimer >= _autoDropInterval) {
-        _autoDropTimer = 0;
-        if (predictionLine.start != null) {
-          _spawner.spawn(Vector2(predictionLine.start!.x, dropSpawnY));
-        }
-      }
-    }
-  }
-
-  void _updateDropPosition(Vector2 screenPosition) {
-    final worldPosition = camera.globalToLocal(screenPosition);
-    final clampedX = worldPosition.x.clamp(minDropX, maxDropX);
-
-    predictionLine.updateLine(
-      Vector2(clampedX, dropSpawnY),
-      Vector2(clampedX, cauldronBottomY + (showHalfLine ? 2.5 : 0)),
-    );
-  }
-
-  @override
-  void onPointerMove(PointerMoveEvent event) {
-    _updateDropPosition(event.canvasPosition);
-    super.onPointerMove(event);
-  }
-
-  @override
-  void onDragUpdate(DragUpdateEvent event) {
-    _updateDropPosition(event.canvasEndPosition);
-    super.onDragUpdate(event);
-  }
-
-  @override
-  void onTapDown(TapDownEvent event) {
-    _updateDropPosition(event.canvasPosition);
-    _isHolding = isAuto;
-    if (isAuto && predictionLine.start != null) {
-      _autoDropTimer = 0;
-      _spawner.spawn(Vector2(predictionLine.start!.x, dropSpawnY));
-    }
-    super.onTapDown(event);
-  }
-
-  @override
-  void onTapUp(TapUpEvent event) {
-    _updateDropPosition(event.canvasPosition);
-    if (!isAuto && predictionLine.start != null) {
-      _spawner.spawn(Vector2(predictionLine.start!.x, dropSpawnY));
-    }
-    _isHolding = false;
-    super.onTapUp(event);
-  }
-
-  @override
-  void onTapCancel(TapCancelEvent event) {
-    _isHolding = false;
-    _autoDropTimer = 0;
-    super.onTapCancel(event);
-  }
-
-  @override
-  void onDragStart(DragStartEvent event) {
-    _updateDropPosition(event.canvasPosition);
-    _isHolding = isAuto;
-    if (isAuto && predictionLine.start != null) {
-      _autoDropTimer = 0;
-      _spawner.spawn(Vector2(predictionLine.start!.x, dropSpawnY));
-    }
-    super.onDragStart(event);
-  }
-
-  @override
-  void onDragEnd(DragEndEvent event) {
-    if (!isAuto && predictionLine.start != null) {
-      _spawner.spawn(Vector2(predictionLine.start!.x, dropSpawnY));
-    }
-    _isHolding = false;
-    _autoDropTimer = 0;
-    super.onDragEnd(event);
-  }
-
-  @override
-  void onDragCancel(DragCancelEvent event) {
-    _isHolding = false;
-    _autoDropTimer = 0;
-    super.onDragCancel(event);
   }
 }
