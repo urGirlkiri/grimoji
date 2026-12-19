@@ -14,7 +14,6 @@ class EmojiSpawner extends Component with HasGameReference<Forge2DGame> {
   final math.Random _random = math.Random();
 
   final List<GameEmoji> _spawnableEmojis = [
-    Emojis.smile,
     Emojis.fire,
     Emojis.droplet,
   ];

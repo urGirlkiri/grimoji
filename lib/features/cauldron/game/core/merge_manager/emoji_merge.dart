@@ -1,6 +1,5 @@
-import 'dart:ui';
-
 import 'package:grimoji/config/emojis/index.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EmojiMerge {
   final GameEmoji result;
@@ -12,7 +11,7 @@ class EmojiMerge {
     this.result,
     this.points, {
     this.sizeScale = 1.0,
-    this.accent = const Color(0xFF29B6F6),
+    this.accent = Colors.blue,
   });
 
   static const basicPoints = 10;

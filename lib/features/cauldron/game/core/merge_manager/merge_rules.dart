@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:flutter/material.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/emoji_merge.dart';
 
@@ -18,7 +17,10 @@ class MergeRules {
         ),
       (var a, var b) 
           when a == Emojis.droplet && b == Emojis.droplet 
-          => EmojiMerge(Emojis.ocean, EmojiMerge.basicPoints, sizeScale: 1.2,),
+          => EmojiMerge(Emojis.ocean, EmojiMerge.basicPoints, sizeScale: 1.2, accent: Colors.lightBlueAccent),
+      (var a, var b) 
+          when a == Emojis.fire && b == Emojis.fire 
+          => EmojiMerge(Emojis.collision, EmojiMerge.basicPoints, sizeScale: 1.2, accent: Colors.amber),
       _ => null,
     };
   }

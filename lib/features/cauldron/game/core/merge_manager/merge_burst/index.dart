@@ -6,7 +6,8 @@ import 'package:grimoji/features/cauldron/game/core/merge_manager/merge_burst/pa
 
 class MergeBurst extends PositionComponent {
   static const double lifetime = 0.45;
-  static const int particleCount = 12;
+  static const int particleCount = 24;
+  static const int pSpeed = 8;
 
   final Color color;
   final Random _random = Random();
@@ -18,17 +19,13 @@ class MergeBurst extends PositionComponent {
     this.position = position;
     for (var i = 0; i < particleCount; i++) {
       final angle = _random.nextDouble() * 2 * pi;
-      final speed = 3 + _random.nextDouble() * 6;
-      final upwardBias = _random.nextDouble();
+      final speed = pSpeed + _random.nextDouble() * 6;
 
       _particles.add(
         BurstParticle(
           offset: Vector2.zero(),
-          velocity: Vector2(
-            cos(angle) * speed,
-            sin(angle) * speed - upwardBias,
-          ),
-          radius: 0.05 + _random.nextDouble() * 0.08,
+          velocity: Vector2(cos(angle) * speed, sin(angle) * speed),
+          radius: 0.005 + _random.nextDouble() * 0.08,
           fadeDelay: _random.nextDouble() * 0.2,
         ),
       );
