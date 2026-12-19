@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/index.dart';
-import 'package:grimoji/features/cauldron/game/core/score_tracker.dart';
+import 'package:grimoji/features/cauldron/game/core/score_tracker/index.dart';
 
 class InsideLandingSensor extends BodyComponent<CauldronGame>
     with ContactCallbacks {

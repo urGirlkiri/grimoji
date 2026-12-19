@@ -12,7 +12,7 @@ import 'package:grimoji/features/cauldron/game/core/emoji_dropper/mixin.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/index.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/index.dart';
-import 'package:grimoji/features/cauldron/game/core/score_tracker.dart';
+import 'package:grimoji/features/cauldron/game/core/score_tracker/index.dart';
 import 'package:grimoji/features/cauldron/game/core/world_physics.dart';
 import 'package:grimoji/features/cauldron/game/sensors/inside_landing.dart';
 import 'package:grimoji/features/cauldron/game/sensors/out_of_bounds.dart';
