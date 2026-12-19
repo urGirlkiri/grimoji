@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flame/events.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
+import 'package:grimoji/features/audio/audio_controller.dart';
 import 'package:grimoji/features/cauldron/game/core/constants.dart';
 import 'package:grimoji/features/cauldron/game/core/container/camera.dart';
 import 'package:grimoji/features/cauldron/game/core/container/front.dart';
@@ -26,6 +27,7 @@ class CauldronGame extends Forge2DGame
   final double globalScale;
   final BuildContext context;
   final CauldronState gameState;
+  final AudioController audio;
 
   late final OverflowSensor _overflowSensor;
   late final EmojiSpawner _spawner;
@@ -41,6 +43,7 @@ class CauldronGame extends Forge2DGame
     required this.colorScheme,
     required this.globalScale,
     required this.gameState,
+    required this.audio,
   }) : super(world: WorldPhysics(), gravity: Vector2(0, 30));
 
   void reset() {
@@ -77,7 +80,7 @@ class CauldronGame extends Forge2DGame
 
     predictionLine = PredictionLine();
     dropper = EmojiDropper(predictionLine: predictionLine, spawner: _spawner);
-    mergeManager = MergeManager(gameState: gameState);
+    mergeManager = MergeManager(gameState: gameState, audio: audio);
     scoreTracker = ScoreTracker(
       gameState: gameState,
       escapePenalty: () => mergeManager.escapePenalty,

@@ -1,5 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flame_forge2d/forge2d_game.dart';
+import 'package:grimoji/features/audio/audio_controller.dart';
+import 'package:grimoji/features/audio/sounds/sfx.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/emoji_merge.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/merge_burst/index.dart';
@@ -10,6 +12,7 @@ class MergeManager extends Component with HasGameReference<Forge2DGame> {
   static const int escapePenaltyPerMerge = 10;
 
   final CauldronState gameState;
+  final AudioController audio;
 
   ({EmojiBody first, EmojiBody second, EmojiMerge merge})? _pending;
 
@@ -19,7 +22,7 @@ class MergeManager extends Component with HasGameReference<Forge2DGame> {
   int get count => _count;
   int get escapePenalty => _count * escapePenaltyPerMerge;
 
-  MergeManager({required this.gameState});
+  MergeManager({required this.gameState, required this.audio});
 
   void request(EmojiBody first, EmojiBody second, EmojiMerge merge) {
     if (gameState.isGameOver ||
@@ -85,6 +88,8 @@ class MergeManager extends Component with HasGameReference<Forge2DGame> {
         color: pending.merge.accent,
       ),
     );
+
+    audio.playSfx(Sfx.merge);
 
     pending.first.removeFromParent();
     pending.second.removeFromParent();

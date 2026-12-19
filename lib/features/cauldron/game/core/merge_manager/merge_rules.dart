@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/core/merge_manager/emoji_merge.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MergeRules {
   const MergeRules._();

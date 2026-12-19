@@ -1,8 +1,9 @@
 import 'package:flame/game.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/features/cauldron/game/core/index.dart';
+import 'package:grimoji/features/cauldron/game/dialogs/game_over.dart';
+import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
 import 'package:grimoji/features/cauldron/game/widgets/fire_overlay.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';
@@ -14,9 +15,8 @@ import 'package:grimoji/widgets/custom/app_icon.dart';
 import 'package:grimoji/widgets/dialogs/pause_dialog.dart';
 import 'package:grimoji/widgets/dialogs/quit_dialog.dart';
 import 'package:grimoji/widgets/responsive_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:grimoji/features/cauldron/game/state.dart';
-import 'package:grimoji/features/cauldron/game/dialogs/game_over.dart';
 
 class CauldronPlayScreen extends StatefulWidget {
   const CauldronPlayScreen({super.key});
@@ -77,6 +77,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
         globalScale: context.globalScale,
         context: context,
         gameState: _gameState,
+        audio: context.readAudio
       );
       _isGameInitialized = true;
     }
