@@ -1,0 +1,22 @@
+import 'package:grimoji/config/emojis/index.dart';
+import 'package:grimoji/features/cauldron/game/core/merge_rules/emoji_merge.dart';
+
+class MergeRules {
+  const MergeRules._();
+
+  static bool isTierOne(GameEmoji emoji) {
+    return emoji == Emojis.droplet || emoji == Emojis.fire;
+  }
+
+  static EmojiMerge? forPair(GameEmoji first, GameEmoji second) {
+    return switch ((first, second)) {
+      (var a, var b)
+          when (a == Emojis.droplet && b == Emojis.fire) || (a == Emojis.fire && b == Emojis.droplet) 
+          => EmojiMerge(Emojis.windFace, EmojiMerge.basicPoints),
+      (var a, var b) 
+          when a == Emojis.droplet && b == Emojis.droplet 
+          => EmojiMerge(Emojis.wave, EmojiMerge.basicPoints),
+      _ => null,
+    };
+  }
+}
