@@ -1,5 +1,5 @@
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/cauldron/game/core/merge_rules/emoji_merge.dart';
+import 'package:grimoji/features/cauldron/game/core/merge_manager/emoji_merge.dart';
 
 class MergeRules {
   const MergeRules._();
