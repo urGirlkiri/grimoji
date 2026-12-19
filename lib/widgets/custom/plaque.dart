@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/utils/context_data.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GamePlaque extends StatelessWidget {
   final Widget? pchild;
@@ -66,7 +66,8 @@ class GamePlaque extends StatelessWidget {
                 right: 12 * scale,
                 child: pchild!,
               ),
-            ?child,
+            // ignore: use_null_aware_elements -- '?child' breaks hive_generator's older analyzer
+            if (child != null) child!,
           ],
         ),
       ),

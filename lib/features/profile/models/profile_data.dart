@@ -46,6 +46,9 @@ class ProfileData extends HiveObject {
   @HiveField(13, defaultValue: false)
   bool hasInsightAutoEquipped;
 
+  @HiveField(14, defaultValue: 0)
+  int cauldronBestScore;
+
   ProfileData({
     this.isFirstTime = true,
     this.avatar = 'cyber_goth',
@@ -61,6 +64,7 @@ class ProfileData extends HiveObject {
     this.lastDailyCatchUpTime = 0,
     this.customName = '',
     this.hasInsightAutoEquipped = false,
+    this.cauldronBestScore = 0,
   });
 
   @override

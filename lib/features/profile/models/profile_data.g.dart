@@ -31,13 +31,14 @@ class ProfileDataAdapter extends TypeAdapter<ProfileData> {
       lastDailyCatchUpTime: fields[11] == null ? 0 : fields[11] as int,
       customName: fields[12] == null ? '' : fields[12] as String,
       hasInsightAutoEquipped: fields[13] == null ? false : fields[13] as bool,
+      cauldronBestScore: fields[14] == null ? 0 : fields[14] as int,
     );
   }
 
   @override
   void write(BinaryWriter writer, ProfileData obj) {
     writer
-      ..writeByte(14)
+      ..writeByte(15)
       ..writeByte(0)
       ..write(obj.isFirstTime)
       ..writeByte(1)
@@ -65,7 +66,9 @@ class ProfileDataAdapter extends TypeAdapter<ProfileData> {
       ..writeByte(12)
       ..write(obj.customName)
       ..writeByte(13)
-      ..write(obj.hasInsightAutoEquipped);
+      ..write(obj.hasInsightAutoEquipped)
+      ..writeByte(14)
+      ..write(obj.cauldronBestScore);
   }
 
   @override
