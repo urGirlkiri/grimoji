@@ -318,3 +318,29 @@ Finally, a pot instead of a pancake.
 ![After the fix](assets/journals/cauldron-fixed-full-pile.png)
 
 ---
+
+## Journal 14 | Android sounds, ugh | December 17th | ~3 hours
+
+Android is really a pain. Audio plays correctly on other platforms but on android it doesn't work well.
+
+Blood drop lands. Sometimes splatter, sometimes whooshs, sometimes neither. Never the full sequence that worked on other platforms. I thought it was my phone but the emulator running on my laptop was doing the same.
+
+So it was definitely not a device issue and most likely engineering issue discussed by machines with more computing power.
+
+The logs insisted everything was fine: both sound calls firing, right files chosen, assets bundled and valid AAC files. So the question moved from "did the callback run" to "what are the android players actually doing" cause at this point the issue had to be software.
+
+Took some wrong turns first. I thought maybe the sfx were playing fast but after changing it nothing happened.
+
+Turned out the answer was hiding in the plugin.
+
+Players copy the default audio context the moment they're created. That made the sfx players unreachable since their context was never considered. Still don't know why it worked elsewhere, maybe it's wired differently. But the fix is universal.
+
+I applied the context to every player directly and made playback wait for it. One-shot sfx now stop the old clip, prepare the source, set volume and rate, then resume.
+
+After retesting, everything sounds right.
+
+There's still one problem though: the emulator sometimes looks like it fast-forwards board visuals. Maybe the laptop is getting old.
+
+A problem for another night.
+
+---
