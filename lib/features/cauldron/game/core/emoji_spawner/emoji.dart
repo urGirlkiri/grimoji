@@ -30,6 +30,12 @@ class EmojiBody extends BodyComponent<CauldronGame> with ContactCallbacks {
     this.svg,
   });
 
+  void setMergeDirection(Vector2 direction) {
+    _mergeDirection = direction.normalized();
+    _mergeTimer = 0;
+    isMerging = true;
+  }
+
   @override
   bool get renderBody => false;
 

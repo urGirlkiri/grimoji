@@ -16,11 +16,7 @@ class EmojiSpawner extends Component with HasGameReference<Forge2DGame> {
   final List<GameEmoji> _spawnableEmojis = [
     Emojis.smile,
     Emojis.fire,
-    Emojis.pizza,
-    Emojis.alien,
-    Emojis.rocket,
-    Emojis.poop,
-    Emojis.heart,
+    Emojis.droplet,
   ];
 
   final Map<GameEmoji, Svg> _svgCache = {};

@@ -46,7 +46,7 @@ class CauldronGame extends Forge2DGame
   final double _autoDropInterval = 0.2;
 
   int _mergeCount = 0;
-  double _mergeElapses = 0;
+  double _mergeElapsed = 0;
 
   ({EmojiBody first, EmojiBody second, EmojiMerge merge})? _pendingMerge;
 
@@ -69,6 +69,10 @@ class CauldronGame extends Forge2DGame
     for (final emoji in emojis) {
       emoji.removeFromParent();
     }
+
+    _pendingMerge = null;
+    _mergeElapsed = 0;
+    _mergeCount = 0;
 
     _scoredInside.clear();
     _overflowSensor.reset();
@@ -106,6 +110,51 @@ class CauldronGame extends Forge2DGame
         !second.isMounted) {
       return;
     }
+
+    _pendingMerge = (first: first, second: second, merge: merge);
+    _mergeElapsed = 0;
+
+    var direction = second.body.position - first.body.position;
+    if (direction.length2 < 0.0001) direction = Vector2(0, -1);
+
+    first.setMergeDirection(direction);
+    second.setMergeDirection(first.body.position - second.body.position);
+  }
+
+  void _processPendingMerge(double dt) {
+    final pending = _pendingMerge;
+    if (pending == null) return;
+
+    if (pending.first.isDisposed ||
+        pending.second.isDisposed ||
+        !pending.first.isMounted ||
+        !pending.second.isMounted) {
+      _pendingMerge = null;
+      return;
+    }
+
+    _mergeElapsed += dt;
+    if (_mergeElapsed < EmojiBody.mergeDuration) return;
+
+    final midpoint =
+        (pending.first.body.position + pending.second.body.position) * 0.5;
+
+    world.add(
+      EmojiBody(
+        initialPosition: midpoint,
+        emoji: pending.merge.result,
+        scaleFactor: pending.merge.sizeScale,
+      ),
+    );
+
+    pending.first.removeFromParent();
+    pending.second.removeFromParent();
+
+    _pendingMerge = null;
+    _mergeElapsed = 0;
+    _mergeCount++;
+
+    gameState.addScore(pending.merge.points);
   }
 
   @override
@@ -160,6 +209,8 @@ class CauldronGame extends Forge2DGame
   @override
   void update(double dt) {
     super.update(dt);
+    _processPendingMerge(dt);
+
     if (isAuto && _isHolding) {
       _autoDropTimer += dt;
       if (_autoDropTimer >= _autoDropInterval) {
