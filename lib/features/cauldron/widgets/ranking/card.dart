@@ -178,7 +178,7 @@ class RankingCard extends StatelessWidget {
                     vertical: 3 * scale,
                   ),
                   child: Text(
-                    "#$rank",
+                    "#$rank ${isUser ? '(You)' : ''}",
                     style: textTheme.labelLarge!.copyWith(
                       color: rankColor,
                       fontWeight: FontWeight.w800,

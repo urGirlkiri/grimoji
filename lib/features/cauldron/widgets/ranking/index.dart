@@ -1,9 +1,13 @@
 import 'package:grimoji/features/cauldron/widgets/ranking/card.dart';
-import 'package:grimoji/utils/context_data.dart';
+import 'package:grimoji/features/cauldron/widgets/ranking/ellipsis.dart';
+import 'package:grimoji/features/profile/controller.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class Ranking extends StatelessWidget {
   const Ranking({super.key});
+
+  static const topCount = 5;
 
   static const players = [
     {'name': 'cyber_astronaut', 'realName': 'Zara Flux', 'score': 2400},
@@ -19,7 +23,7 @@ class Ranking extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final profile = context.readProfile;
+    final profile = context.watch<ProfileController>();
 
     final entries = [
       for (final p in players)
@@ -37,13 +41,17 @@ class Ranking extends StatelessWidget {
       ),
     ]..sort((a, b) => b.score.compareTo(a.score));
 
+    final userIndex = entries.indexWhere((e) => e.isUser);
+    final userRank = userIndex + 1;
+    final userNotTop = userRank > topCount;
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       physics: const BouncingScrollPhysics(),
       clipBehavior: Clip.none,
       child: Row(
         children: [
-          for (var i = 0; i < entries.length; i++)
+          for (var i = 0; i < topCount; i++)
             RankingCard(
               rank: i + 1,
               avatarName: entries[i].avatarName,
@@ -51,6 +59,17 @@ class Ranking extends StatelessWidget {
               score: entries[i].score,
               isUser: entries[i].isUser,
             ),
+
+          if (userNotTop) ...[
+            const LeaderboardEllipsis(),
+            RankingCard(
+              rank: userRank,
+              avatarName: entries[userIndex].avatarName,
+              realName: entries[userIndex].realName,
+              score: entries[userIndex].score,
+              isUser: true,
+            ),
+          ],
         ],
       ),
     );
