@@ -52,6 +52,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
   }
 
   void _showGameOverDialog() {
+    context.readProfile.recordCauldronScore(_gameState.score);
     showAnimatedDialog(
       context,
       GameOverDialog(
@@ -76,7 +77,7 @@ class _CauldronPlayScreenState extends State<CauldronPlayScreen> {
         globalScale: context.globalScale,
         context: context,
         gameState: _gameState,
-        audio: context.readAudio
+        audio: context.readAudio,
       );
       _isGameInitialized = true;
     }

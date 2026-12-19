@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/constants.dart';
 import 'package:grimoji/features/profile/models/profile_data.dart';
 import 'package:grimoji/features/profile/persistance/persistence.dart';
 import 'package:logging/logging.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileController extends ChangeNotifier {
   final ProfilePersistence _persistence;
@@ -56,6 +56,14 @@ class ProfileController extends ChangeNotifier {
   bool get isFirstTime => _profile?.isFirstTime ?? true;
   bool get hasInsightAutoEquipped => _profile?.hasInsightAutoEquipped ?? false;
   bool get isLoaded => _profile != null;
+  int get cauldronBestScore => _profile?.cauldronBestScore ?? 0;
+
+  void recordCauldronScore(int value) {
+    if (_profile != null && value > _profile!.cauldronBestScore) {
+      _profile!.cauldronBestScore = value;
+      _save();
+    }
+  }
 
   void setAvatar(String avatar) {
     if (_profile != null && availableAvatars.contains(avatar)) {
