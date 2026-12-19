@@ -1,7 +1,9 @@
 import 'dart:ui';
+
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/features/cauldron/game/core/emoji_spawner/emoji.dart';
+import 'package:grimoji/features/cauldron/game/core/index.dart';
+import 'package:grimoji/features/cauldron/game/core/score_tracker.dart';
 
 class OutOfBoundsSensor extends BodyComponent<CauldronGame>
     with ContactCallbacks {
@@ -10,6 +12,10 @@ class OutOfBoundsSensor extends BodyComponent<CauldronGame>
 
   static const double endXCoord = -startXCoord;
   static const double endYCoord = startYCoord;
+
+  final ScoreTracker scoreTracker;
+
+  OutOfBoundsSensor({required this.scoreTracker});
 
   @override
   Body createBody() {
@@ -29,7 +35,8 @@ class OutOfBoundsSensor extends BodyComponent<CauldronGame>
   @override
   void beginContact(Object other, Contact contact) {
     if (other is EmojiBody) {
-      game.fellOutside(other);
+      scoreTracker.fellOutside(other);
+      other.removeFromParent();
     }
     super.beginContact(other, contact);
   }
