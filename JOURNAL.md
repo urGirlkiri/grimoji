@@ -509,3 +509,32 @@ The cover dismisses itself when fever ends so it can't get stuck, and hands stra
 While i was in there, i animated the three dots for extra polish.
 
 ---
+
+## Journal 22 | Impasse | December 20th | ~15min
+
+Hate to admit it but after finishing match-3 and the basic loop in cauldron, i no longer have a clear view of what lies ahead.
+
+On the match-3 side there's the static mascot in the gamebar that needs to become alive with reactions to board state.
+
+But i neither have the skills nor the full map in my head to commit to it, and the scope of it just looks so huge for me to comprehend.
+
+I'll save that as game feel for later, ah.
+
+On the cauldron side i literally have no inspiration. I initially planned on making an emoji-suika version, but introducing merge logic just opened so many branches. Like:
+
+if 🔥️ + 💧️ = 🌬️, then 🌬️ + 🌬️ = 🥶️, then 🥶️ + 🔥️ = 🙂️
+and maybe 💧️ + 💧️ = 🌊️, and then 🌊️ + 💣️ = 🧂️
+
+The rank up is endless and i'm not even sure it's satisfying or if it actually makes sense.
+
+Luckily it's not all hopeless.
+
+I have a recent todo.
+
+![Tapping the dots shows a global leaderboard coming soon banner](assets/journals/global-leaderboard-coming-soon.png)
+
+Writing a server for leaderboard.
+
+Yh.
+
+Just gotta figure out how to do it.
