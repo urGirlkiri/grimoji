@@ -13,6 +13,7 @@ import 'package:grimoji/features/level/widgets/footer/skip_btn.dart';
 import 'package:grimoji/features/level/widgets/header/index.dart';
 import 'package:grimoji/features/level/widgets/overlays/level_complete.dart';
 import 'package:grimoji/features/level/widgets/overlays/powerup_selection/index.dart';
+import 'package:grimoji/features/level/widgets/overlays/skip_fever_cover.dart';
 import 'package:grimoji/features/match/board/index.dart';
 import 'package:grimoji/features/settings/dialogs/settings.dart';
 import 'package:grimoji/features/trailer/controller.dart';
@@ -47,6 +48,8 @@ class _LevelScreenState extends State<LevelScreen> {
   bool _isPauseDialogOpen = false;
   bool _hasTriggeredFever = false;
   bool _hasSkippedFever = false;
+  bool _skipFeverCover = false;
+
   late final LevelState _levelState;
   final _boardKey = GlobalKey();
   TrailerDriver? _trailerDriver;
@@ -185,7 +188,11 @@ class _LevelScreenState extends State<LevelScreen> {
     if (_hasSkippedFever) return;
     _hasSkippedFever = true;
     context.readAudio.playSfx(Sfx.congrats);
-    unawaited(_levelState.skipFeverAndComplete());
+
+    setState(() => _skipFeverCover = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_levelState.skipFeverAndComplete());
+    });
   }
 
   @override
@@ -261,9 +268,19 @@ class _LevelScreenState extends State<LevelScreen> {
                   children: [
                     ResponsiveScreen(
                       topMessageArea: const Header(),
-                      squarishMainArea: Container(
-                        key: _boardKey,
-                        child: const GameBoard(),
+                      squarishMainArea: Stack(
+                        children: [
+                          Container(key: _boardKey, child: const GameBoard()),
+                          if (_skipFeverCover)
+                            Positioned.fill(
+                              child: Selector<LevelState, bool>(
+                                selector: (_, s) => s.gameState.isFeverTime,
+                                builder: (_, isFeverTime, _) => isFeverTime
+                                    ? const SkipFeverCover()
+                                    : const SizedBox.shrink(),
+                              ),
+                            ),
+                        ],
                       ),
                       rectangularMenuArea:
                           Selector<
