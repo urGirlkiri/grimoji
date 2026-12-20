@@ -120,7 +120,7 @@ void main() async {
 
   await profileController.load();
   profileController.checkCauldronRegen();
-  // profileController.updatePowerupCount('comet', 100);
+  // profileController.recordCauldronScore(100);
 
   if (settingsController.dailyClaimReminderOn.value) {
     if (await reminder.areNotificationsEnabled()) {

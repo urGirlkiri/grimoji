@@ -435,3 +435,51 @@ Edit: the windows exe finally made it through. There it is ;)
 ![Release assets including windows-setup.exe](assets/journals/release-assets-with-exe.png)
 
 ---
+
+## Journal 20 | Cauldron Rank | December 19th | ~2 hours
+
+Wouldn't it be better if you actually saw yourself progressing as you play?
+
+The cauldron home already had mock ranking cards. Now alongside the five mocks there's a sixth: yours.
+
+Own avatar, own display name, own best score, sorted into position.
+
+![Ranking strip with the player card at sixth place](assets/journals/cauldron-ranking-strip.png)
+
+Beat Sir Galen's 980 and you're no longer last.
+
+I almost shipped it with an in-memory best score, but one restart and your rank evaporates.
+
+Not it.
+
+So the best score went into the profile with the rest of the progress data, only writing when you actually beat your best.
+
+Right when i thought it was done, the gaps started showing up one by one.
+
+Quitting mid-game never recorded anything, only game over did.
+
+Fix: Now every exit path counts, even force stopping.
+
+The ranking row never updated because it only read score on first launch. So i switched to watching the profile, now it rebuilds the moment the record lands.
+
+And the 🗿️ in-game high score sat frozen at the old best. Now once you pass it, it climbs with you live and turns cyan.
+
+Edit: crimson is better here
+
+![Score plaque with the moai high score matching the live score in crimson](assets/journals/high-score-crimson.png)
+
+Game over got a NEW HIGH SCORE banner too, computed from the best before recording, not after.
+
+![Game over screen with a NEW HIGH SCORE banner](assets/journals/new-high-score-banner.png)
+
+Then i also thought about a little extra detail. Right now no matter how bad you are, your rank is fixed at 6th. But what if there were hundreds of players?
+
+You'd need to scroll all the way to the end.
+
+Solution: show the top five, an ellipsis, then your card at your real rank.
+
+![The ellipsis pinning the player card after the top five](assets/journals/ranking-ellipsis-you.png)
+
+Edit: maybe i'll also show the ones ranked right below you, for extra motivation ;) i mean, if you have a bad rank :}
+
+---

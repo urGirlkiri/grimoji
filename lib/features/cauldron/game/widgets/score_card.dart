@@ -66,7 +66,7 @@ class ScoreCard extends StatelessWidget {
               Text(
                 displayBest.toString(),
                 style: context.theme.textTheme.bodyMedium?.copyWith(
-                  color: isBeatingBest ? palette.magicCyan : null,
+                  color: isBeatingBest ? palette.crimson : null,
                   fontWeight: isBeatingBest ? FontWeight.w900 : null,
                 ),
               ),
