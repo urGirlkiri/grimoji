@@ -483,3 +483,29 @@ Solution: show the top five, an ellipsis, then your card at your real rank.
 Edit: maybe i'll also show the ones ranked right below you, for extra motivation ;) i mean, if you have a bad rank :}
 
 ---
+
+## Journal 21 | Freezing the fever skip | December 20th | ~1 hour
+
+Something that's been bothering me is that whenever i skip fever, nothing actually freezes. The board still visibly races through cascades at light speed.
+
+That looked so broken even though it technically wasn't. It's skipping, after all.
+
+So i finally checked why.
+
+Turns out skipping only skipped some of the waits. Settlement still applied gravity and still pushed every step to the screen, just faster. And some delays respected the skip flag while others didn't, so it wasn't even consistently fast.
+
+A more honest evaluation would be: half a fast-forward.
+
+The fix needed two things that used to be one flag: resolving fast, and actually hiding the steps in between (animations). My initial solution only had one and that one was badly rushed too :)
+
+Fastest solution, just cover up the board, hohoho :}
+
+Hourglass, "Calculating final score..", done.
+
+![The skip cover dimming the board](assets/journals/skip-fever-cover.png)
+
+The cover dismisses itself when fever ends so it can't get stuck, and hands straight into the win flow.
+
+While i was in there, i animated the three dots for extra polish.
+
+---
