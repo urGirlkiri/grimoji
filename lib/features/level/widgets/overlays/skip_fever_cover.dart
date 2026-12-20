@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/utils/context_data.dart';
+import 'package:grimoji/widgets/animated/animated_dots.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 
 class SkipFeverCover extends StatelessWidget {
@@ -24,17 +25,8 @@ class SkipFeverCover extends StatelessWidget {
                 animate: true,
               ),
               SizedBox(height: 14 * scale),
-              Text(
-                'Skiping...',
-                style: context.theme.textTheme.headlineSmall?.copyWith(
-                  color: palette.moonlight,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 1.2,
-                ),
-              ),
-              SizedBox(height: 6 * scale),
-              Text(
-                'Calculating final score... ',
+              AnimatedDots(
+                base: 'Calculating final score',
                 style: context.theme.textTheme.bodySmall?.copyWith(
                   color: palette.slate,
                 ),
