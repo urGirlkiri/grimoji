@@ -137,6 +137,17 @@ class TileWidget extends StatelessWidget {
       );
     }
 
+    if (tile.isGhostPoleTarget) {
+      content = content
+          .animate(onPlay: (controller) => controller.repeat(reverse: true))
+          .scaleXY(
+            begin: 1.0,
+            end: 1.5,
+            duration: lineClearBeamDuration,
+            curve: Curves.easeInOut,
+          );
+    }
+
     return AnimatedPositioned(
       duration: swapSpeed,
       curve: Curves.easeOutCubic,

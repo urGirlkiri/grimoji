@@ -41,6 +41,7 @@ class Tile {
 
   bool isGhostPowerup = false;
   bool isGhostBombTarget = false;
+  bool isGhostPoleTarget = false;
 
   bool isPowerupTarget = false;
   bool isBloodTarget = false;
@@ -116,6 +117,7 @@ class Tile {
     newTile.isGhostOrigin = isGhostOrigin;
     newTile.isGhostPowerup = isGhostPowerup;
     newTile.isGhostBombTarget = isGhostBombTarget;
+    newTile.isGhostPoleTarget = isGhostPoleTarget;
 
     newTile.isPowerupTarget = isPowerupTarget;
     newTile.isBloodTarget = isBloodTarget;
@@ -170,6 +172,7 @@ class Tile {
     isGhostOrigin = false;
     isGhostPowerup = false;
     isGhostBombTarget = false;
+    isGhostPoleTarget = false;
 
     isPowerupTarget = false;
     isBloodTarget = false;

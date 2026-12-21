@@ -194,6 +194,8 @@ class EffectsProcessor {
   ) async {
     final destroyed = <TileCoordinate>{};
     final newBombs = <TileCoordinate>{};
+    final newPoles = <(TileCoordinate, bool)>[];
+
     final collected = <CollectedEmoji>[];
 
     for (final plan in plans) {
@@ -233,18 +235,10 @@ class EffectsProcessor {
             }
             targetTile
               ..emoji = Emojis.barberPole
-              ..behavior = ClearBehavior(isHorizontal: effect.isPoleHorizontal!);
-            engine.executeBehaviorActions(
-              [
-                BehaviorAction(
-                  type: effect.isPoleHorizontal!
-                      ? ActionType.clearRow
-                      : ActionType.clearCol,
-                ),
-              ],
-              effect.target.row,
-              effect.target.col,
-            );
+              ..behavior = ClearBehavior(
+                isHorizontal: effect.isPoleHorizontal!,
+              );
+            newPoles.add((effect.target, effect.isPoleHorizontal!));
           }
           break;
         case GhostPowerup.none:
@@ -257,13 +251,34 @@ class EffectsProcessor {
     for (final coordinate in newBombs) {
       engine.grid[coordinate.row][coordinate.col].isGhostBombTarget = true;
     }
+    for (final (coordinate, _) in newPoles) {
+      engine.grid[coordinate.row][coordinate.col].isGhostPoleTarget = true;
+    }
 
-    if (newBombs.isNotEmpty) {
+    if (newBombs.isNotEmpty || newPoles.isNotEmpty) {
       state.updateUI();
-      await Future<void>.delayed(ghostBombTargetAnimDuration);
+      if (!state.skipVisuals) {
+        await Future<void>.delayed(ghostBombTargetAnimDuration);
+      }
+
       for (final coordinate in newBombs) {
         engine.grid[coordinate.row][coordinate.col].isGhostBombTarget = false;
       }
+      for (final (coordinate, _) in newPoles) {
+        engine.grid[coordinate.row][coordinate.col].isGhostPoleTarget = false;
+      }
+    }
+
+    for (final (coordinate, isHorizontal) in newPoles) {
+      engine.executeBehaviorActions(
+        [
+          BehaviorAction(
+            type: isHorizontal ? ActionType.clearRow : ActionType.clearCol,
+          ),
+        ],
+        coordinate.row,
+        coordinate.col,
+      );
     }
 
     for (final coordinate in newBombs) {
