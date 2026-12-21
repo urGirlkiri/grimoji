@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/config/levels/index.dart';
@@ -17,6 +16,7 @@ import 'package:grimoji/features/menu/screen.dart';
 import 'package:grimoji/features/settings/screen.dart';
 import 'package:grimoji/features/trailer/screen.dart';
 import 'package:grimoji/utils/context_data.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _routerNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
@@ -27,8 +27,10 @@ final router = GoRouter(
     final profile = context.readProfile;
     final targetPath = state.matchedLocation;
 
+    // return Routes.homeRoute;
+
     // return Routes.cauldronPlayRoute;
-    // return Routes.levelPlayRoute.replaceAll(':level', '1');
+    return Routes.levelPlayRoute.replaceAll(':level', '10');
 
     final isDevMode = dotenv.env['MAP_BUILDER_MODE'] == 'true';
 
