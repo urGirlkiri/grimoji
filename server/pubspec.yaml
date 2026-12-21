@@ -1,0 +1,17 @@
+name: grimoji_server
+description: The backend server that powers the
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  dart_frog: ^1.1.0
+  grimoji_shared:
+    path: ../shared
+
+dev_dependencies:
+  dart_frog_lint: ^0.1.0
+  mocktail: ^1.0.0
+  test: ^1.0.0
