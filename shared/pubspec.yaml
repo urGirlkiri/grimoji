@@ -1,0 +1,7 @@
+name: grimoji_shared
+description: shared logic between game app and server
+publish_to: 'none'
+version: 0.0.1
+
+environment: 
+  sdk: ^3.8.0
