@@ -142,9 +142,9 @@ class TileWidget extends StatelessWidget {
           .animate(onPlay: (controller) => controller.repeat(reverse: true))
           .scaleXY(
             begin: 1.0,
-            end: 1.5,
+            end: 1.4,
             duration: lineClearBeamDuration,
-            curve: Curves.easeInOut,
+            curve: Curves.easeOutBack,
           );
     }
 

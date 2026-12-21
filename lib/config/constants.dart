@@ -22,7 +22,7 @@ const List<String> availableAvatars = [
 
 const mapSkyColor = Color(0xFF48484f);
 
-const Duration dailyClaimDuration = Duration(minutes: 1);
+const Duration dailyClaimDuration = Duration(hours: 24);
 
 const trailerSeconds = 90;
 
