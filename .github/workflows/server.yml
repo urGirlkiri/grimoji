@@ -33,12 +33,19 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         if: steps.ver.outputs.changed == 'true'
 
+      - name: Analyze and test
+        if: steps.ver.outputs.changed == 'true'
+        run: |
+          cd server
+          dart pub get
+          dart analyze
+          dart test
+
       - name: Build server binary
         if: steps.ver.outputs.changed == 'true'
         run: |
           dart pub global activate dart_frog_cli
           cd server
-          dart pub get
           dart_frog build
           dart compile exe build/bin/server.dart -o build/bin/server
 
