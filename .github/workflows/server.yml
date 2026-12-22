@@ -1,0 +1,73 @@
+name: Deploy Server
+
+on:
+  push:
+    branches: [main]
+    paths: ["server/**", "shared/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - name: Detect version
+        id: ver
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          current=$(grep '^version:' server/pubspec.yaml | awk '{print $2}')
+          latest=$(git tag -l 'server-v*' --sort=-v:refname | head -1 | sed 's/server-v//')
+          echo "version=$current" >> $GITHUB_OUTPUT
+          if [ "$current" != "$latest" ] || [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          else
+            echo "changed=false ($current == $latest)" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: dart-lang/setup-dart@v1
+        if: steps.ver.outputs.changed == 'true'
+
+      - name: Build server binary
+        if: steps.ver.outputs.changed == 'true'
+        run: |
+          dart pub global activate dart_frog_cli
+          cd server
+          dart pub get
+          dart_frog build
+          dart compile exe build/bin/server.dart -o build/bin/server
+
+      - name: Ship binary and restart service
+        if: steps.ver.outputs.changed == 'true'
+        env:
+          SSH_KEY: ${{ secrets.NEST_SSH_KEY }}
+          BOX: ${{ secrets.NEST_USER }}@${{ secrets.NEST_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.NEST_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+          scp -i ~/.ssh/deploy_key server/build/bin/server $BOX:~/grimoji-server/server
+          ssh -i ~/.ssh/deploy_key $BOX "chmod +x ~/grimoji-server/server && systemctl restart grimoji-server"
+
+      - name: Verify
+        if: steps.ver.outputs.changed == 'true'
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 https://api.grimoji.io
+          echo
+
+      - name: Tag and Release
+        if: steps.ver.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v="${{ steps.ver.outputs.version }}"
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git tag -a "server-v$v" -m "server v$v"
+          git push origin "server-v$v"
+          gh release create "server-v$v" --generate-notes --title "server v$v"

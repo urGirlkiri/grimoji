@@ -154,6 +154,34 @@ curl -v https://api.grimoji.io
 
 > `{"ok":true,"service":"grimoji","version":"0.0.1"}`
 
+## Workflow Setup
+
+### Add Secrets
+
+NEST_HOST      = hackclub.app
+NEST_USER      = username
+NEST_SSH_KEY   = private key of a dedicated deploy keypair
+
+### How to get SSH Key
+
+#### Generate keypair
+
+```bash
+ssh-keygen -t edXXXXX -f ~/.ssh/grimoji_deploy 
+
+cat ~/.ssh/grimoji_deploy  # copy this into the secret
+
+cat ~/.ssh/grimoji_deploy.pub # copy this into Nest dashboard
+```
+
+#### Assert
+
+```bash
+ssh -i ~/.ssh/grimoji_deploy <username@hackclub.app> "echo connected"
+```
+
+> connected
+
 [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
 [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
 [license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
