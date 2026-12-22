@@ -141,6 +141,14 @@ ssh <username>@hackclub.app "chmod +x ~/grimoji-server/server"
 >
 > CPU: 13ms
 
+## Test Cloud Setup
+
+```bash
+curl -v https://api.grimoji.io
+```
+
+> `{"ok":true,"service":"grimoji","version":"0.0.1"}`
+
 [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
 [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
 [license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
