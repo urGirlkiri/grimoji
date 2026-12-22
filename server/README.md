@@ -41,9 +41,9 @@ apt install -y caddy
 
 > Don't forget to user your own domain :}
 
-![alt text](image-1.png)
+![Adding api.grimoji.io on port 80 in the domain form](assets/domain-add-form.png)
 
-![alt text](image-2.png)
+![api.grimoji.io successfully added to the container domains](assets/domain-added.png)
 
 #### Confirm
 
