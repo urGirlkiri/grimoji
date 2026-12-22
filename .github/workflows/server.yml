@@ -51,7 +51,7 @@ jobs:
           mkdir -p ~/.ssh
           echo "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H ${{ secrets.NEST_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
-          scp -i ~/.ssh/deploy_key server/build/bin/server $BOX:~/grimoji-server/server
+          scp -i ~/.ssh/deploy_key server/build/bin/server server/pubspec.yaml $BOX:~/grimoji-server/
           ssh -i ~/.ssh/deploy_key $BOX "chmod +x ~/grimoji-server/server && systemctl restart grimoji-server"
 
       - name: Verify

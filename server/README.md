@@ -117,7 +117,7 @@ cd server && dart pub get && dart_frog build
 
 dart compile exe build/bin/server.dart -o build/bin/server
 
-scp build/bin/server <username>@hackclub.app:~/grimoji-server/server
+scp build/bin/server pubspec.yaml <username>@hackclub.app:~/grimoji-server/
 
 ssh <username>@hackclub.app "chmod +x ~/grimoji-server/server"
 ```
@@ -167,7 +167,7 @@ NEST_SSH_KEY   = private key of a dedicated deploy keypair
 #### Generate keypair
 
 ```bash
-ssh-keygen -t edXXXXX -f ~/.ssh/grimoji_deploy 
+ssh-keygen -t edXXXXX -f ~/.ssh/grimoji_deploy
 
 cat ~/.ssh/grimoji_deploy  # copy this into the secret
 
