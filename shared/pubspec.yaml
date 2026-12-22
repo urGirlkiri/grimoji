@@ -5,3 +5,5 @@ version: 0.0.1
 
 environment: 
   sdk: ^3.8.0
+dev_dependencies:
+  lints: ^6.1.0
