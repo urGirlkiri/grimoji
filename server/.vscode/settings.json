@@ -1,0 +1,11 @@
+{
+  "Prettier-SQL.SQLFlavourOverride": "postgresql",
+  "Prettier-SQL.keywordCase": "preserve",
+  "Prettier-SQL.indentStyle": "standard",
+  "Prettier-SQL.ignoreTabSettings": true,
+  "Prettier-SQL.tabSizeOverride": 4,
+  "Prettier-SQL.insertSpacesOverride": true,
+  "[sql]": {
+    "editor.defaultFormatter": "inferrinizzard.prettier-sql-vscode"
+  }
+}

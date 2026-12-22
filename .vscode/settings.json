@@ -5,5 +5,14 @@
   "python.analysis.ignore": ["**/ios/Flutter/ephemeral/**"],
   "json.schemaDownload.trustedDomains": {
     "https://raw.githubusercontent.com/": true
+  },
+  "Prettier-SQL.SQLFlavourOverride": "postgresql",
+  "Prettier-SQL.keywordCase": "preserve",
+  "Prettier-SQL.indentStyle": "standard",
+  "Prettier-SQL.ignoreTabSettings": true,
+  "Prettier-SQL.tabSizeOverride": 4,
+  "Prettier-SQL.insertSpacesOverride": true,
+  "[sql]": {
+    "editor.defaultFormatter": "inferrinizzard.prettier-sql-vscode"
   }
 }
