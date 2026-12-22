@@ -58,10 +58,20 @@ jobs:
           mkdir -p ~/.ssh
           echo "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H ${{ secrets.NEST_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
-          ssh -v -o ConnectTimeout=15 -i ~/.ssh/deploy_key $BOX "mkdir -p /root/grimoji-server"
-          scp -v -o ConnectTimeout=15 -i ~/.ssh/deploy_key server/build/bin/server $BOX:/root/grimoji-server/server.new
-          scp -v -o ConnectTimeout=15 -i ~/.ssh/deploy_key server/pubspec.yaml $BOX:/root/grimoji-server/
-          ssh -v -o ConnectTimeout=15 -i ~/.ssh/deploy_key $BOX "mv -f /root/grimoji-server/server.new /root/grimoji-server/server && chmod +x /root/grimoji-server/server && systemctl restart grimoji-server"
+
+          tar -czf deploy.tar.gz -C server build/bin/server pubspec.yaml
+
+          retry() {
+            for i in 1 2 3 4 5; do
+              "$@" && return 0
+              echo "attempt $i failed, retrying in 10s..."
+              sleep 10
+            done
+            return 1
+          }
+
+          retry scp -o ConnectTimeout=15 -i ~/.ssh/deploy_key deploy.tar.gz $BOX:/root/grimoji-server/
+          retry ssh -o ConnectTimeout=15 -i ~/.ssh/deploy_key $BOX "cd /root/grimoji-server && tar -xzf deploy.tar.gz && mv -f build/bin/server server && chmod +x server && rm -rf build deploy.tar.gz && systemctl restart grimoji-server"
 
       - name: Verify
         if: steps.ver.outputs.changed == 'true'
