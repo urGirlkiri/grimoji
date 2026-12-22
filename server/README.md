@@ -98,8 +98,8 @@ systemctl reload caddy
 ### Test
 
 ```bash
-curl -s localhost:80          
-curl https://api.grimoji.io   
+curl -s localhost:80
+curl https://api.grimoji.io
 ```
 
 > `{"ok":true,"service":"grimoji","version":"x.x.x"}`
@@ -159,9 +159,9 @@ curl -v https://api.grimoji.io
 
 ### Add Secrets
 
-NEST_HOST      = hackclub.app
-NEST_USER      = username
-NEST_SSH_KEY   = private key of a dedicated deploy keypair
+NEST_HOST = hackclub.app
+NEST_USER = username
+NEST_SSH_KEY = private key of a dedicated deploy keypair
 
 ### How to get SSH Key
 
@@ -182,6 +182,12 @@ ssh -i ~/.ssh/grimoji_deploy <username@hackclub.app> "echo connected"
 ```
 
 > connected
+
+### How to Run Workflow
+
+Bump version in [pubspec](./pubspec.yaml), commit and push
+
+![working release](assets/server-release.png)
 
 [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
 [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
