@@ -117,9 +117,10 @@ cd server && dart pub get && dart_frog build
 
 dart compile exe build/bin/server.dart -o build/bin/server
 
-scp build/bin/server pubspec.yaml <username>@hackclub.app:~/grimoji-server/
+scp build/bin/server <username>@hackclub.app:~/grimoji-server/server.new
+scp pubspec.yaml <username>@hackclub.app:~/grimoji-server/
 
-ssh <username>@hackclub.app "chmod +x ~/grimoji-server/server"
+ssh <username>@hackclub.app "mv -f ~/grimoji-server/server.new ~/grimoji-server/server && chmod +x ~/grimoji-server/server && systemctl restart grimoji-server"
 ```
 
 > Reload service

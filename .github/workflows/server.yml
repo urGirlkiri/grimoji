@@ -59,8 +59,9 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H ${{ secrets.NEST_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy_key $BOX "mkdir -p /root/grimoji-server"
-          scp -i ~/.ssh/deploy_key server/build/bin/server server/pubspec.yaml $BOX:/root/grimoji-server/
-          ssh -i ~/.ssh/deploy_key $BOX "chmod +x /root/grimoji-server/server && systemctl restart grimoji-server"
+          scp -i ~/.ssh/deploy_key server/build/bin/server $BOX:/root/grimoji-server/server.new
+          scp -i ~/.ssh/deploy_key server/pubspec.yaml $BOX:/root/grimoji-server/
+          ssh -i ~/.ssh/deploy_key $BOX "mv -f /root/grimoji-server/server.new /root/grimoji-server/server && chmod +x /root/grimoji-server/server && systemctl restart grimoji-server"
 
       - name: Verify
         if: steps.ver.outputs.changed == 'true'
