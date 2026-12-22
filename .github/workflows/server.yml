@@ -79,14 +79,37 @@ jobs:
           curl -fsS --retry 5 --retry-delay 5 https://api.grimoji.io
           echo
 
-      - name: Tag and Release
+      - name: Find previous server tag
         if: steps.ver.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: prev_tag
         run: |
-          v="${{ steps.ver.outputs.version }}"
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git tag -a "server-v$v" -m "server v$v"
-          git push origin "server-v$v"
-          gh release create "server-v$v" --generate-notes --title "server v$v"
+          PREV=$(git describe --tags --abbrev=0 --match 'server-v*' 2>/dev/null || true)
+          echo "Previous server tag: ${PREV:-none}"
+          if [ -n "$PREV" ]; then
+            echo "range=$PREV..HEAD" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Generate release notes (git-cliff)
+        if: steps.ver.outputs.changed == 'true'
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --verbose --include-path 'server/**' --include-path 'shared/**' --output github_release_notes.txt ${{ steps.prev_tag.outputs.range }}
+
+      - name: Fallback notes when nothing surfaced
+        if: steps.ver.outputs.changed == 'true'
+        run: |
+          if ! grep -q '^- ' github_release_notes.txt; then
+            printf '## Release Notes\n\n### Changes\n\n- Server update v%s\n' "${{ steps.ver.outputs.version }}" > github_release_notes.txt
+          fi
+
+      - name: Create GitHub Release
+        if: steps.ver.outputs.changed == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: server-v${{ steps.ver.outputs.version }}
+          name: "server v${{ steps.ver.outputs.version }}"
+          body_path: github_release_notes.txt
+          files: deploy.tar.gz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
