@@ -189,7 +189,26 @@ Bump version in [pubspec](./pubspec.yaml), commit and push
 
 ![working release](assets/server-release.png)
 
-[dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
-[dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
+## Install PostGres
+
+```bash
+
+apt install -y postgresql
+
+sudo -u postgres psql -c "CREATE USER grimoji WITH PASSWORD 'pick-a-real-password';"
+
+sudo -u postgres psql -c "CREATE DATABASE grimoji OWNER grimoji;"
+
+sudo -u postgres psql -d grimoji -c "CREATE EXTENSION pgcrypto;"
+```
+
+> CREATE ROLE
+
+CREATE DATABASE
+
+CREATE EXTENSION
+
+> [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
+> [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
+> [license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
+> [license_link]: https://opensource.org/licenses/MIT

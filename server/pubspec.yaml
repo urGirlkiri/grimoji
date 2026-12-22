@@ -8,6 +8,9 @@ environment:
 
 dependencies:
   dart_frog: ^1.1.0
+  postgres: ^3.5.0
+  dart_jsonwebtoken: ^3.2.0
+  crypto: ^3.0.6
   grimoji_shared:
     path: ../shared
 
