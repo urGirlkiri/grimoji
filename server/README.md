@@ -6,6 +6,14 @@
 
 The backend server that powers [Grimoji](../README.md)
 
+Public request path:
+
+```bash
+HTTPS → Nest edge (owns TLS for api.grimoji.io)
+      → container :80 (our Caddy, plain HTTP)
+      → dart_frog :8080
+```
+
 ## Running
 
 ```bash
@@ -29,7 +37,7 @@ curl http://localhost:8080
 ```bash
 ssh <you>@hackclub.app
 
-mkdir -p ~/grimoji-server ~/.config/systemd/user
+mkdir -p ~/grimoji-server
 
 apt update
 
@@ -41,6 +49,14 @@ apt install -y caddy
 
 > Don't forget to user your own domain :}
 
+At your DNS provider, point the subdomain at the shared Nest ingress:
+
+```bash
+CNAME  api.grimoji.io  →  <username>.hackclub.app
+```
+
+Then add the domain in the Nest dashboard (target port `80`):
+
 ![Adding api.grimoji.io on port 80 in the domain form](assets/domain-add-form.png)
 
 ![api.grimoji.io successfully added to the container domains](assets/domain-added.png)
@@ -51,7 +67,7 @@ apt install -y caddy
 dig +short api.grimoji.io
 ```
 
-> `10.x.x.x`
+> `<username>.hackclub.app.` → `65.108.74.29` (the shared node, not your container's private IP)
 
 ### Wire Caddy
 
@@ -82,26 +98,15 @@ systemctl reload caddy
 ### Test
 
 ```bash
-curl -I http://api.grimoji.io
+curl -s localhost:80          
+curl https://api.grimoji.io   
 ```
 
-> HTTP/1.1 308 Permanent Redirect
-> Connection: close
-> Location: <https://api.grimoji.io/>
-> Server: Caddy
-> Date: Tue, 22 Dec 2026 09:29:58 GMT
+> `{"ok":true,"service":"grimoji","version":"x.x.x"}`
 
-```bash
-curl -I https://api.grimoji.io
-```
+#### If you see a `308` redirect loop to `https://api.grimoji.io`
 
-> HTTP/2 308
-> alt-svc: h3=":443"; ma=2592000
-> date: Tue, 22 Dec 2026 09:32:35 GMT
-> location: <https://api.grimoji.io/>
-> server: Caddy
-> via: 1.1 Caddy
-> content-length: 0
+The Caddyfile still has a domain block. The file must be only the bare `:80` block from [setup/Caddyfile](./setup/Caddyfile).
 
 ## Ship to cloud
 
