@@ -6,7 +6,7 @@ Response onRequest(RequestContext context) {
     body: const HealthDto(
       ok: true,
       service: 'grimoji',
-      version: '0.0.1',
+      version: '0.0.2',
     ).toJson(),
   );
 }
