@@ -27,10 +27,10 @@ final router = GoRouter(
     final profile = context.readProfile;
     final targetPath = state.matchedLocation;
 
-    // return Routes.homeRoute;
+    return Routes.homeRoute;
 
     // return Routes.cauldronPlayRoute;
-    return Routes.levelPlayRoute.replaceAll(':level', '10');
+    // return Routes.levelPlayRoute.replaceAll(':level', '10');
 
     final isDevMode = dotenv.env['MAP_BUILDER_MODE'] == 'true';
 
