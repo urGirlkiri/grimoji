@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer' as dev;
 
 import 'package:flutter/foundation.dart';
@@ -14,6 +15,7 @@ import 'package:grimoji/features/profile/models/profile_data.dart';
 import 'package:grimoji/features/profile/persistance/hive.dart';
 import 'package:grimoji/features/settings/controller.dart';
 import 'package:grimoji/features/settings/models/settings_data.dart';
+import 'package:grimoji/services/api/client.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
@@ -34,6 +36,18 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await dotenv.load(isOptional: true);
+  final api = ApiClient();
+
+  unawaited(
+    api.health().then(
+      (dto) => dev.log(
+        dto == null
+            ? 'server unreachable, playing offline only!'
+            : 'server online: ${dto.service} v${dto.version}',
+        name: 'ApiClient',
+      ),
+    ),
+  );
 
   if (kIsWeb) {
     await Hive.initFlutter();
