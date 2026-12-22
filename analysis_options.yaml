@@ -8,6 +8,8 @@ analyzer:
     - web/**
     - macos/**
     - linux/**
+    - server/**
+    - shared/**
   language:
     strict-casts: true
 
