@@ -1,9 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
+import 'package:grimoji_server/config.dart';
 import 'package:grimoji_shared/dto/auth.dart';
 import 'package:postgres/postgres.dart';
 
@@ -18,13 +18,7 @@ class AuthService {
   /// The database connection pool.
   final Pool<void> db;
 
-  String get _secret {
-    final secret = Platform.environment['JWT_SECRET'];
-    if (secret == null || secret.isEmpty) {
-      throw StateError('JWT_SECRET environment variable is not set');
-    }
-    return secret;
-  }
+  String get _secret => requireConfig('JWT_SECRET');
 
   /// Upserts a player for [deviceId] and returns a fresh token pair.
   Future<AuthTokenResp> guestLogin(String deviceId) async {

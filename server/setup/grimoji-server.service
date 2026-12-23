@@ -4,6 +4,7 @@ After=network.target
 
 [Service]
 WorkingDirectory=/root/grimoji-server
+EnvironmentFile=-/root/grimoji-server/.env
 ExecStart=/root/grimoji-server/server
 Environment=PORT=8080
 Restart=always

@@ -208,6 +208,16 @@ CREATE DATABASE
 
 CREATE EXTENSION
 
+## Setup Environment Variables
+
+```bash
+echo 'DATABASE_URL=postgres://grimoji:grandma.@localhost:5432/grimoji' >> /root/grimoji-server/.env
+
+echo "JWT_SECRET=$(openssl rand -hex 32)" >> /root/grimoji-server/.env
+
+systemctl daemon-reload && systemctl restart grimoji-server
+```
+
 > [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
 > [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
 > [license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
