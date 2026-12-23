@@ -1,6 +1,6 @@
 import 'package:grimoji/config/routes/router.dart';
 import 'package:grimoji/game/levels/controller.dart';
-import 'package:grimoji/mechanics/market/scroll_controller.dart';
+import 'package:grimoji/game/mechanics/market/scroll_controller.dart';
 import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/game/audio/audio_controller.dart';
 import 'package:grimoji/game/lifecycle.dart';

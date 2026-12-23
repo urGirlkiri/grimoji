@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior.dart';
-import 'package:grimoji/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior.dart';
+import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match/models/tile.dart';
 
 class DummyBehavior extends EmojiBehavior {}
 

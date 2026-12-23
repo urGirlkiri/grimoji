@@ -2,14 +2,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/chapters/chapter_1.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/action_type.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior_action.dart';
-import 'package:grimoji/mechanics/alchemy/reactions/models/reaction.dart';
-import 'package:grimoji/mechanics/match/board/manager.dart';
-import 'package:grimoji/mechanics/match/engines/behavior.dart';
-import 'package:grimoji/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/action_type.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior_action.dart';
+import 'package:grimoji/game/mechanics/alchemy/reactions/models/reaction.dart';
+import 'package:grimoji/game/mechanics/match/board/manager.dart';
+import 'package:grimoji/game/mechanics/match/engines/behavior.dart';
+import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match/models/tile.dart';
 
 class SpyBehavior extends EmojiBehavior {
   bool matchedCalled = false;

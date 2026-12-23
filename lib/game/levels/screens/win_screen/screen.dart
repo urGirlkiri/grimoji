@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/mechanics/alchemy/recipes/models/recipe.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipes/models/recipe.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:provider/provider.dart';
 import 'package:grimoji/game/levels/controller.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/config/routes/index.dart';
-import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/screens/win_screen/flying_star.dart';
 import 'package:grimoji/utils/context_data.dart';
 

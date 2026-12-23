@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 
 void main() {
   setUpAll(() {

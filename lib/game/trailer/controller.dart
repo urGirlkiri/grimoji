@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/mechanics/alchemy/reactions/models/reaction.dart';
-import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/game/mechanics/alchemy/reactions/models/reaction.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/game/levels/widgets/footer/powerups/index.dart';
-import 'package:grimoji/mechanics/match/board/manager.dart';
-import 'package:grimoji/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match/board/manager.dart';
+import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 

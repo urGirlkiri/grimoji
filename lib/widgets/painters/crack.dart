@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/mechanics/match/constants.dart';
+import 'package:grimoji/game/mechanics/match/constants.dart';
 
 class Crack {
   final List<Offset> points;

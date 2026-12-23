@@ -1,5 +1,5 @@
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/game/mechanics/match/board/manager.dart';
 import 'test_level.dart';
 
 class TestBoard {

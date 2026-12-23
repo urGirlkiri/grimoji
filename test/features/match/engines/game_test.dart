@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
-import 'package:grimoji/mechanics/match/board/manager.dart';
-import 'package:grimoji/mechanics/match/engines/game.dart';
-import 'package:grimoji/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/mechanics/match/detectors/match.dart';
-import 'package:grimoji/mechanics/match/detectors/swipe.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/game/mechanics/match/board/manager.dart';
+import 'package:grimoji/game/mechanics/match/engines/game.dart';
+import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match/detectors/match.dart';
+import 'package:grimoji/game/mechanics/match/detectors/swipe.dart';
 import '../../../helpers/test_grid.dart';
 
 void main() {

@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/action_type.dart';
-import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior_action.dart';
-import 'package:grimoji/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/mechanics/match/detectors/swipe.dart';
-import 'package:grimoji/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/action_type.dart';
+import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior_action.dart';
+import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match/detectors/swipe.dart';
+import 'package:grimoji/game/mechanics/match/models/tile.dart';
 
 void main() {
   group('SwipeDetector Test', () {

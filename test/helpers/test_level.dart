@@ -1,6 +1,6 @@
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 
 class TestLevel {
   static GameLevel create({
