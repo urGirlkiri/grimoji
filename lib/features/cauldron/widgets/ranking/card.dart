@@ -1,4 +1,4 @@
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/cauldron/widgets/avatar.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animated/breathing_widget.dart';

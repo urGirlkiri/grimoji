@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
-import 'package:grimoji/app/lifecycle.dart' show AppLifecycleStateNotifier;
-import 'package:grimoji/app/settings/dialogs/settings.dart';
-import 'package:grimoji/app/trailer/controller.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
+import 'package:grimoji/game/lifecycle.dart' show AppLifecycleStateNotifier;
+import 'package:grimoji/game/settings/dialogs/settings.dart';
+import 'package:grimoji/game/trailer/controller.dart';
 import 'package:grimoji/config/levels/game_level.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/level/controller.dart';

@@ -1,6 +1,6 @@
 import 'package:hive/hive.dart';
-import 'package:grimoji/app/settings/models/settings_data.dart';
-import 'package:grimoji/app/settings/persistence/settings_persistence.dart';
+import 'package:grimoji/game/settings/models/settings_data.dart';
+import 'package:grimoji/game/settings/persistence/settings_persistence.dart';
 
 /// An implementation of [SettingsPersistence] that uses Hive.
 class HiveSettingsPersistence extends SettingsPersistence {

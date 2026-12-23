@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:grimoji/app/lifecycle.dart';
+import 'package:grimoji/game/lifecycle.dart';
 import 'package:grimoji/config/constants.dart';
 import 'package:grimoji/config/levels/game_level.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/app/audio/audio_controller.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/audio_controller.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/managers/crimson.dart';
 import 'package:grimoji/features/level/managers/goal.dart';
 import 'package:grimoji/features/level/managers/time.dart';

@@ -1,11 +1,11 @@
 import 'package:google_fonts/google_fonts.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/app/settings/dialogs/reset.dart';
-import 'package:grimoji/app/settings/widgets/icon_toggle.dart';
-import 'package:grimoji/app/settings/widgets/volume_slider.dart';
+import 'package:grimoji/game/settings/dialogs/reset.dart';
+import 'package:grimoji/game/settings/widgets/icon_toggle.dart';
+import 'package:grimoji/game/settings/widgets/volume_slider.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animated/corkscrew_close_btn.dart';
 import 'package:grimoji/widgets/custom/animated_button.dart';

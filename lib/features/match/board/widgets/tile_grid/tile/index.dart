@@ -1,5 +1,5 @@
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/match/board/effects/comet/animation.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/tile/swallow.dart';

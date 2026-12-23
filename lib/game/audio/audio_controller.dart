@@ -8,15 +8,15 @@ import 'dart:math';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/widgets.dart';
-import 'package:grimoji/app/lifecycle.dart';
-import 'package:grimoji/app/audio/models/song.dart';
-import 'package:grimoji/app/audio/songs.dart';
-import 'package:grimoji/app/audio/sounds/index.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
-import 'package:grimoji/app/audio/sounds/sfx_volume.dart';
-import 'package:grimoji/app/audio/voices/dialog.dart';
-import 'package:grimoji/app/audio/voices/index.dart';
-import 'package:grimoji/app/settings/controller.dart';
+import 'package:grimoji/game/lifecycle.dart';
+import 'package:grimoji/game/audio/models/song.dart';
+import 'package:grimoji/game/audio/songs.dart';
+import 'package:grimoji/game/audio/sounds/index.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx_volume.dart';
+import 'package:grimoji/game/audio/voices/dialog.dart';
+import 'package:grimoji/game/audio/voices/index.dart';
+import 'package:grimoji/game/settings/controller.dart';
 import 'package:logging/logging.dart';
 
 enum PlaylistType { none, menu, level }

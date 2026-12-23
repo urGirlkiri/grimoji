@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 
 class UnreadBadge extends StatelessWidget {
   const UnreadBadge({super.key, this.width = 10.00, this.height = 10.00});

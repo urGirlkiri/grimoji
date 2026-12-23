@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/balance_pill.dart';
 import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/buy_row.dart';
 import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/insufficient.dart';

@@ -1,5 +1,5 @@
-import 'package:grimoji/app/audio/models/voice.dart';
-import 'package:grimoji/app/audio/voices/dialog.dart';
+import 'package:grimoji/game/audio/models/voice.dart';
+import 'package:grimoji/game/audio/voices/dialog.dart';
 
 class Voices {
   static const Map<Dialog, List<Voice>> voices = {

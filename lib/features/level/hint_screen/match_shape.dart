@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/alchemy/recipes/models/recipe.dart';
 import 'package:grimoji/utils/context_data.dart';

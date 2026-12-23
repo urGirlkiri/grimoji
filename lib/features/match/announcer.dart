@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
-import 'package:grimoji/app/audio/audio_controller.dart';
-import 'package:grimoji/app/audio/voices/dialog.dart';
+import 'package:grimoji/game/audio/audio_controller.dart';
+import 'package:grimoji/game/audio/voices/dialog.dart';
 
 enum TurnEvent { merge, explosion, legendaryEmoji, blackHole }
 

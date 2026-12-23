@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/audio/audio_controller.dart';
+import 'package:grimoji/game/audio/audio_controller.dart';
 import 'package:grimoji/features/market/scroll_controller.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/app/settings/controller.dart';
+import 'package:grimoji/game/settings/controller.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:provider/provider.dart';
 

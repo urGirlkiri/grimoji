@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flame/events.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
-import 'package:grimoji/app/audio/audio_controller.dart';
+import 'package:grimoji/game/audio/audio_controller.dart';
 import 'package:grimoji/features/cauldron/game/core/constants.dart';
 import 'package:grimoji/features/cauldron/game/core/container/camera.dart';
 import 'package:grimoji/features/cauldron/game/core/container/front.dart';

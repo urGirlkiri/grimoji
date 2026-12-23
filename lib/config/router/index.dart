@@ -1,8 +1,8 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/app/menu/screen.dart';
-import 'package:grimoji/app/settings/screen.dart';
-import 'package:grimoji/app/trailer/screen.dart';
+import 'package:grimoji/game/menu/screen.dart';
+import 'package:grimoji/game/settings/screen.dart';
+import 'package:grimoji/game/trailer/screen.dart';
 import 'package:grimoji/config/levels/index.dart';
 import 'package:grimoji/config/router/layout/index.dart';
 import 'package:grimoji/config/router/routes.dart';

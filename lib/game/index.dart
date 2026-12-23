@@ -1,12 +1,12 @@
-import 'package:grimoji/app/lifecycle.dart';
-import 'package:grimoji/app/theme/index.dart';
-import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/router/index.dart';
-import 'package:grimoji/app/audio/audio_controller.dart';
 import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/features/market/scroll_controller.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/app/settings/controller.dart';
+import 'package:grimoji/game/audio/audio_controller.dart';
+import 'package:grimoji/game/lifecycle.dart';
+import 'package:grimoji/game/settings/controller.dart';
+import 'package:grimoji/game/theme/index.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:material_ui/material_ui.dart';

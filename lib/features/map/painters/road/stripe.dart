@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart'
         Paint,
         PaintingStyle,
         StrokeCap;
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/map/models/projection.dart';
 import 'package:grimoji/features/map/physics.dart';
 

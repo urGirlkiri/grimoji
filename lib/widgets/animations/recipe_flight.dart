@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:vector_math/vector_math_64.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';

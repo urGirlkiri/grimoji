@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/alchemy/recipes/models/recipe.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:provider/provider.dart';
 import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/config/levels/index.dart';

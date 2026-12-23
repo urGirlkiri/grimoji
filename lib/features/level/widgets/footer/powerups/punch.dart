@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/models/powerup_handler.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:logging/logging.dart';

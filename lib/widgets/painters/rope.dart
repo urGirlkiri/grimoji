@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 
 class RopePainter extends CustomPainter {
   static const palette = Palette();

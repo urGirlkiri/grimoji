@@ -1,4 +1,4 @@
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
 import 'package:grimoji/features/profile/controller.dart';

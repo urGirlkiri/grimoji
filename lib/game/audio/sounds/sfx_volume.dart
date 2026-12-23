@@ -1,4 +1,4 @@
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 
 double soundTypeToVolume(Sfx type) {
   switch (type) {

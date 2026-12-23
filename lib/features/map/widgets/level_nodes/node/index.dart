@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/levels/game_level.dart';
-import 'package:grimoji/app/audio/sounds/sfx.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/widgets/dialogs/cauldron_dialog.dart';
 import 'package:grimoji/features/level/widgets/dialogs/start_dialog/index.dart';
 import 'package:grimoji/features/map/widgets/level_nodes/node/star_cluster.dart';

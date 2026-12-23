@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/level/widgets/header/header_bar/target_box/emoji.dart';
 
 class TargetBox extends StatelessWidget {

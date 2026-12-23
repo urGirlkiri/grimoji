@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/level/widgets/header/progress_bar/fill.dart';
 import 'package:grimoji/features/level/widgets/header/progress_bar/star_row/index.dart';
 

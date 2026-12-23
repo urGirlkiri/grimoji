@@ -1,6 +1,6 @@
 import 'package:flame/game.dart';
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/app/theme/palette.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/cauldron/game/core/index.dart';
 import 'package:grimoji/features/cauldron/game/dialogs/game_over.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
@@ -8,7 +8,7 @@ import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';
 import 'package:grimoji/features/cauldron/game/widgets/score_card.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/app/settings/dialogs/settings.dart';
+import 'package:grimoji/game/settings/dialogs/settings.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
 import 'package:grimoji/widgets/custom/app_icon.dart';
