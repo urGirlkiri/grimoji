@@ -600,24 +600,28 @@ jobs:
       - name: Build macOS Release
         run: flutter build macos --release
 
-      - name: Package macOS App
+      - name: Create DMG and generate checksums
         run: |
-          cd build/macos/Build/Products/Release
-          zip -q -r ../../../../../macos.zip *.app
-
-      - name: Rename artifacts and generate checksums
-        run: |
+          brew install create-dmg
           VERSION=${{ needs.detect-version-change.outputs.release_version }}
-          mv macos.zip "Grimoji-$VERSION-macos-arm64.zip"
-          shasum -a 256 "Grimoji-$VERSION-macos-arm64.zip" > "Grimoji-$VERSION-macos-arm64.zip.sha256"
+          mkdir -p dmg_src
+          cp -r build/macos/Build/Products/Release/*.app dmg_src/
+          create-dmg \
+            --volname "Grimoji" \
+            --window-size 600 400 \
+            --icon-size 100 \
+            --app-drop-link 450 185 \
+            "Grimoji-$VERSION-macos-arm64.dmg" \
+            dmg_src/
+          shasum -a 256 "Grimoji-$VERSION-macos-arm64.dmg" > "Grimoji-$VERSION-macos-arm64.dmg.sha256"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
           files: |
-            Grimoji-*.zip
-            Grimoji-*.zip.sha256
+            Grimoji-*.dmg
+            Grimoji-*.dmg.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
