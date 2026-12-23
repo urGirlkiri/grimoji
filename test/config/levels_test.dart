@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/game/levels/index.dart';
+import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 

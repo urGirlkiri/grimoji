@@ -1,5 +1,5 @@
+import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/game/levels/index.dart';
 
 class LevelDifficulty {
   static final int _totalLevels = gameLevels.length;

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/game/levels/index.dart';
+import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/game/levels/controller.dart';
 import 'package:grimoji/features/map/models/level_node.dart';
 import 'package:logging/logging.dart';

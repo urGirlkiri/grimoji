@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/game/levels/index.dart';
+import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/features/alchemy/recipes/models/recipe.dart';

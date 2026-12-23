@@ -3,7 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/game/levels/index.dart';
+import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/game/levels/models/data_persistence.dart';
 import 'package:grimoji/game/levels/models/hive_data_persistence.dart';
 import 'package:grimoji/game/levels/models/level_data.dart';
