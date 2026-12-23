@@ -41,26 +41,26 @@ jobs:
             exit 0
           fi
 
-          latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          latest_tag=$(git describe --tags --match "game-v*" --abbrev=0 2>/dev/null || echo "")
 
           released=false
-          if [ "$latest_tag" = "v$release_version" ]; then
+          if [ "$latest_tag" = "game-v$release_version" ]; then
             code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GITHUB_TOKEN" \
-              "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/v$release_version")
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/game-v$release_version")
             if [ "$code" = 200 ]; then
               released=true
             elif [ "$code" = 404 ]; then
-              echo "::warning::tag v$release_version exists but its release is gone, releasing again"
+              echo "::warning::tag game-v$release_version exists but its release is gone, releasing again"
             else
-              echo "::warning::release lookup returned http $code, treating v$release_version as unreleased"
+              echo "::warning::release lookup returned http $code, treating game-v$release_version as unreleased"
             fi
           fi
 
           if [ "$released" = true ]; then
-            echo "Version v$release_version is already released."
+            echo "Version game-v$release_version is already released."
             echo "changed=false" >> $GITHUB_OUTPUT
           else
-            echo "New version detected: v$release_version (Previous tag was: ${latest_tag:-none})"
+            echo "New version detected: game-v$release_version (Previous tag was: ${latest_tag:-none})"
             echo "changed=true" >> $GITHUB_OUTPUT
             echo "version=$current" >> $GITHUB_OUTPUT
             echo "release_version=$release_version" >> $GITHUB_OUTPUT
@@ -318,7 +318,7 @@ jobs:
       - name: Find previous release tag
         id: prev_tag
         run: |
-          PREV=$(git describe --tags --abbrev=0 HEAD 2>/dev/null || true)
+          PREV=$(git describe --tags --match "game-v*" --abbrev=0 HEAD 2>/dev/null || true)
           echo "Previous release tag: ${PREV:-none}"
           BASE=""
           if [ -n "$PREV" ]; then
@@ -350,8 +350,8 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ needs.detect-version-change.outputs.release_version }}
-          name: "v${{ needs.detect-version-change.outputs.release_version }}"
+          tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
+          name: "game v${{ needs.detect-version-change.outputs.release_version }}"
           body_path: github_release_notes.txt
           files: |
             dist/app-release.apk
@@ -479,7 +479,7 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ needs.detect-version-change.outputs.release_version }}
+          tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
           fail_on_unmatched_files: true
           files: |
             build\windows\x64\runner\Release\windows.msix
@@ -535,7 +535,7 @@ jobs:
           manifest-path: flatpak/io.grimoji.game.yml
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ needs.detect-version-change.outputs.release_version }}
+          tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
           files: linux.flatpak
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -577,7 +577,7 @@ jobs:
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ needs.detect-version-change.outputs.release_version }}
+          tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
           files: macos.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
