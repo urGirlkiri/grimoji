@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/game/levels/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animated/corkscrew_close_btn.dart';

@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/constants.dart';
-import 'package:grimoji/config/router/layout/nav_item.dart';
-import 'package:grimoji/config/router/layout/shell_tab.dart';
+import 'package:grimoji/config/routes/layout/nav_item.dart';
+import 'package:grimoji/config/routes/layout/shell_tab.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/game/profile/widgets/game_bar/index.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/config/global_keys.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 
 class LayoutScaffold extends StatelessWidget {
   const LayoutScaffold({required this.navigationShell, super.key});

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/config/router/layout/animated_count.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/layout/animated_count.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/utils/context_data.dart';
 
 class NavItem extends StatelessWidget {

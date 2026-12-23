@@ -5,7 +5,7 @@ import 'package:grimoji/features/map/widgets/decorations/index.dart';
 import 'package:grimoji/features/map/painters/road/index.dart';
 import 'package:grimoji/features/map/painters/road/stripe.dart';
 import 'package:grimoji/features/map/state.dart';
-import 'package:grimoji/config/router/layout/shell_tab.dart';
+import 'package:grimoji/config/routes/layout/shell_tab.dart';
 import 'package:grimoji/features/map/widgets/level_nodes/index.dart';
 import 'package:grimoji/features/map/widgets/sky.dart';
 import 'package:grimoji/utils/context_data.dart';

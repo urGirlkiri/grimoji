@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/config/router/layout/shell_tab.dart';
+import 'package:grimoji/config/routes/layout/shell_tab.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/features/market/widgets/daily_reward/content.dart';
 

@@ -7,7 +7,7 @@ import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:provider/provider.dart';
 import 'package:grimoji/game/levels/controller.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/screens/win_screen/flying_star.dart';
 import 'package:grimoji/utils/context_data.dart';

@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/game/levels/widgets/dialogs/purchase_dialog/index.dart';
 import 'package:grimoji/game/levels/widgets/dialogs/start_dialog/booster.dart';
 import 'package:grimoji/utils/context_data.dart';

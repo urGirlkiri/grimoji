@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:grimoji/config/constants.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/services/notifications/index.dart';
 import 'package:grimoji/services/notifications/models/image.dart';

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/config/routes/index.dart';
 import 'package:grimoji/features/match/board/index.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/game/levels/controller.dart';
