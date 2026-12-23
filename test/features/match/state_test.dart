@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';

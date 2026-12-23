@@ -9,7 +9,7 @@ import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 import 'package:grimoji/features/alchemy/recipes/models/recipe.dart';
 import 'package:grimoji/game/levels/controller.dart';
-import 'package:grimoji/game/levels/hint_screen/match_shape.dart';
+import 'package:grimoji/game/levels/screens/hint_screen/match_shape.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 import 'package:provider/provider.dart';

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:provider/provider.dart';
 
 class LevelText extends StatelessWidget {

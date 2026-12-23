@@ -1,5 +1,5 @@
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 
 final List<GameLevel> chapter4Levels = [
   GameLevel(

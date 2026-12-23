@@ -4,11 +4,10 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/index.dart';
-import 'package:grimoji/game/levels/models/level_data.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-
 import 'package:grimoji/game/levels/models/data_persistence.dart';
 import 'package:grimoji/game/levels/models/hive_data_persistence.dart';
+import 'package:grimoji/game/levels/models/level_data.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class LevelDataController extends ChangeNotifier {
   final LevelDataPersistence _store;

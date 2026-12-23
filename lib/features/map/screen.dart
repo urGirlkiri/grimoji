@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/global_keys.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/levels/index.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/game/levels/controller.dart';

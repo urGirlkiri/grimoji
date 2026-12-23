@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/router/routes.dart';
-import 'package:grimoji/game/levels/fail_screen/dialog.dart';
+import 'package:grimoji/game/levels/screens/fail_screen/dialog.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
 

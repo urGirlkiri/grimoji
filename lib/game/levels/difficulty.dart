@@ -1,4 +1,4 @@
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/levels/index.dart';
 
 class LevelDifficulty {

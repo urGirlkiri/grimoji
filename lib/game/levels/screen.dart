@@ -1,13 +1,11 @@
 import 'dart:async';
 
 import 'package:go_router/go_router.dart';
-import 'package:grimoji/game/audio/sounds/sfx.dart';
-import 'package:grimoji/game/lifecycle.dart' show AppLifecycleStateNotifier;
-import 'package:grimoji/game/settings/dialogs/settings.dart';
-import 'package:grimoji/game/trailer/controller.dart';
-import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/config/router/routes.dart';
+import 'package:grimoji/features/match/board/index.dart';
+import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/game/levels/controller.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/game/levels/widgets/confetti.dart';
 import 'package:grimoji/game/levels/widgets/footer/index.dart';
@@ -16,7 +14,9 @@ import 'package:grimoji/game/levels/widgets/header/index.dart';
 import 'package:grimoji/game/levels/widgets/overlays/level_complete.dart';
 import 'package:grimoji/game/levels/widgets/overlays/powerup_selection/index.dart';
 import 'package:grimoji/game/levels/widgets/overlays/skip_fever_cover.dart';
-import 'package:grimoji/features/match/board/index.dart';
+import 'package:grimoji/game/lifecycle.dart' show AppLifecycleStateNotifier;
+import 'package:grimoji/game/settings/dialogs/settings.dart';
+import 'package:grimoji/game/trailer/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
 import 'package:grimoji/widgets/dialogs/pause_dialog.dart';

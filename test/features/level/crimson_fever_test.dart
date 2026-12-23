@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/game/levels/difficulty.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/levels/managers/crimson.dart';
 import 'package:grimoji/game/levels/managers/goal.dart';
 import '../../helpers/test_level.dart';

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/features/alchemy/behaviors/clown.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/action_type.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior.dart';
