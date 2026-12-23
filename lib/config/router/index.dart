@@ -1,5 +1,8 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
+import 'package:grimoji/app/menu/screen.dart';
+import 'package:grimoji/app/settings/screen.dart';
+import 'package:grimoji/app/trailer/screen.dart';
 import 'package:grimoji/config/levels/index.dart';
 import 'package:grimoji/config/router/layout/index.dart';
 import 'package:grimoji/config/router/routes.dart';
@@ -12,9 +15,6 @@ import 'package:grimoji/features/level/screen.dart';
 import 'package:grimoji/features/level/win_screen/screen.dart';
 import 'package:grimoji/features/map/screen.dart';
 import 'package:grimoji/features/market/screen.dart';
-import 'package:grimoji/features/menu/screen.dart';
-import 'package:grimoji/app/settings/screen.dart';
-import 'package:grimoji/features/trailer/screen.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:material_ui/material_ui.dart';
 
