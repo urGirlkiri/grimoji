@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:grimoji/game/mechanics/map/models/projection.dart';
+import 'package:grimoji/game/map/models/projection.dart';
 
 class WorldPhysics {
 

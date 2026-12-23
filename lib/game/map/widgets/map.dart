@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/constants.dart';
-import 'package:grimoji/game/mechanics/map/painters/ground.dart';
-import 'package:grimoji/game/mechanics/map/widgets/decorations/index.dart';
-import 'package:grimoji/game/mechanics/map/painters/road/index.dart';
-import 'package:grimoji/game/mechanics/map/painters/road/stripe.dart';
-import 'package:grimoji/game/mechanics/map/state.dart';
+import 'package:grimoji/game/map/painters/ground.dart';
+import 'package:grimoji/game/map/widgets/decorations/index.dart';
+import 'package:grimoji/game/map/painters/road/index.dart';
+import 'package:grimoji/game/map/painters/road/stripe.dart';
+import 'package:grimoji/game/map/state.dart';
 import 'package:grimoji/config/routes/layout/shell_tab.dart';
-import 'package:grimoji/game/mechanics/map/widgets/level_nodes/index.dart';
-import 'package:grimoji/game/mechanics/map/widgets/sky.dart';
+import 'package:grimoji/game/map/widgets/level_nodes/index.dart';
+import 'package:grimoji/game/map/widgets/sky.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:provider/provider.dart';
 

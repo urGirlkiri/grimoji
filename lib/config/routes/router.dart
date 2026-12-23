@@ -5,7 +5,7 @@ import 'package:grimoji/config/routes/layout/index.dart';
 import 'package:grimoji/game/mechanics/cauldron/game/screen.dart';
 import 'package:grimoji/game/mechanics/cauldron/screen.dart';
 import 'package:grimoji/game/mechanics/grimoire/screen.dart';
-import 'package:grimoji/game/mechanics/map/screen.dart';
+import 'package:grimoji/game/map/screen.dart';
 import 'package:grimoji/game/mechanics/market/screen.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/game/levels/screens/fail_screen/screen.dart';

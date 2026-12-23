@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/game/mechanics/map/physics.dart';
+import 'package:grimoji/game/map/physics.dart';
 
 const palette = Palette();
 

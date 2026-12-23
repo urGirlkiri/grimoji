@@ -2,11 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
 import 'package:grimoji/game/levels/controller.dart';
-import 'package:grimoji/game/mechanics/map/models/projection.dart';
-import 'package:grimoji/game/mechanics/map/models/level_node.dart' as type;
-import 'package:grimoji/game/mechanics/map/physics.dart';
-import 'package:grimoji/game/mechanics/map/state.dart';
-import 'package:grimoji/game/mechanics/map/widgets/level_nodes/node/index.dart';
+import 'package:grimoji/game/map/models/projection.dart';
+import 'package:grimoji/game/map/models/level_node.dart' as type;
+import 'package:grimoji/game/map/physics.dart';
+import 'package:grimoji/game/map/state.dart';
+import 'package:grimoji/game/map/widgets/level_nodes/node/index.dart';
 import 'package:provider/provider.dart';
 
 

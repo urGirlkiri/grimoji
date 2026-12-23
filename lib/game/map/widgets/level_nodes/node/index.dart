@@ -3,7 +3,7 @@ import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/game/levels/widgets/dialogs/cauldron_dialog.dart';
 import 'package:grimoji/game/levels/widgets/dialogs/start_dialog/index.dart';
-import 'package:grimoji/game/mechanics/map/widgets/level_nodes/node/star_cluster.dart';
+import 'package:grimoji/game/map/widgets/level_nodes/node/star_cluster.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
 

@@ -9,8 +9,8 @@ import 'package:material_ui/material_ui.dart'
         PaintingStyle,
         StrokeCap;
 import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/game/mechanics/map/models/projection.dart';
-import 'package:grimoji/game/mechanics/map/physics.dart';
+import 'package:grimoji/game/map/models/projection.dart';
+import 'package:grimoji/game/map/physics.dart';
 
 class RoadStripePainter extends CustomPainter {
   final double cameraZ;

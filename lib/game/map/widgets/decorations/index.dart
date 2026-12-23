@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart' hide Decoration;
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/chapters/index.dart';
-import 'package:grimoji/game/mechanics/map/models/decoration.dart';
-import 'package:grimoji/game/mechanics/map/models/level_node.dart';
-import 'package:grimoji/game/mechanics/map/models/projection.dart';
-import 'package:grimoji/game/mechanics/map/physics.dart';
-import 'package:grimoji/game/mechanics/map/state.dart';
-import 'package:grimoji/game/mechanics/map/widgets/decorations/emoji.dart';
+import 'package:grimoji/game/map/models/decoration.dart';
+import 'package:grimoji/game/map/models/level_node.dart';
+import 'package:grimoji/game/map/models/projection.dart';
+import 'package:grimoji/game/map/physics.dart';
+import 'package:grimoji/game/map/state.dart';
+import 'package:grimoji/game/map/widgets/decorations/emoji.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:provider/provider.dart';
 
