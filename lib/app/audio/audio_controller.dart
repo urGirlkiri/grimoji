@@ -16,7 +16,7 @@ import 'package:grimoji/app/audio/sounds/sfx.dart';
 import 'package:grimoji/app/audio/sounds/sfx_volume.dart';
 import 'package:grimoji/app/audio/voices/dialog.dart';
 import 'package:grimoji/app/audio/voices/index.dart';
-import 'package:grimoji/features/settings/controller.dart';
+import 'package:grimoji/app/settings/controller.dart';
 import 'package:logging/logging.dart';
 
 enum PlaylistType { none, menu, level }

@@ -13,7 +13,7 @@ import 'package:grimoji/features/level/win_screen/screen.dart';
 import 'package:grimoji/features/map/screen.dart';
 import 'package:grimoji/features/market/screen.dart';
 import 'package:grimoji/features/menu/screen.dart';
-import 'package:grimoji/features/settings/screen.dart';
+import 'package:grimoji/app/settings/screen.dart';
 import 'package:grimoji/features/trailer/screen.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:material_ui/material_ui.dart';

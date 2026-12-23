@@ -6,7 +6,7 @@ import 'package:grimoji/app/audio/audio_controller.dart';
 import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/features/market/scroll_controller.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/features/settings/controller.dart';
+import 'package:grimoji/app/settings/controller.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:material_ui/material_ui.dart';

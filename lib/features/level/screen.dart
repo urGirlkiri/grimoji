@@ -15,7 +15,7 @@ import 'package:grimoji/features/level/widgets/overlays/level_complete.dart';
 import 'package:grimoji/features/level/widgets/overlays/powerup_selection/index.dart';
 import 'package:grimoji/features/level/widgets/overlays/skip_fever_cover.dart';
 import 'package:grimoji/features/match/board/index.dart';
-import 'package:grimoji/features/settings/dialogs/settings.dart';
+import 'package:grimoji/app/settings/dialogs/settings.dart';
 import 'package:grimoji/features/trailer/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';

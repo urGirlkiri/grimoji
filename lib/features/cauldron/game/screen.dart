@@ -8,7 +8,7 @@ import 'package:grimoji/features/cauldron/game/widgets/bottom_powerups.dart';
 import 'package:grimoji/features/cauldron/game/widgets/next_card.dart';
 import 'package:grimoji/features/cauldron/game/widgets/score_card.dart';
 import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/features/settings/dialogs/settings.dart';
+import 'package:grimoji/app/settings/dialogs/settings.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';
 import 'package:grimoji/widgets/custom/app_icon.dart';

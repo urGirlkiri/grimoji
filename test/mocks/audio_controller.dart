@@ -2,7 +2,7 @@ import 'package:grimoji/app/lifecycle.dart';
 import 'package:grimoji/app/audio/audio_controller.dart';
 import 'package:grimoji/app/audio/sounds/sfx.dart';
 import 'package:grimoji/app/audio/voices/dialog.dart';
-import 'package:grimoji/features/settings/controller.dart';
+import 'package:grimoji/app/settings/controller.dart';
 
 class MockAudioController implements AudioController {
   int playVoiceCallCount = 0;
