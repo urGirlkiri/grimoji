@@ -347,6 +347,13 @@ jobs:
               > github_release_notes.txt
           fi
 
+      - name: Generate checksums
+        run: |
+          cd dist
+          for f in app-release.apk linux-amd64.deb linux-x86_64.AppImage; do
+            sha256sum "$f" > "$f.sha256"
+          done
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -357,6 +364,7 @@ jobs:
             dist/app-release.apk
             dist/linux-amd64.deb
             dist/linux-x86_64.AppImage
+            dist/*.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -477,6 +485,13 @@ jobs:
           dart run msix:create --store --build-windows false
           ren build\windows\x64\runner\Release\*.msix windows.msix
 
+      - name: Generate checksums
+        shell: bash
+        run: |
+          for f in "build/windows/x64/runner/Release/windows.msix" windows-setup.exe windows-portable.zip; do
+            sha256sum "$f" > "$(basename "$f").sha256"
+          done
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
@@ -485,6 +500,9 @@ jobs:
             build\windows\x64\runner\Release\windows.msix
             windows-setup.exe
             windows-portable.zip
+            windows.msix.sha256
+            windows-setup.exe.sha256
+            windows-portable.zip.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -533,10 +551,15 @@ jobs:
         with:
           bundle: linux.flatpak
           manifest-path: flatpak/io.grimoji.game.yml
+      - name: Generate checksums
+        run: sha256sum linux.flatpak > linux.flatpak.sha256
+
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
-          files: linux.flatpak
+          files: |
+            linux.flatpak
+            linux.flatpak.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -574,11 +597,16 @@ jobs:
           cd build/macos/Build/Products/Release
           zip -q -r ../../../../../macos.zip *.app
 
+      - name: Generate checksums
+        run: shasum -a 256 macos.zip > macos.zip.sha256
+
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: game-v${{ needs.detect-version-change.outputs.release_version }}
-          files: macos.zip
+          files: |
+            macos.zip
+            macos.zip.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
