@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/features/alchemy/recipe_book.dart';
-import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/detectors/threat/index.dart';
+import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/detectors/threat/index.dart';
 import '../../../helpers/test_grid.dart';
 
 void main() {

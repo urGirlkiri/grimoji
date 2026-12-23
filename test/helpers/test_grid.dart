@@ -1,6 +1,6 @@
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/models/tile.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/models/tile.dart';
 
 class TestGrid {
   final BoardManager board;

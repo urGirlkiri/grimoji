@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/alchemy/behavior_register.dart';
-import 'package:grimoji/features/alchemy/behaviors/models/behavior.dart';
-import 'package:grimoji/features/alchemy/behaviors/models/behavior_action.dart';
-import 'package:grimoji/features/alchemy/reactions/models/reaction.dart';
+import 'package:grimoji/mechanics/alchemy/behavior_register.dart';
+import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior.dart';
+import 'package:grimoji/mechanics/alchemy/behaviors/models/behavior_action.dart';
+import 'package:grimoji/mechanics/alchemy/reactions/models/reaction.dart';
 
 void main() {
   group('BehaviorRegister Tests', () {

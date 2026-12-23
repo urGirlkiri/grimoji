@@ -3,13 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/features/alchemy/behaviors/clear.dart';
-import 'package:grimoji/features/alchemy/behaviors/wheel.dart';
-import 'package:grimoji/features/match/constants.dart';
+import 'package:grimoji/mechanics/alchemy/behaviors/clear.dart';
+import 'package:grimoji/mechanics/alchemy/behaviors/wheel.dart';
+import 'package:grimoji/mechanics/match/constants.dart';
 import 'package:grimoji/game/levels/state.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
+import 'package:grimoji/mechanics/match/models/coordinate.dart';
 import 'package:flutter/widgets.dart';
-import 'package:grimoji/features/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
 import '../../mocks/audio_controller.dart';
 import '../../helpers/index.dart';
 

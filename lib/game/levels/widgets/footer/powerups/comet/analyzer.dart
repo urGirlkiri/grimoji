@@ -1,9 +1,9 @@
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/alchemy/behavior_register.dart';
-import 'package:grimoji/features/match/constants.dart';
-import 'package:grimoji/features/match/detectors/match.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
-import 'package:grimoji/features/match/models/tile.dart';
+import 'package:grimoji/mechanics/alchemy/behavior_register.dart';
+import 'package:grimoji/mechanics/match/constants.dart';
+import 'package:grimoji/mechanics/match/detectors/match.dart';
+import 'package:grimoji/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/mechanics/match/models/tile.dart';
 
 class CometAnalyzer {
   static TileCoordinate findBestBlastCenter({

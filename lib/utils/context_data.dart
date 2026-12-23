@@ -1,4 +1,4 @@
-import 'package:grimoji/features/market/scroll_controller.dart';
+import 'package:grimoji/mechanics/market/scroll_controller.dart';
 import 'package:grimoji/game/audio/audio_controller.dart';
 import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/game/settings/controller.dart';

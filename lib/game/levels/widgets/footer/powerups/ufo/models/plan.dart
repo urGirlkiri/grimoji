@@ -1,5 +1,5 @@
-import 'package:grimoji/features/match/board/effects/ufo/models/beam_type.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
+import 'package:grimoji/mechanics/match/board/effects/ufo/models/beam_type.dart';
+import 'package:grimoji/mechanics/match/models/coordinate.dart';
 
 class UFOPlan {
   final List<TileCoordinate> targets;

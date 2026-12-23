@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/controllers/hint.dart';
-import 'package:grimoji/features/match/engines/game.dart';
-import 'package:grimoji/features/match/processors/effects/index.dart';
-import 'package:grimoji/features/match/processors/fever/index.dart';
-import 'package:grimoji/features/match/processors/settlement.dart';
-import 'package:grimoji/features/match/state.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/controllers/hint.dart';
+import 'package:grimoji/mechanics/match/engines/game.dart';
+import 'package:grimoji/mechanics/match/processors/effects/index.dart';
+import 'package:grimoji/mechanics/match/processors/fever/index.dart';
+import 'package:grimoji/mechanics/match/processors/settlement.dart';
+import 'package:grimoji/mechanics/match/state.dart';
 
 import '../../helpers/test_level.dart';
 import '../../mocks/audio_controller.dart';

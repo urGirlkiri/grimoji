@@ -1,8 +1,8 @@
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/widgets/footer/powerups/testtube/models/result.dart';
-import 'package:grimoji/features/match/detectors/match.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
-import 'package:grimoji/features/match/models/tile.dart';
+import 'package:grimoji/mechanics/match/detectors/match.dart';
+import 'package:grimoji/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/mechanics/match/models/tile.dart';
 
 class TestTubeAnalyzer {
   static Future<AnalysisResult> analyzeTarget({

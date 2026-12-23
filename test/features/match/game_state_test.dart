@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/features/match/state.dart';
-import 'package:grimoji/features/match/announcer.dart';
+import 'package:grimoji/mechanics/match/state.dart';
+import 'package:grimoji/mechanics/match/announcer.dart';
 import '../../mocks/audio_controller.dart';
 
 void main() {

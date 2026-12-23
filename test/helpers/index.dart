@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/engines/game.dart';
-import 'package:grimoji/features/match/models/coordinate.dart';
-import 'package:grimoji/features/match/models/tile.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/engines/game.dart';
+import 'package:grimoji/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/mechanics/match/models/tile.dart';
 
 class TestHelpers {
   static void genDeadLockGrid(GameEngine engine) {

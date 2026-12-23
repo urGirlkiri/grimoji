@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/features/alchemy/recipe_book.dart';
+import 'package:grimoji/mechanics/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/widgets/footer/powerups/ufo/analyzer.dart';
-import 'package:grimoji/features/match/board/manager.dart';
-import 'package:grimoji/features/match/detectors/match.dart';
-import 'package:grimoji/features/match/detectors/ufo/scanner.dart';
-import 'package:grimoji/features/match/detectors/ufo/scorer.dart';
+import 'package:grimoji/mechanics/match/board/manager.dart';
+import 'package:grimoji/mechanics/match/detectors/match.dart';
+import 'package:grimoji/mechanics/match/detectors/ufo/scanner.dart';
+import 'package:grimoji/mechanics/match/detectors/ufo/scorer.dart';
 
 import '../../../helpers/test_grid.dart';
 
