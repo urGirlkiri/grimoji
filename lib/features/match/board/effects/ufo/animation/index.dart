@@ -3,7 +3,7 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter_svg/svg.dart';
-import 'package:grimoji/features/audio/sounds/sfx.dart';
+import 'package:grimoji/app/audio/sounds/sfx.dart';
 import 'package:grimoji/features/level/state.dart';
 import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effects/ufo/animation/abducted_emoji.dart';

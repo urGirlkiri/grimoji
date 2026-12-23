@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/features/audio/sounds/sfx.dart';
+import 'package:grimoji/app/audio/sounds/sfx.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 

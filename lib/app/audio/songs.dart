@@ -1,4 +1,4 @@
-import 'package:grimoji/features/audio/models/song.dart';
+import 'package:grimoji/app/audio/models/song.dart';
 
 const Set<Song> menuSongs = {
   Song(

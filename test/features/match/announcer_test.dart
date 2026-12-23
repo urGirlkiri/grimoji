@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fake_async/fake_async.dart';
-import 'package:grimoji/features/audio/voices/dialog.dart';
+import 'package:grimoji/app/audio/voices/dialog.dart';
 import 'package:grimoji/features/match/announcer.dart';
 import '../../mocks/audio_controller.dart';
 

@@ -2,7 +2,7 @@ import 'package:grimoji/app/lifecycle.dart';
 import 'package:grimoji/app/theme/index.dart';
 import 'package:grimoji/app/theme/palette.dart';
 import 'package:grimoji/config/router/index.dart';
-import 'package:grimoji/features/audio/audio_controller.dart';
+import 'package:grimoji/app/audio/audio_controller.dart';
 import 'package:grimoji/features/level/controller.dart';
 import 'package:grimoji/features/market/scroll_controller.dart';
 import 'package:grimoji/features/profile/controller.dart';

@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:grimoji/features/audio/audio_controller.dart';
-import 'package:grimoji/features/audio/sounds/sfx.dart';
+import 'package:grimoji/app/audio/audio_controller.dart';
+import 'package:grimoji/app/audio/sounds/sfx.dart';
 import 'package:grimoji/features/match/engines/game.dart';
 import 'package:grimoji/features/match/state.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
