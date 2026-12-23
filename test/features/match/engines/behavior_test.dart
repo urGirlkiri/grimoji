@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/chapters/chapter_1.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/chapters/chapter_1.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/action_type.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior_action.dart';

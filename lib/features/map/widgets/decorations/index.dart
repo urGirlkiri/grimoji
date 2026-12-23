@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart' hide Decoration;
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/index.dart';
+import 'package:grimoji/game/levels/index.dart';
 import 'package:grimoji/features/map/models/decoration.dart';
 import 'package:grimoji/features/map/models/level_node.dart';
 import 'package:grimoji/features/map/models/projection.dart';

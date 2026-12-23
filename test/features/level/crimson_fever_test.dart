@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/config/levels/difficulty.dart';
-import 'package:grimoji/config/levels/game_level.dart';
-import 'package:grimoji/features/level/managers/crimson.dart';
-import 'package:grimoji/features/level/managers/goal.dart';
+import 'package:grimoji/game/levels/difficulty.dart';
+import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/managers/crimson.dart';
+import 'package:grimoji/game/levels/managers/goal.dart';
 import '../../helpers/test_level.dart';
 
 void main() {

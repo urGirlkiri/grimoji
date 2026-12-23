@@ -7,7 +7,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:grimoji/config/router/index.dart';
 import 'package:grimoji/config/router/routes.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
-import 'package:grimoji/features/level/models/level_data.dart';
+import 'package:grimoji/game/levels/models/level_data.dart';
 import 'package:grimoji/features/market/scroll_controller.dart';
 import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/game/profile/models/profile_data.dart';

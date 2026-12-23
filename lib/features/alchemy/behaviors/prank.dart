@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/game_level.dart';
-import 'package:grimoji/config/levels/difficulty.dart';
+import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/difficulty.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/action_type.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior_action.dart';

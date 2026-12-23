@@ -4,9 +4,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/features/level/state.dart';
+import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/features/match/constants.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';
 

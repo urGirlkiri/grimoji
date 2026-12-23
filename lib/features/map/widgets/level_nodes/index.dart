@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/config/levels/game_level.dart';
-import 'package:grimoji/config/levels/index.dart';
-import 'package:grimoji/features/level/controller.dart';
+import 'package:grimoji/game/levels/game_level.dart';
+import 'package:grimoji/game/levels/index.dart';
+import 'package:grimoji/game/levels/controller.dart';
 import 'package:grimoji/features/map/models/projection.dart';
 import 'package:grimoji/features/map/models/level_node.dart' as type;
 import 'package:grimoji/features/map/physics.dart';

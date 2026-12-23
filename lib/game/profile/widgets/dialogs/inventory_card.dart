@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/powerups.dart';
-import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/index.dart';
+import 'package:grimoji/game/levels/widgets/dialogs/purchase_dialog/index.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/animated_button.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';

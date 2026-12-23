@@ -2,7 +2,7 @@ import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/alchemy/behaviors/models/behavior_action.dart';
 import 'package:grimoji/features/alchemy/reactions/models/reaction.dart';
 import 'package:grimoji/features/match/models/tile.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 
 abstract class EmojiBehavior {
   bool get isIntrusive => false;

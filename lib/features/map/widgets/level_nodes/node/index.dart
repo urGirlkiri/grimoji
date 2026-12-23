@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
-import 'package:grimoji/features/level/widgets/dialogs/cauldron_dialog.dart';
-import 'package:grimoji/features/level/widgets/dialogs/start_dialog/index.dart';
+import 'package:grimoji/game/levels/widgets/dialogs/cauldron_dialog.dart';
+import 'package:grimoji/game/levels/widgets/dialogs/start_dialog/index.dart';
 import 'package:grimoji/features/map/widgets/level_nodes/node/star_cluster.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animations/dialog.dart';

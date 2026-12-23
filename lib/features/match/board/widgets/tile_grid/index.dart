@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/config/powerups.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
-import 'package:grimoji/features/level/state.dart';
+import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/flight.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/powerup_flight.dart';
 import 'package:grimoji/features/match/board/widgets/tile_grid/shuffle.dart';

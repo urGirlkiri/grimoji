@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_svg/svg.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
-import 'package:grimoji/features/level/state.dart';
-import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
+import 'package:grimoji/game/levels/state.dart';
+import 'package:grimoji/game/levels/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effects/ufo/animation/abducted_emoji.dart';
 import 'package:grimoji/features/match/board/effects/ufo/animation/u_f_o_beam.dart';
 import 'package:grimoji/features/match/board/effects/ufo/effect.dart';

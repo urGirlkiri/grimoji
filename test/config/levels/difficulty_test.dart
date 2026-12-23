@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/config/levels/difficulty.dart';
+import 'package:grimoji/game/levels/difficulty.dart';
 
 void main() {
   group('LevelDifficulty', () {

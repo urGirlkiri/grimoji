@@ -1,5 +1,5 @@
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/features/alchemy/recipe_book.dart';
 
 class TestLevel {

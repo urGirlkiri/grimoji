@@ -1,0 +1,13 @@
+import 'package:grimoji/game/levels/chapters/chapter_1.dart';
+import 'package:grimoji/game/levels/chapters/chapter_2.dart';
+import 'package:grimoji/game/levels/chapters/chapter_3.dart';
+import 'package:grimoji/game/levels/chapters/chapter_4.dart';
+import 'package:grimoji/game/levels/chapters/chapter_5.dart';
+
+final gameLevels = [
+  ...chapter1Levels,
+  ...chapter2Levels,
+  ...chapter3Levels,
+  ...chapter4Levels,
+  ...chapter5Levels,
+];

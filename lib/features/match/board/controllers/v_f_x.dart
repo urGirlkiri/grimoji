@@ -1,5 +1,5 @@
-import 'package:grimoji/features/level/state.dart';
-import 'package:grimoji/features/level/widgets/footer/powerups/ufo/analyzer.dart';
+import 'package:grimoji/game/levels/state.dart';
+import 'package:grimoji/game/levels/widgets/footer/powerups/ufo/analyzer.dart';
 import 'package:grimoji/features/match/board/effect/manager.dart';
 import 'package:grimoji/features/match/board/effects/blood_drop/effect.dart';
 import 'package:grimoji/features/match/board/effects/comet/effect.dart';

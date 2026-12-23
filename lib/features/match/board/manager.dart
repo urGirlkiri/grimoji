@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:grimoji/config/emojis/index.dart';
-import 'package:grimoji/config/levels/difficulty.dart';
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/difficulty.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/config/powerups.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
 import 'package:grimoji/features/match/models/coordinate.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/audio/sounds/sfx.dart';
-import 'package:grimoji/features/level/widgets/overlays/level_complete.dart';
+import 'package:grimoji/game/levels/widgets/overlays/level_complete.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 

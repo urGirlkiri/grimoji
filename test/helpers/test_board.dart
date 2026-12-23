@@ -1,4 +1,4 @@
-import 'package:grimoji/config/levels/game_level.dart';
+import 'package:grimoji/game/levels/game_level.dart';
 import 'package:grimoji/features/match/board/manager.dart';
 import 'test_level.dart';
 
