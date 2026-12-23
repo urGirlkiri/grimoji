@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dart_frog/dart_frog.dart';
 import 'package:grimoji_server/services/auth.dart';
 
+/// intercepts all requests and check if they're authorized
 Middleware authMiddleware() {
   return (handler) {
     return (context) async {
