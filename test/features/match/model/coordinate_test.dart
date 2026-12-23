@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
 
 void main() {
   test("Should Correctly parse equality between coordinate", () {

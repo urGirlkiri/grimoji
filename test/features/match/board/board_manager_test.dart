@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
-import 'package:grimoji/game/mechanics/match/detectors/match.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/match.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
 
 import '../../../helpers/test_level.dart';
 

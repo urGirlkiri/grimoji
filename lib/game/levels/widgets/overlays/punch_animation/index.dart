@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:grimoji/game/levels/state.dart';
 import 'package:grimoji/game/levels/widgets/overlays/punch_animation/animation.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
-import 'package:grimoji/game/mechanics/match/constants.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/constants.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
 import 'package:logging/logging.dart';
 import 'package:provider/provider.dart';
 

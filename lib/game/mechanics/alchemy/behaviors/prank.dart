@@ -6,8 +6,8 @@ import 'package:grimoji/game/levels/difficulty.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/action_type.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior_action.dart';
-import 'package:grimoji/game/mechanics/match/models/tile.dart';
-import 'package:grimoji/game/mechanics/match/detectors/hint/index.dart';
+import 'package:grimoji/game/mechanics/match3/models/tile.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/hint/index.dart';
 
 class PrankBehavior extends EmojiBehavior {
   static final emoji = Emojis.impSmile;

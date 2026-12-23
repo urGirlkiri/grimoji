@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:grimoji/game/audio/voices/dialog.dart';
-import 'package:grimoji/game/mechanics/match/announcer.dart';
+import 'package:grimoji/game/mechanics/match3/announcer.dart';
 import '../../mocks/audio_controller.dart';
 
 void main() {

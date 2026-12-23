@@ -5,11 +5,11 @@ import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/clear.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/wheel.dart';
-import 'package:grimoji/game/mechanics/match/constants.dart';
+import 'package:grimoji/game/mechanics/match3/constants.dart';
 import 'package:grimoji/game/levels/state.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
 import 'package:flutter/widgets.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
 import '../../mocks/audio_controller.dart';
 import '../../helpers/index.dart';
 

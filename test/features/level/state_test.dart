@@ -7,8 +7,8 @@ import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/config/powerups.dart';
 import 'package:grimoji/game/levels/state.dart';
-import 'package:grimoji/game/mechanics/match/constants.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/constants.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
 
 import '../../helpers/index.dart';
 import '../../mocks/audio_controller.dart';

@@ -6,10 +6,10 @@ import 'package:grimoji/game/mechanics/alchemy/behaviors/models/action_type.dart
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior_action.dart';
 import 'package:grimoji/game/mechanics/alchemy/reactions/models/reaction.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
-import 'package:grimoji/game/mechanics/match/engines/behavior.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/game/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/engines/behavior.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/models/tile.dart';
 
 class SpyBehavior extends EmojiBehavior {
   bool matchedCalled = false;

@@ -1,7 +1,7 @@
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/models/behavior_action.dart';
 import 'package:grimoji/game/mechanics/alchemy/reactions/models/reaction.dart';
-import 'package:grimoji/game/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/match3/models/tile.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 
 abstract class EmojiBehavior {

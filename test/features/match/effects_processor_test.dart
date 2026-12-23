@@ -2,15 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/clear.dart';
 import 'package:grimoji/game/mechanics/alchemy/behaviors/dive.dart';
-import 'package:grimoji/game/mechanics/match/board/effects/ghost_dive/effect.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
-import 'package:grimoji/game/mechanics/match/engines/game.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/game/mechanics/match/processors/effects/index.dart';
-import 'package:grimoji/game/mechanics/match/processors/effects/models/ghost_trigger_event.dart';
-import 'package:grimoji/game/mechanics/match/processors/effects/models/pending_ghost_dive.dart';
-import 'package:grimoji/game/mechanics/match/processors/settlement.dart';
-import 'package:grimoji/game/mechanics/match/state.dart';
+import 'package:grimoji/game/mechanics/match3/board/effects/ghost_dive/effect.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/engines/game.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/processors/effects/index.dart';
+import 'package:grimoji/game/mechanics/match3/processors/effects/models/ghost_trigger_event.dart';
+import 'package:grimoji/game/mechanics/match3/processors/effects/models/pending_ghost_dive.dart';
+import 'package:grimoji/game/mechanics/match3/processors/settlement.dart';
+import 'package:grimoji/game/mechanics/match3/state.dart';
 import '../../helpers/test_level.dart';
 
 void main() {

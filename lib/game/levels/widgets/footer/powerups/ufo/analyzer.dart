@@ -1,11 +1,11 @@
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/widgets/footer/powerups/ufo/models/plan.dart';
-import 'package:grimoji/game/mechanics/match/board/effects/ufo/models/beam_type.dart';
-import 'package:grimoji/game/mechanics/match/detectors/match.dart';
-import 'package:grimoji/game/mechanics/match/detectors/ufo/scorer.dart';
-import 'package:grimoji/game/mechanics/match/models/coordinate.dart';
-import 'package:grimoji/game/mechanics/match/models/tile.dart';
+import 'package:grimoji/game/mechanics/match3/board/effects/ufo/models/beam_type.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/match.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/ufo/scorer.dart';
+import 'package:grimoji/game/mechanics/match3/models/coordinate.dart';
+import 'package:grimoji/game/mechanics/match3/models/tile.dart';
 
 class UFOAnalyzer {
   static const int _beamCount = 3;

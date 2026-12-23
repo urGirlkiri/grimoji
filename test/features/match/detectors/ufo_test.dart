@@ -3,10 +3,10 @@ import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/game/levels/models/game_level.dart';
 import 'package:grimoji/game/mechanics/alchemy/recipe_book.dart';
 import 'package:grimoji/game/levels/widgets/footer/powerups/ufo/analyzer.dart';
-import 'package:grimoji/game/mechanics/match/board/manager.dart';
-import 'package:grimoji/game/mechanics/match/detectors/match.dart';
-import 'package:grimoji/game/mechanics/match/detectors/ufo/scanner.dart';
-import 'package:grimoji/game/mechanics/match/detectors/ufo/scorer.dart';
+import 'package:grimoji/game/mechanics/match3/board/manager.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/match.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/ufo/scanner.dart';
+import 'package:grimoji/game/mechanics/match3/detectors/ufo/scorer.dart';
 
 import '../../../helpers/test_grid.dart';
 
