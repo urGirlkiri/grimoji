@@ -2,7 +2,7 @@ import 'dart:io';
 
 String? _cached;
 
-// ignore: public_member_api_docs
+/// returnes [_cached] pubspec version
 String serverVersion() {
   if (_cached != null) return _cached!;
   try {
