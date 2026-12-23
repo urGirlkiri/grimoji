@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/features/map/state.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/animated_button.dart';
 import 'package:provider/provider.dart';

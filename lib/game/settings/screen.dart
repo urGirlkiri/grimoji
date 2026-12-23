@@ -2,7 +2,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/level/controller.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/game/settings/dialogs/reset.dart';
 import 'package:grimoji/game/settings/widgets/icon_toggle.dart';
 import 'package:grimoji/game/settings/widgets/volume_slider.dart';

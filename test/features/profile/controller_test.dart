@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grimoji/config/constants.dart';
-import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/features/profile/models/profile_data.dart';
-import 'package:grimoji/features/profile/persistance/persistence.dart';
+import 'package:grimoji/game/profile/controller.dart';
+import 'package:grimoji/game/profile/models/profile_data.dart';
+import 'package:grimoji/game/profile/persistance/persistence.dart';
 
 class _FakeProfilePersistence implements ProfilePersistence {
   ProfileData? _profile;

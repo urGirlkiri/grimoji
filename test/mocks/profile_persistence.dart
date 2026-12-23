@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/features/profile/models/profile_data.dart';
-import 'package:grimoji/features/profile/persistance/persistence.dart';
+import 'package:grimoji/game/profile/models/profile_data.dart';
+import 'package:grimoji/game/profile/persistance/persistence.dart';
 
 class MockProfilePersistence implements ProfilePersistence {
   MockProfilePersistence(this.profile);

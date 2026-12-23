@@ -1,4 +1,4 @@
-import 'package:grimoji/features/profile/models/profile_data.dart';
+import 'package:grimoji/game/profile/models/profile_data.dart';
 
 abstract class ProfilePersistence {
   Future<ProfileData> loadProfile();

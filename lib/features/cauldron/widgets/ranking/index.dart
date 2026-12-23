@@ -1,6 +1,6 @@
 import 'package:grimoji/features/cauldron/widgets/ranking/card.dart';
 import 'package:grimoji/features/cauldron/widgets/ranking/ellipsis.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

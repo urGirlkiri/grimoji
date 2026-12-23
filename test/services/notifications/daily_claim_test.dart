@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:grimoji/features/profile/controller.dart';
-import 'package:grimoji/features/profile/models/profile_data.dart';
+import 'package:grimoji/game/profile/controller.dart';
+import 'package:grimoji/game/profile/models/profile_data.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 
 import '../../mocks/notification_service.dart';

@@ -1,7 +1,7 @@
 import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/config/emojis/index.dart';
 import 'package:grimoji/features/cauldron/game/state.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
 import 'package:material_ui/material_ui.dart';

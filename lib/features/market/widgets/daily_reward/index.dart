@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:provider/provider.dart';
 import 'package:grimoji/features/market/widgets/daily_reward/state.dart';
 

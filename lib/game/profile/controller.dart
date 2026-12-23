@@ -1,6 +1,6 @@
 import 'package:grimoji/config/constants.dart';
-import 'package:grimoji/features/profile/models/profile_data.dart';
-import 'package:grimoji/features/profile/persistance/persistence.dart';
+import 'package:grimoji/game/profile/models/profile_data.dart';
+import 'package:grimoji/game/profile/persistance/persistence.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -9,7 +9,7 @@ import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/buy_row.d
 import 'package:grimoji/features/level/widgets/dialogs/purchase_dialog/insufficient.dart';
 import 'package:grimoji/widgets/painters/rope.dart';
 import 'package:grimoji/widgets/painters/star.dart';
-import 'package:grimoji/features/profile/controller.dart';
+import 'package:grimoji/game/profile/controller.dart';
 import 'package:grimoji/utils/context_data.dart';
 import 'package:grimoji/widgets/animated/corkscrew_close_btn.dart';
 import 'package:grimoji/widgets/custom/emoji_widget.dart';
