@@ -10,6 +10,7 @@ dependencies:
   crypto: ^3.0.6
   dart_frog: ^1.1.0
   dart_jsonwebtoken: ^3.2.0
+  dotenv: ^4.2.0
   grimoji_shared:
     path: ../shared
   postgres: ^3.5.0

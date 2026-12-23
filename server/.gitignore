@@ -17,3 +17,4 @@ coverage/
 
 #editor
 .sqlfluff
+.env
