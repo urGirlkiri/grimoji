@@ -211,10 +211,39 @@ CREATE EXTENSION
 
 ## Setup Environment Variables
 
+### For local development
+
+```bash
+cp server/.env.example server/.env
+```
+
+Fill in `DATABASE_URL` and `JWT_SECRET` before starting the server.
+
+> **Note** Process environment variables take precedence over `.env`
+
+| Variable | Purpose | Where to configure |
+| -------------- | ------------------------------------------------- | ----------------------------------------------------------- |
+| `DATABASE_URL` | Required PostgreSQL connection URL | Local `server/.env`; production `/root/grimoji-server/.env` |
+| `JWT_SECRET` | Required server-only token signing secret | Same environment files, or process environment |
+| `PORT` | HTTP listener port, `8080` behind container Caddy | Production systemd unit |
+| `NEST_HOST` | SSH gateway, `hackclub.app` | GitHub Actions repository secret |
+| `NEST_USER` | Nest username | GitHub Actions repository secret |
+| `NEST_SSH_KEY` | Dedicated deployment private key | GitHub Actions repository secret |
+
+> **Note** Encode special characters inside credential; `DATABASE_URL`: for example, `@` in a password
+becomes `%40`. This is for the database connection string, flyway uses its separate `/etc/grimoji/flyway.conf` so
+put the literal database password in that file.
+
+### For Nest
+
+> **Note** Make sure you ssh into your server before running the following
+
 ```bash
 echo 'DATABASE_URL=postgres://grimoji:<password>@localhost:5432/grimoji' >> /root/grimoji-server/.env
 
 echo "JWT_SECRET=$(openssl rand -hex 32)" >> /root/grimoji-server/.env
+
+chmod 600 /root/grimoji-server/.env
 
 systemctl daemon-reload && systemctl restart grimoji-server
 ```
