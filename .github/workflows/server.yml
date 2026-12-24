@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: grimoji-server-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -59,7 +63,7 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H ${{ secrets.NEST_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
 
-          tar -czf deploy.tar.gz -C server build/bin/server pubspec.yaml
+          tar -czf deploy.tar.gz -C server build/bin/server pubspec.yaml migrations
 
           retry() {
             for i in 1 2 3 4 5; do
@@ -70,14 +74,57 @@ jobs:
             return 1
           }
 
-          retry scp -o ConnectTimeout=15 -i ~/.ssh/deploy_key deploy.tar.gz $BOX:/root/grimoji-server/
-          retry ssh -o ConnectTimeout=15 -i ~/.ssh/deploy_key $BOX "cd /root/grimoji-server && tar -xzf deploy.tar.gz && mv -f build/bin/server server && chmod +x server && rm -rf build deploy.tar.gz && systemctl restart grimoji-server"
+          remote_archive="/root/grimoji-server/deploy-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
+
+          retry scp -o BatchMode=yes -o ConnectTimeout=15 \
+            -i ~/.ssh/deploy_key \
+            deploy.tar.gz "$BOX:$remote_archive"
+
+          ssh -o BatchMode=yes -o ConnectTimeout=15 \
+            -i ~/.ssh/deploy_key "$BOX" \
+            "bash -se -- '$remote_archive'" <<'REMOTE'
+          set -euo pipefail
+
+          archive="$1"
+          root=/root/grimoji-server
+          stage=$(mktemp -d "$root/staging.XXXXXXXX")
+
+          tar -xzf "$archive" -C "$stage"
+
+          test -f "$stage/build/bin/server"
+          test -f "$stage/pubspec.yaml"
+          test -d "$stage/migrations"
+
+          /usr/local/bin/flyway \
+            -configFiles=/etc/grimoji/flyway.conf \
+            -locations="filesystem:$stage/migrations" \
+            -validateMigrationNaming=true \
+            migrate
+
+          chmod +x "$stage/build/bin/server"
+          mv -f "$stage/build/bin/server" "$root/server"
+          mv -f "$stage/pubspec.yaml" "$root/pubspec.yaml"
+
+          systemctl restart grimoji-server
+          systemctl is-active --quiet grimoji-server
+          REMOTE
 
       - name: Verify
         if: steps.ver.outputs.changed == 'true'
+        env:
+          EXPECTED_VERSION: ${{ steps.ver.outputs.version }}
         run: |
-          curl -fsS --retry 5 --retry-delay 5 https://api.grimoji.io
-          echo
+          for attempt in 1 2 3 4 5; do
+            if body=$(curl -fsS --connect-timeout 5 --max-time 15 https://api.grimoji.io) &&
+              jq -e --arg version "$EXPECTED_VERSION" \
+                '.ok == true and .service == "grimoji" and .version == $version' \
+                <<< "$body"; then
+              exit 0
+            fi
+            echo "Health verification attempt $attempt failed"
+            sleep 5
+          done
+          exit 1
 
       - name: Find previous server tag
         if: steps.ver.outputs.changed == 'true'
