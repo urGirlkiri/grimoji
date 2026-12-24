@@ -29,8 +29,8 @@ Pool<void> dbPool() {
         host: url.host,
         port: url.port,
         database: url.pathSegments.isEmpty ? 'grimoji' : url.pathSegments.first,
-        username: creds.first,
-        password: creds.length > 1 ? creds.last : '',
+        username: Uri.decodeComponent(creds.first),
+        password: creds.length > 1 ? Uri.decodeComponent(creds.last) : '',
       ),
     ],
     settings: const PoolSettings(
