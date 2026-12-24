@@ -221,18 +221,18 @@ Fill in `DATABASE_URL` and `JWT_SECRET` before starting the server.
 
 > **Note** Process environment variables take precedence over `.env`
 
-| Variable | Purpose | Where to configure |
+| Variable       | Purpose                                           | Where to configure                                          |
 | -------------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| `DATABASE_URL` | Required PostgreSQL connection URL | Local `server/.env`; production `/root/grimoji-server/.env` |
-| `JWT_SECRET` | Required server-only token signing secret | Same environment files, or process environment |
-| `PORT` | HTTP listener port, `8080` behind container Caddy | Production systemd unit |
-| `NEST_HOST` | SSH gateway, `hackclub.app` | GitHub Actions repository secret |
-| `NEST_USER` | Nest username | GitHub Actions repository secret |
-| `NEST_SSH_KEY` | Dedicated deployment private key | GitHub Actions repository secret |
+| `DATABASE_URL` | Required PostgreSQL connection URL                | Local `server/.env`; production `/root/grimoji-server/.env` |
+| `JWT_SECRET`   | Required server-only token signing secret         | Same environment files, or process environment              |
+| `PORT`         | HTTP listener port, `8080` behind container Caddy | Production systemd unit                                     |
+| `NEST_HOST`    | SSH gateway, `hackclub.app`                       | GitHub Actions repository secret                            |
+| `NEST_USER`    | Nest username                                     | GitHub Actions repository secret                            |
+| `NEST_SSH_KEY` | Dedicated deployment private key                  | GitHub Actions repository secret                            |
 
 > **Note** Encode special characters inside credential; `DATABASE_URL`: for example, `@` in a password
-becomes `%40`. This is for the database connection string, flyway uses its separate `/etc/grimoji/flyway.conf` so
-put the literal database password in that file.
+> becomes `%40`. This is for the database connection string, flyway uses its separate `/etc/grimoji/flyway.conf` so
+> put the literal database password in that file.
 
 ### For Nest
 
@@ -445,6 +445,14 @@ Schema version: 001
 | Versioned | 001     | initial schema | SQL  | 2026-12-23 21:13:36 | Success | No       |
 +-----------+---------+----------------+------+---------------------+---------+----------+
 ```
+
+## Trigger Workflow
+
+> Just bump version in [pubspec](./pubspec.yaml), commit and push. Expect something like below.
+
+![Successful server deployment](assets/server-deploy-success.png)
+
+![Flyway reports no pending migrations](assets/flyway-deploy-validation.png)
 
 [dart_frog_lint_badge]: https://img.shields.io/badge/style-dart_frog_lint-1DF9D2.svg
 [dart_frog_lint_link]: https://pub.dev/packages/dart_frog_lint
