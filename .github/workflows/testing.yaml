@@ -44,6 +44,11 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
+      - name: Pub get server + shared
+        run: |
+          cd server && dart pub get && cd ..
+          cd shared && dart pub get && cd ..
+
       - name: Error Check & Tests
         run: |
           flutter analyze
