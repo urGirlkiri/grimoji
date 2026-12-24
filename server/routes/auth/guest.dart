@@ -11,7 +11,6 @@ Future<Response> onRequest(RequestContext context) async {
   }
 
   final body = await context.request.json() as Map<String, dynamic>;
-  log('message');
   final req = GuestAuthReq.fromJson(body);
 
   log(req.toString());
@@ -19,7 +18,7 @@ Future<Response> onRequest(RequestContext context) async {
   if (req.deviceId.length < 8) {
     return Response.json(
       statusCode: HttpStatus.badRequest,
-      body: {'error', 'deviceId is too short'},
+      body: {'error': 'deviceId is too short'},
     );
   }
 

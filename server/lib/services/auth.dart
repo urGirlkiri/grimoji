@@ -50,7 +50,7 @@ class AuthService {
 
     await db.execute(
       Sql.named('UPDATE sessions SET revoked_at = now() WHERE id = @id'),
-      parameters: {'id', rows.first[0]},
+      parameters: {'id': rows.first[0]},
     );
 
     return _issuePair(rows.first[1].toString());
@@ -66,10 +66,14 @@ class AuthService {
   }
 
   Future<AuthTokenResp> _issuePair(String playerId) async {
-    final accessToken = JWT(const {
-      'iss': 'grimoji',
-    }).sign(SecretKey(_secret), expiresIn: _accessTtl);
-
+    final accessToken =
+        JWT(
+          const {'iss': 'grimoji'},
+          subject: playerId,
+        ).sign(
+          SecretKey(_secret),
+          expiresIn: _accessTtl,
+        );
     final random = Random.secure();
     final refreshToken = base64UrlEncode(
       List<int>.generate(32, (_) => random.nextInt(256)),
