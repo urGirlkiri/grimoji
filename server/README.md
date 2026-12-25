@@ -32,6 +32,12 @@ curl http://localhost:8080
 
 > `{"ok":true,"service":"grimoji","version":"x.x.x"}`
 
+## Self-hosting (minimum) Requirements
+
+- Linux x86_64 server with `systemd` and root access
+- **PostgreSQL 13+** reachable from the box **without TLS**
+- **Caddy**, **Flyway 13.15.0** and a `domain` you control.
+
 ## Setup
 
 ### Connect to Server and update
@@ -96,27 +102,16 @@ systemctl enable grimoji-server
 systemctl reload caddy
 ```
 
-### Test Api
+## Shipping to cloud
 
-```bash
-curl -s localhost:80
-curl https://api.grimoji.io
-```
-
-> `{"ok":true,"service":"grimoji","version":"x.x.x"}`
-
-#### If you see a `308` redirect loop to `https://api.grimoji.io`
-
-The Caddyfile still has a domain block. The file must be only the bare `:80` block from [setup/Caddyfile](./setup/Caddyfile).
-
-## Ship to cloud
-
-> Remember to use your own username ;}
+### Using Local Build
 
 ```bash
 cd server && dart pub get && dart_frog build
 
 dart compile exe build/bin/server.dart -o build/bin/server
+
+> Remember to use your own username ;}
 
 scp build/bin/server <username>@hackclub.app:~/grimoji-server/server.new
 scp pubspec.yaml <username>@hackclub.app:~/grimoji-server/
@@ -124,7 +119,35 @@ scp pubspec.yaml <username>@hackclub.app:~/grimoji-server/
 ssh <username>@hackclub.app "mv -f ~/grimoji-server/server.new ~/grimoji-server/server && chmod +x ~/grimoji-server/server && systemctl restart grimoji-server"
 ```
 
-> Reload service
+### Using Release Artifact
+
+![Artifact Screenshot](assets/artifacts-screenshot.png)
+
+Download the latest `deploy.tar.gz` artifact and unzip
+
+> For example
+
+```bash
+gh release download server-v0.0.3 --repo urGirlkiri/grimoji --pattern deploy.tar.gz
+```
+
+```bash
+stage=$(mktemp -d ~/grimoji-server/staging.XXXXXXXX)
+
+tar -xzf deploy.tar.gz -C "$stage"
+
+flyway \
+  -configFiles=/etc/grimoji/flyway.conf \
+  -locations="filesystem:$stage/migrations" \
+  migrate
+
+chmod +x "$stage/build/bin/server"
+mv -f "$stage/build/bin/server" ~/grimoji-server/server
+mv -f "$stage/pubspec.yaml" ~/grimoji-server/pubspec.yaml
+rm -rf "$stage"
+```
+
+### Reload service
 
 ```bash
 systemctl restart grimoji-server
@@ -150,10 +173,15 @@ Main PID: 8227 (dart:server)
 ## Test Cloud Setup
 
 ```bash
-curl -v https://api.grimoji.io
+curl -s localhost:80 
+curl https://api.grimoji.io
 ```
 
-> `{"ok":true,"service":"grimoji","version":"0.0.1"}`
+> `{"ok":true,"service":"grimoji","version":"x.x.x"}`
+
+### If you see a `308` redirect loop to `https://api.grimoji.io`
+
+The Caddyfile still has a domain block. The file must be only the bare `:80` block from [setup/Caddyfile](./setup/Caddyfile).
 
 ## Workflow Setup
 
