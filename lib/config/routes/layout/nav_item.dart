@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:grimoji/game/theme/palette.dart';
-import 'package:grimoji/config/routes/layout/animated_count.dart';
 import 'package:grimoji/config/routes/index.dart';
+import 'package:grimoji/config/routes/layout/animated_count.dart';
+import 'package:grimoji/game/theme/palette.dart';
 import 'package:grimoji/utils/context_data.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavItem extends StatelessWidget {
   const NavItem({
@@ -50,9 +50,9 @@ class NavItem extends StatelessWidget {
 
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 350),
-                  curve: Curves.easeInBack,
-                  top: hasUnread && isSelected ? 25 : -5,
-                  right: hasUnread && isSelected ? 10 : 0,
+                  curve: Curves.easeOutCubic,
+                  top: hasUnread && isSelected ? width * 0.21 : -5,
+                  right: hasUnread && isSelected ? width * 0.08 : 0,
                   child: AnimatedScale(
                     scale: scale,
                     duration: const Duration(milliseconds: 200),
@@ -64,9 +64,7 @@ class NavItem extends StatelessWidget {
                         color: palette.crimson,
                         shape: BoxShape.circle,
                       ),
-                      child: AnimatedCount(
-                        count: displayCount,
-                      ),
+                      child: AnimatedCount(count: displayCount),
                     ),
                   ),
                 ),
