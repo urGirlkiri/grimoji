@@ -53,7 +53,7 @@ void main() {
 
     test('POST rejects short device IDs with a JSOn error', () async {
       when(() => request.json()).thenAnswer((_) async => {'deviceId': 'short'});
-      
+
       final response = await route.onRequest(context);
 
       expect(response.statusCode, HttpStatus.badRequest);
@@ -61,17 +61,17 @@ void main() {
         jsonDecode(await response.body()),
         equals({'error': 'deviceId is too short'}),
       );
-      
+
       verifyNever(() => auth.guestLogin(any()));
     });
 
     test('GET returns 405 without creating a guest', () async {
       when(() => request.method).thenReturn(HttpMethod.get);
-      
+
       final response = await route.onRequest(context);
-      
+
       expect(response.statusCode, HttpStatus.methodNotAllowed);
-      
+
       verifyNever(() => request.json());
       verifyNever(() => auth.guestLogin(any()));
     });

@@ -57,7 +57,6 @@ void main() {
         () => auth.refresh('invalid-refresh'),
       ).thenAnswer((_) async => null);
 
-
       final response = await route.onRequest(context);
 
       expect(response.statusCode, HttpStatus.unauthorized);
