@@ -87,6 +87,7 @@ jobs:
       - name: Create .env file
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
           WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
           EOF
@@ -121,6 +122,7 @@ jobs:
       - name: Create .env file
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
           WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
           EOF
@@ -184,6 +186,7 @@ jobs:
       - name: Create .env file
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
           WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
           EOF
@@ -194,6 +197,7 @@ jobs:
       - name: Create sanitized .env for Web
         run: |
           cat << EOF > build/web/assets/.env
+          API_URL=https://api.grimoji.io
           MAP_BUILDER_MODE=false
           DEBUG_WIN_SCREEN=false
           FORCE_GHOST_HAUNT=false
@@ -233,6 +237,7 @@ jobs:
       - name: Create .env file
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }}
           WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }}
           EOF
@@ -384,6 +389,7 @@ jobs:
       - name: Create .env file for Snap
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           MAP_BUILDER_MODE=false
           DEBUG_WIN_SCREEN=false
           FORCE_GHOST_HAUNT=false
@@ -450,7 +456,8 @@ jobs:
 
       - name: Create .env file for Windows
         run: |
-          echo WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }} > .env
+          echo API_URL=https://api.grimoji.io > .env
+          echo WINDOWS_USER_MODEL_ID=${{ secrets.WINDOWS_USER_MODEL_ID }} >> .env
           echo WINDOWS_NOTIFICATION_GUID=${{ secrets.WINDOWS_NOTIFICATION_GUID }} >> .env
 
       - name: Set up Windows Platform
@@ -531,6 +538,7 @@ jobs:
       - name: Create .env file for Windows
         run: |
           cat << EOF > flatpak/app-dir/data/flutter_assets/.env
+          API_URL=https://api.grimoji.io
           MAP_BUILDER_MODE=false
           DEBUG_WIN_SCREEN=false
           FORCE_GHOST_HAUNT=false
@@ -586,6 +594,7 @@ jobs:
       - name: Create .env for macOS
         run: |
           cat << EOF > .env
+          API_URL=https://api.grimoji.io
           MAP_BUILDER_MODE=false
           DEBUG_WIN_SCREEN=false
           FORCE_GHOST_HAUNT=false

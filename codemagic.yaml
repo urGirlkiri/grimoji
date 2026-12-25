@@ -26,7 +26,9 @@ workflows:
       
     scripts:
       - name: Create .env file for Flutter
-        script: echo "ENV_LOADED=true" > .env
+        script: |
+          echo "ENV_LOADED=true" > .env
+          echo "API_URL=https://api.grimoji.io" >> .env
 
       - name: Fetch packages
         script: flutter pub get
@@ -108,7 +110,9 @@ workflows:
 
     scripts:
       - name: Create .env file
-        script: echo "ENV_LOADED=true" > .env
+        script: |
+          echo "ENV_LOADED=true" > .env
+          echo "API_URL=https://api.grimoji.io" >> .env
 
       - name: Fetch packages
         script: flutter pub get
@@ -190,7 +194,9 @@ workflows:
 
     scripts:
       - name: Create .env file
-        script: echo "ENV_LOADED=true" > .env
+        script: |
+          echo "ENV_LOADED=true" > .env
+          echo "API_URL=https://api.grimoji.io" >> .env
 
       - name: Fetch packages
         script: flutter pub get

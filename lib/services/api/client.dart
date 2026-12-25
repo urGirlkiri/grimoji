@@ -7,6 +7,7 @@ import 'package:logging/logging.dart';
 
 class ApiClient {
   static const timeoutDuration = Duration(seconds: 5);
+  static const defaultBaseUrl = 'https://api.grimoji.io';
   static final _log = Logger('ApiClient');
 
   final http.Client _client;
@@ -14,7 +15,22 @@ class ApiClient {
 
   ApiClient({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
-      baseUrl = baseUrl ?? dotenv.env['API_URL']!;
+      baseUrl = baseUrl ?? _resolveBaseUrl();
+
+  static String _resolveBaseUrl() {
+    final configured = dotenv.isInitialized ? dotenv.env['API_URL'] : null;
+
+    if (configured != null && configured.isNotEmpty) return configured;
+
+    assert(() {
+      _log.warning(
+        'API_URL missing from the bundled .env, using $defaultBaseUrl',
+      );
+      return true;
+    }());
+
+    return defaultBaseUrl;
+  }
 
   Future<HealthDto?> health() async {
     try {
