@@ -13,9 +13,9 @@ dependencies:
   dotenv: ^4.2.0
   grimoji_shared:
     path: ../shared
+  mocktail: ^1.0.5
   postgres: ^3.5.0
 
 dev_dependencies:
   dart_frog_lint: ^0.1.0
-  mocktail: ^1.0.0
   test: ^1.0.0
