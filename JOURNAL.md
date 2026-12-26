@@ -632,3 +632,27 @@ Finally got a green end-to-end server release.
 No leaderboard or guest signup yet, but at least shipping backend updates is now a single version bump instead of a manual ritual. This setup will make future updates way easier to ship.
 
 ---
+
+## Journal 27 | A player without a signup form | December 22nd–23rd | ~2 hours
+
+Nothing kills the game vibe faster than opening a game for the first time and immediately getting hit with an email and password wall. So in Grimoji, everyone starts as a guest.
+
+Zero friction, straight to the board.
+
+To make that work properly, i set up `PostgreSQL` on the server to actually hold the data, designed the `players` and `sessions` tables, built the shared auth DTOs, and wired up the connection pool, auth service and middleware.
+
+The result was two routes `/auth/guest` + `/auth/refresh`.
+
+How does it work?
+
+`/auth/guest` takes a device id and hands back a fresh pair of tokens: a short-lived access token for requests and a longer-lived refresh token that keeps the same player around.
+
+The short-lived access token is used to verify yourself when updating rank, score and so on.
+
+If that token dies, i.e. it expires, `/auth/refresh` trades the refresh token for a new pair and kills the old one.
+
+The refresh credential gets hashed before it ever touches the database, so a leaked table doesn't hand out working sessions. And that stable identity is what profiles, stats and future account linking will attach to later.
+
+One thing remains: testing the flow against the deployed database.
+
+---
