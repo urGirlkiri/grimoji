@@ -604,3 +604,31 @@ To wrap up the session, i built a lightweight API client inside flutter and conn
 ![ApiClient logging server online](assets/journals/api-client-online.png)
 
 ---
+
+## Journal 26 | Shipping a running executable | December 22nd | ~2 hours
+
+I refuse to manually compile, ssh, scp, run sql migrations and restart the server every time i tweak a single route.
+
+So i came up with the obvious solution: a ci workflow that watches the version string in `server/pubspec.yaml`. Whenever that version bumps, github-actions runs analyzer and tests, builds the release bundle, compiles a standalone executable, pushes it straight to the nest container, and restarts the `systemd` service.
+
+All from a single version bump.
+
+Sounds super clean when summarized in one sentence, but in reality, getting there meant wrestling broken shell snippets, mismatched remote paths, and shaky SSH connections that just decided to drop at the worst possible second.
+
+I ended up littering the workflow with debug prints just to verify where files were actually landing on the container, then stripped them all once the pipeline was clear.
+
+Then when i thought it was over, i got hit by a classic Linux "text file busy" lesson. Turns out, you can't overwrite an executable while the OS is actively running it (should've realized this cz it usually happens when i try to run a debug build while another window is open).
+
+In this case, i was trying to swap the server binary with the new one but the server was running at the same time.
+
+Instead of fighting it, i made the workflow upload the binary under a temporary filename and then atomically rename it into place on the server. So now the old process keeps running on its original `inode` until `systemd` cleanly restarts it onto the new binary.
+
+While i was automating things, i made the /health endpoint read its version directly from server/pubspec.yaml too. Hardcoding a second version string in a route felt like a betrayal to automation, and it was one more thing i'd need to update every time the version changed.
+
+Lastly, i scoped the server cliff notes to `server/` and `shared/` commits so server changelogs compare server tags instead of accidentally pulling in game release history.
+
+Finally got a green end-to-end server release.
+
+No leaderboard or guest signup yet, but at least shipping backend updates is now a single version bump instead of a manual ritual. This setup will make future updates way easier to ship.
+
+---
