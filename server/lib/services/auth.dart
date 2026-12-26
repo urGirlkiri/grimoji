@@ -40,20 +40,18 @@ class AuthService {
     final hash = _hash(refreshToken);
     final rows = await db.execute(
       Sql.named(
-        'SELECT id, player_id FROM sessions '
-        'WHERE refresh_hash = @h AND revoked_at IS NULL AND expires_at > now()',
+      'UPDATE  sessions SET revoked_at = now() '
+      'WHERE refresh_hash = @h AND revoked_at IS NULL '
+      'AND expires_at > now() '
+      'RETURNING player_id'
+      
       ),
       parameters: {'h': hash},
     );
 
     if (rows.isEmpty) return null;
 
-    await db.execute(
-      Sql.named('UPDATE sessions SET revoked_at = now() WHERE id = @id'),
-      parameters: {'id': rows.first[0]},
-    );
-
-    return _issuePair(rows.first[1].toString());
+    return _issuePair(rows.first[0].toString());
   }
 
   /// verifies that a [token] is actually valid
