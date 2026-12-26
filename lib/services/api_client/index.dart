@@ -32,6 +32,29 @@ class ApiClient {
     return defaultBaseUrl;
   }
 
+  Future<Map<String, dynamic>?> postJson(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
+    try {
+      final res = await _client
+          .post(
+            Uri.parse('$baseUrl$path'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode(body),
+          )
+          .timeout(timeoutDuration);
+      if (res.statusCode != 200) {
+        _log.warning('POST $path said ${res.statusCode}');
+        return null;
+      }
+      return jsonDecode(res.body) as Map<String, dynamic>;
+    } catch (e) {
+      _log.fine('POST $path failed: $e');
+      return null;
+    }
+  }
+
   Future<HealthDto?> health() async {
     try {
       final res = await _client

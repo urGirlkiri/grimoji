@@ -15,7 +15,7 @@ import 'package:grimoji/game/profile/models/profile_data.dart';
 import 'package:grimoji/game/profile/persistance/hive.dart';
 import 'package:grimoji/game/settings/controller.dart';
 import 'package:grimoji/game/settings/models/settings_data.dart';
-import 'package:grimoji/services/api/client.dart';
+import 'package:grimoji/services/api_client/index.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
