@@ -20,19 +20,21 @@ class AuthService {
 
   String get _secret => requireConfig('JWT_SECRET');
 
-  /// Upserts a player for [deviceId] and returns a fresh token pair.
-  Future<AuthTokenResp> guestLogin(String deviceId) async {
+  /// Creates a player for [deviceId] and returns a fresh token pair,
+  /// or null if a player already exists for that device.
+  Future<AuthTokenResp?> guestLogin(String deviceId) async {
     final rows = await db.execute(
       Sql.named(
         'INSERT INTO players (device_id) VALUES (@deviceId) '
-        'ON CONFLICT (device_id) DO UPDATE SET device_id = EXCLUDED.device_id '
+        'ON CONFLICT (device_id) DO NOTHING '
         'RETURNING id',
       ),
       parameters: {'deviceId': deviceId},
     );
-    final playerId = rows.first[0].toString();
 
-    return _issuePair(playerId);
+    if (rows.isEmpty) return null;
+
+    return _issuePair(rows.first[0].toString());
   }
 
   /// refreshes a player's session [refreshToken]
@@ -40,11 +42,10 @@ class AuthService {
     final hash = _hash(refreshToken);
     final rows = await db.execute(
       Sql.named(
-      'UPDATE  sessions SET revoked_at = now() '
-      'WHERE refresh_hash = @h AND revoked_at IS NULL '
-      'AND expires_at > now() '
-      'RETURNING player_id'
-      
+        'UPDATE  sessions SET revoked_at = now() '
+        'WHERE refresh_hash = @h AND revoked_at IS NULL '
+        'AND expires_at > now() '
+        'RETURNING player_id',
       ),
       parameters: {'h': hash},
     );

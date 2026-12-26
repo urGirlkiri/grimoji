@@ -23,5 +23,13 @@ Future<Response> onRequest(RequestContext context) async {
   }
 
   final tokens = await context.read<AuthService>().guestLogin(req.deviceId);
+
+  if (tokens == null) {
+    return Response.json(
+      statusCode: HttpStatus.conflict,
+      body: {'error': 'player already exists for this device'},
+    );
+  }
+
   return Response.json(body: tokens.toJson());
 }

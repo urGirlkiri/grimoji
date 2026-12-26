@@ -75,5 +75,21 @@ void main() {
       verifyNever(() => request.json());
       verifyNever(() => auth.guestLogin(any()));
     });
+
+    test('POST should return 409 when player already exists', () async {
+      when(() => request.json()).thenAnswer(
+        (_) async => {'deviceId': deviceId},
+      );
+
+      when(() => auth.guestLogin(deviceId)).thenAnswer((_) async => null);
+
+      final response = await route.onRequest(context);
+
+      expect(response.statusCode, HttpStatus.conflict);
+      expect(
+        jsonDecode(await response.body()),
+        equals({'error': 'player already exists for this device'}),
+      );
+    });
   });
 }
