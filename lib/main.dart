@@ -15,8 +15,10 @@ import 'package:grimoji/game/profile/models/profile_data.dart';
 import 'package:grimoji/game/profile/persistance/hive.dart';
 import 'package:grimoji/game/settings/controller.dart';
 import 'package:grimoji/game/settings/models/settings_data.dart';
+import 'package:grimoji/services/api_client/auth.dart';
 import 'package:grimoji/services/api_client/index.dart';
 import 'package:grimoji/services/notifications/daily_claim.dart';
+import 'package:grimoji/services/session/guest.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
@@ -64,6 +66,9 @@ void main() async {
   await Hive.openBox<LevelData>('level_data');
   await Hive.openBox<ProfileData>('player_profile');
   await Hive.openBox<int>('launch_state');
+
+  final session = await GuestSession.open(AuthApi(api));
+  unawaited(session.sync()); 
 
   final persistence = HiveProfilePersistence();
   final settingsController = SettingsController();
