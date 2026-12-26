@@ -18,3 +18,5 @@ coverage/
 #editor
 .sqlfluff
 .env
+# local flyway configs 
+flyway/

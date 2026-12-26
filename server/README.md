@@ -11,7 +11,7 @@ The backend server that powers [Grimoji](../README.md)
 - [Dart 3.14.0](https://docs.flutter.dev/install)
 - [Dart Frog CLI](https://pub.dev/packages/dart_frog_cli)
 - [**PostgreSQL 13+**](https://www.postgresql.org/download/)
-- [**Flyway 13.15.0 (optional for local)**](https://www.red-gate.com/hub/product-learning/flyway/installing-and-upgrading-the-flyway-cli/)
+- [**Flyway 13.15.0**](https://www.red-gate.com/hub/product-learning/flyway/installing-and-upgrading-the-flyway-cli/)
 
 ## Quick Start
 
@@ -56,24 +56,24 @@ docker run -d --name grimoji-test-db \
   -e POSTGRES_USER=grimoji \
   -e POSTGRES_PASSWORD=grimoji \
   -e POSTGRES_DB=grimoji_test \
-  -p 5432:5432 postgres:16-alpine
+  -p 127.0.0.1:5432:5432 postgres:17-alpine
 ```
 
-### Apply the schema
-
-> U might need to list all migration files(or use flyway?)
+### Apply migrations with Flyway
 
 ```bash
-psql "postgres://postgres@127.0.0.1:5432/grimoji_test" \
-  -f migrations/V001__initial_schema.sql
+export FLYWAY_URL='jdbc:postgresql://127.0.0.1:5432/grimoji_test'
+export FLYWAY_USER='grimoji'
+export FLYWAY_PASSWORD='your-local-password'
+export FLYWAY_CLEAN_DISABLED=true
+export FLYWAY_VALIDATE_ON_MIGRATE=true
 ```
 
-> Docker:
+> From the `server/` folder:
 
 ```bash
-docker exec -i grimoji-test-db \
-  psql -U grimoji -d grimoji_test \
-  < migrations/V001__initial_schema.sql
+flyway -locations=filesystem:migrations info
+flyway -locations=filesystem:migrations migrate
 ```
 
 ### Export the test env vars
@@ -91,7 +91,7 @@ export JWT_SECRET=dev-secret
 
 cd server
 
-dart test 
+dart test
 ```
 
 ## Self-hosting
