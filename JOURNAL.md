@@ -656,3 +656,40 @@ The refresh credential gets hashed before it ever touches the database, so a lea
 One thing remains: testing the flow against the deployed database.
 
 ---
+
+## Journal 28 | Features of what, exactly | December 23rd | ~1 hour
+
+Took a break from networking to deal with the folder structure that had stopped making sense.
+
+`features/` had quietly become the catch-all answer to every architectural question.
+
+Audio? Feature.
+
+Player profile? Feature.
+
+The entire core match board?
+
+Also a feature.
+
+When everything is a "feature," nothing actually tells you where it belongs.
+
+So I reorganized the client layout: moved the core gameplay pieces under `game/`, grouped the actual mechanics together, pulled the map and profile under their real owners, and placed level models, chapters, and screens where they logically live.
+
+I also renamed the core match mechanics directory to `match3` so the folder name actually describes the game instead of sounding like generic boilerplate.
+
+Mostly moving files and fixing broken imports rather than inventing new gameplay, sure—but doing this cleanup before server-backed state and network sync start touching everything saves a massive headache down the road.
+
+---
+
+## Journal 29 | The env file | December 23rd | ~30 minutes
+
+The game already had its env vars handled, which made it easy to forget the dart frog server needed its own.
+
+So i forgot, and the errors yelled it in my face a few times till i figured it out.
+
+I didn't include the `.env` for the servere.
+
+So i wrote a lightweight config loader and wired it into server startup. Real environment variables win over a local `.env` file, and a missing required variable fails fast instead of letting the backend boot silently with an empty database URL or blank JWT secret.
+
+Then i documented how to setup in the [Readme](./server/README.md) while it was still fresh in my head. The next time i forget which process loads which file, i'd rather read my own notes than debug missing env vars over SSH at 2 AM.
+
