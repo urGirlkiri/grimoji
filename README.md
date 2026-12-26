@@ -21,6 +21,13 @@ A match-3 game that takes inspiration from classics like 2048 and candy crush to
 
 <https://github.com/user-attachments/assets/ceef5a8d-0b00-4a09-b38c-49777ac84560>
 
+## Requirements
+
+- [Flutter 3.50.0](https://docs.flutter.dev/install)
+- [Dart 3.14.0](https://docs.flutter.dev/install)
+- [DevTools 2.61.0 (optional)](https://docs.flutter.dev/install)
+- [Server (optional for solo play)](./server/README.md)
+
 ## Quick Start
 
 `git clone https://github.com/urGirlkiri/grimoji.git &&
@@ -29,7 +36,7 @@ cp .env.example .env &&
 flutter pub get &&
 flutter run -d chrome`
 
-> See the [setup guide](docs/SETUP.md) for platform-specific setup and run instructions.
+> See the [setup guide](docs/SETUP.md) for platform-specific setup and how to run instructions.
 
 ## [Documentation](docs/)
 
@@ -117,6 +124,18 @@ For match-3 _(candy crush style)_ see [board mechanics](lib/features/match/board
 [Mohamed Nasr](https://github.com/mohamedhaloka/Game-Levels-Scrolling-Map) for inspiring me with his game level scrolling map<br>
 [Audio Trimmer](https://audiotrimmer.com/) for that extra touch :)<br>
 [pikisuperstar on Magnific](https://www.magnific.com/author/pikisuperstar) for the hand drawn mascot
+
+## Help
+
+> Try running the analyzer and study the errors
+
+`flutter analyze`
+
+> If that fails, try running tests
+
+`flutter test`
+
+> Eh? maybe start an [issue](https://github.com/urGirlkiri/grimoji/issues/new/choose)
 
 ### License & Copyright
 

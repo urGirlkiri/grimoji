@@ -6,15 +6,13 @@
 
 The backend server that powers [Grimoji](../README.md)
 
-Public request path:
+## Dependencies
 
-```bash
-HTTPS → Nest edge (owns TLS for api.grimoji.io)
-      → container :80 (our Caddy, plain HTTP)
-      → dart_frog :8080
-```
+- [Dart 3.14.0](https://docs.flutter.dev/install)
+- [**PostgreSQL 13+**](https://www.postgresql.org/download/)
+- [**Flyway 13.15.0**](https://www.red-gate.com/hub/product-learning/flyway/installing-and-upgrading-the-flyway-cli/)
 
-## Running
+## Quick Start
 
 ```bash
 cd server
@@ -32,11 +30,46 @@ curl http://localhost:8080
 
 > `{"ok":true,"service":"grimoji","version":"x.x.x"}`
 
-## Self-hosting (minimum) Requirements
+## Testing
+
+### Config
+
+```bash
+
+# create test db
+
+createdb -h 127.0.0.1 -U YOUR_LOCAL_DB_USER grimoji_test
+
+# setup env vars
+
+
+```
+
+### Running
+
+```bash
+cd server
+
+dart test
+```
+
+## Self-hosting
+
+Public request path:
+
+```bash
+HTTPS → Nest edge (owns TLS for api.grimoji.io)
+      → container :80 (our Caddy, plain HTTP)
+      → dart_frog :8080
+```
+
+### Requirements
 
 - Linux x86_64 server with `systemd` and root access
 - **PostgreSQL 13+** reachable from the box **without TLS**
-- **Caddy**, **Flyway 13.15.0** and a `domain` you control.
+- **Caddy**
+- **Flyway 13.15.0**
+- **`A domain`** you control.
 
 ## Setup
 
