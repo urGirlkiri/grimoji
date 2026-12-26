@@ -538,3 +538,21 @@ Writing a server for leaderboard.
 Yh.
 
 Just gotta figure out how to do it.
+
+## Journal 23 | One more ghost detail | December 21st | ~30 minutes
+
+Before disappearing into server stuff, i did one last play test and as expected i noticed something.
+
+💈️+ 👻️
+
+The pole dropped by a ghost arrived without much warning. Technically fine, but it needed a moment where you could actually see what had landed before it went off.
+
+Now, when it lands it makes an anticipation pulse before setting off. Then i spent some time playtesting and making sure the timing was right.
+
+Then while i was there, i noticed that the daily claim notifications where too frequent, probably becuase of the small duration i set so that i could debug em faster.
+
+Now that they work as intended, i turned them back to 24hrs.
+
+![ghost+barberpole](./assets/journals/ghost+pole.png)
+
+---
