@@ -556,3 +556,51 @@ Now that they work as intended, i turned them back to 24hrs.
 ![ghost+barberpole](./assets/journals/ghost+pole.png)
 
 ---
+
+## Journal 24 | Choosing backend framework | December 21st | ~2 hours
+
+Turns out "just write a backend" actually starts with deciding how much magic you want somebody else to write for you.
+
+I spent some time weighing [Serverpod](https://serverpod.dev/), [Dart Frog](https://dart-frog.dev/) and [plain Shelf](https://plainshelf.org). Serverpod gives you batteries-included everything, which is cool, except i wanted to actually understand and join up the pieces myself instead of adopting a whole framework religion on day one.
+
+Plain Shelf was another option but it meant i'd have to almost type an entire database app before i could even plug it into the game, which just destroys the purpose.
+
+Dart Frog landed right in the sweet spot. It had the absolute minimum: routes, middleware... and most importantly, it was still the same pure Dart. Enough structure to move fast without hiding how everything works behind the scenes. Serverpod and plain shelf never stood a chance.
+
+_How to do it?_
+
+I kept the flutter game right where it lives and created `server/` beside it in the same repo, then added a shared pure-Dart `shared/` package to pass models between game and server.
+
+![The server and shared folders beside the game](assets/journals/server-shared-layout.png)
+
+Then to test the setup, i created a small endpoint.
+
+`/health`
+
+It just reports on the health of the server :}
+
+Super glamorous, right ;)
+
+---
+
+## Journal 25 | Caddy file | December 22nd | ~2 hours
+
+Getting the server running on localhost was easy. Getting a public url on Nest to return the exact same response was a whole different boss fight.
+
+Nest gives you a remote server, except its internal ip isn't a public address i could just point my DNS to. Everything had to route through its hostname and dashboard proxy first. Now, i didn't know this, so i walked straight into an infinite redirect loop.
+
+I put my subdomain (`api.grimoji.io`) in the container's Caddyfile, which felt logical at the time. What i didn't realize was that Nest's outer proxy already terminates HTTPS. So Caddy saw plain HTTP coming from Nest and redirected it to HTTPS, bounced it back out through Nest, which sent it back in as HTTP again...
+
+But once it clicked, the fix was simple: make caddy listen on port 80 and reverse-proxy straight to port 8080 (where the server runs).
+
+So Nest handles the public TLS cert, caddy just forwards the traffic like a cop, and dart frog serves the response.
+
+I also wired up a `systemd service` so the backend stays alive after i close my SSH terminal.
+
+Curling `https://grimoji.io` again and finally seeing `{"ok":true,"service":"grimoji","version":"0.0.4"}` come back felt so good.
+
+To wrap up the session, i built a lightweight API client inside flutter and connected it to the live server. The debug console said it best.
+
+![ApiClient logging server online](assets/journals/api-client-online.png)
+
+---
