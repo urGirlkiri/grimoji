@@ -16,6 +16,19 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: grimoji
+          POSTGRES_PASSWORD: grimoji-ci
+          POSTGRES_DB: grimoji_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U grimoji -d grimoji_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -37,8 +50,25 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         if: steps.ver.outputs.changed == 'true'
 
+      - name: Install Flyway and migrate test database
+        if: steps.ver.outputs.changed == 'true'
+        env:
+          FLYWAY_URL: jdbc:postgresql://127.0.0.1:5432/grimoji_test
+          FLYWAY_USER: grimoji
+          FLYWAY_PASSWORD: grimoji-ci
+          FLYWAY_CLEAN_DISABLED: "true"
+          FLYWAY_VALIDATE_ON_MIGRATE: "true"
+        run: |
+          wget -q https://github.com/flyway/flyway/releases/download/flyway-13.15.0/flyway-commandline-13.15.0-linux-x64.tar.gz
+          tar -xzf flyway-commandline-13.15.0-linux-x64.tar.gz -C /tmp
+          /tmp/flyway-13.15.0/flyway -v
+          /tmp/flyway-13.15.0/flyway -locations=filesystem:server/migrations migrate
+
       - name: Analyze and test
         if: steps.ver.outputs.changed == 'true'
+        env:
+          TEST_DATABASE_URL: postgres://grimoji:grimoji-ci@127.0.0.1:5432/grimoji_test
+          JWT_SECRET: i-get-destroyed-anyway
         run: |
           cd server
           dart pub get
