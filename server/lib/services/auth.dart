@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'dart:math';
+import 'dart:developer';
+import 'dart:math' hide log;
 
 import 'package:crypto/crypto.dart';
 import 'package:dart_jsonwebtoken/dart_jsonwebtoken.dart';
@@ -32,9 +33,14 @@ class AuthService {
       parameters: {'deviceId': deviceId},
     );
 
-    if (rows.isEmpty) return null;
+    if (rows.isEmpty) {
+      log('guest rejected, device already claimed');
+      return null;
+    }
 
-    return _issuePair(rows.first[0].toString());
+    final playerId = rows.first[0].toString();
+    log('guest created player=$playerId');
+    return _issuePair(playerId);
   }
 
   /// refreshes a player's session [refreshToken]
@@ -50,9 +56,14 @@ class AuthService {
       parameters: {'h': hash},
     );
 
-    if (rows.isEmpty) return null;
+    if (rows.isEmpty) {
+      log('refresh rejected');
+      return null;
+    }
 
-    return _issuePair(rows.first[0].toString());
+    final playerId = rows.first[0].toString();
+    log('refresh rotated for player=$playerId');
+    return _issuePair(playerId);
   }
 
   /// verifies that a [token] is actually valid

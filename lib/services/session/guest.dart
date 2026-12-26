@@ -35,21 +35,28 @@ class GuestSession {
 
   Future<bool> sync() async {
     AuthTokenResp? tokens;
-    final stored = _box.get('refreshTokem') as String?;
+    final stored = _box.get('refreshToken') as String?;
+    _log.fine('sync: stored creds ${stored == null ? 'absent' : 'present'}');
 
     if (stored != null) {
       tokens = await _auth.refresh(stored);
+      _log.fine('refresh ${tokens == null ? 'rejected' : 'rotated'}');
     }
 
-    tokens ??= await _auth.guest(_deviceId());
+    if (tokens == null) {
+      tokens = await _auth.guest(_deviceId());
+      _log.fine('guest ${tokens == null ? 'failed' : 'created new player'}');
+    }
 
     if (tokens == null) {
       _box.delete('deviceId');
       tokens = await _auth.guest(_deviceId());
+      _log.fine('deviceId rotated, retry ${tokens == null ? 'failed' : 'ok'}');
     }
 
     if (tokens == null) {
-      _log.fine('auth sync failed, keeping cached session');
+      _log.warning('sync failed, keeping cached session (offline?)');
+
       return isSignedIn;
     }
 
@@ -61,6 +68,8 @@ class GuestSession {
           .add(Duration(seconds: tokens.expiresIn))
           .millisecondsSinceEpoch,
     });
+
+    _log.fine('session live for player ${tokens.playerId}');
 
     return true;
   }

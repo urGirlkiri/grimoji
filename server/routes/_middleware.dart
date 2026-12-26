@@ -6,5 +6,7 @@ final _pool = dbPool();
 final _authService = AuthService(_pool);
 
 Handler middleware(Handler handler) {
-  return handler.use(provider<AuthService>((_) => _authService));
+  return handler
+      .use(requestLogger())
+      .use(provider<AuthService>((_) => _authService));
 }
