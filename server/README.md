@@ -9,8 +9,9 @@ The backend server that powers [Grimoji](../README.md)
 ## Dependencies
 
 - [Dart 3.14.0](https://docs.flutter.dev/install)
+- [Dart Frog CLI](https://pub.dev/packages/dart_frog_cli)
 - [**PostgreSQL 13+**](https://www.postgresql.org/download/)
-- [**Flyway 13.15.0**](https://www.red-gate.com/hub/product-learning/flyway/installing-and-upgrading-the-flyway-cli/)
+- [**Flyway 13.15.0 (optional for local)**](https://www.red-gate.com/hub/product-learning/flyway/installing-and-upgrading-the-flyway-cli/)
 
 ## Quick Start
 
@@ -19,10 +20,18 @@ cd server
 
 dart pub get
 
+cp .env.example .env
+```
+
+> Fill in `DATABASE_URL` and `JWT_SECRET` in `.env`; See [Setup Environment Variables](#setup-environment-variables).
+
+Start the dev server:
+
+```bash
 dart_frog dev
 ```
 
-### Test
+### Verify
 
 ```bash
 curl http://localhost:8080
@@ -32,25 +41,57 @@ curl http://localhost:8080
 
 ## Testing
 
-### Config
+### Create the test database
+
+With a local Postgres:
 
 ```bash
-
-# create test db
-
-createdb -h 127.0.0.1 -U YOUR_LOCAL_DB_USER grimoji_test
-
-# setup env vars
-
-
+createdb -h 127.0.0.1 -U postgres grimoji_test
 ```
 
-### Running
+Or with Docker (no local Postgres required):
 
 ```bash
+docker run -d --name grimoji-test-db \
+  -e POSTGRES_USER=grimoji \
+  -e POSTGRES_PASSWORD=grimoji \
+  -e POSTGRES_DB=grimoji_test \
+  -p 5432:5432 postgres:16-alpine
+```
+
+### Apply the schema
+
+> U might need to list all migration files(or use flyway?)
+
+```bash
+psql "postgres://postgres@127.0.0.1:5432/grimoji_test" \
+  -f migrations/V001__initial_schema.sql
+```
+
+> Docker:
+
+```bash
+docker exec -i grimoji-test-db \
+  psql -U grimoji -d grimoji_test \
+  < migrations/V001__initial_schema.sql
+```
+
+### Export the test env vars
+
+```bash
+export TEST_DATABASE_URL=postgres://grimoji:grimoji@127.0.0.1:5432/grimoji_test
+export JWT_SECRET=dev-secret
+```
+
+### Then run
+
+```bash
+
+# make sure you're in server folder
+
 cd server
 
-dart test
+dart test 
 ```
 
 ## Self-hosting
@@ -206,7 +247,7 @@ Main PID: 8227 (dart:server)
 ## Test Cloud Setup
 
 ```bash
-curl -s localhost:80 
+curl -s localhost:80
 curl https://api.grimoji.io
 ```
 
@@ -486,7 +527,7 @@ Migrating schema "public" to version "001 - initial schema"
 Successfully applied 1 migration to schema "public", now at version v001 (execution time 00:00.008s)
 ```
 
-#### Verify
+#### Verify config
 
 ```bash
 flyway \
