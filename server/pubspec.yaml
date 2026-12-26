@@ -1,6 +1,6 @@
 name: grimoji_server
 description: The backend server that powers grimoji
-version: 0.0.4
+version: 0.0.5
 publish_to: none
 
 environment:
